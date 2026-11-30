@@ -413,15 +413,21 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     },
     {
       n: 5, phase: 2, title: "Rodar o DIA LD",
-      tool: "DIA LD", access: "Acesso ao DIA LD",
-      lead: "O DIA LD é a ferramenta que transforma o PDF em HTML. Primeiro é preciso colocá-la para rodar.",
+      tool: "DIA LD", access: "Pasta do Drive com o DIA LD + chave Gemini no Slack",
+      links: [["Baixar o DIA LD no Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
+      lead: "O DIA LD é a ferramenta que transforma o PDF em HTML. Baixe no Drive, extrai e abre — na primeira vez cadastra a chave Gemini.",
       doList: [
-        "Rode o <span class='ui'>DIA LD</span>.",
-        "Deixe a ferramenta aberta. Você vai usá-la nos próximos dois passos."
+        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive do projeto</a>, baixe o <span class='ui'>DIA LD</span> (ZIP).",
+        "Extrai o ZIP na sua máquina.",
+        "Abra o <span class='ui'>DIA-LD.bat</span> (ou o atalho <span class='ui'>DIA-LD.lnk</span> / <span class='ui'>runtime\\electron\\DIA-LD.exe</span>).",
+        "Na primeira vez, vá em <span class='ui'>Configuração</span> e cadastre a <b>chave Gemini</b> — ela é enviada pelo <span class='ui'>Slack</span>.",
+        "Deixe a ferramenta aberta. Você vai usá-la nos próximos passos."
       ],
-      check: ["O DIA LD abriu e está pronto para receber arquivos"],
-      attn: [],
-      todo: "Descrever aqui como o DIA LD é iniciado (link ou comando) e o que a pessoa deve ver na tela quando estiver pronto."
+      check: ["Baixei e extraí o ZIP do DIA LD", "O DIA LD abriu", "Cadastrei a chave Gemini em Configuração (se for a primeira vez)"],
+      attn: [
+        "A chave Gemini serve só para <b>gerar o livro</b> e o <b>ALT com IA</b>. A extração do PDF funciona sem chave.",
+        "Se ainda não recebeu a chave, peça no Slack antes de gerar o HTML e o ALT."
+      ]
     },
     {
       n: 6, phase: 2, title: "Separar um HTML de referência",
@@ -438,18 +444,19 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     },
     {
       n: 7, phase: 2, title: "Gerar o HTML no DIA LD",
-      tool: "DIA LD", access: "Acesso ao DIA LD",
-      lead: "O passo mais longo. A ferramenta faz boa parte, mas você decide quais imagens ficam.",
+      tool: "DIA LD", access: "DIA LD aberto + chave Gemini (Slack)",
+      links: [["Pasta do Drive (DIA LD)", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
+      lead: "O passo mais longo. A ferramenta faz boa parte, mas você decide quais imagens ficam. Sem chave Gemini dá para extrair o PDF; para gerar o livro e o ALT com IA, a chave precisa estar em Configuração.",
       doList: [
         "Suba o <b>PDF escolhido</b> (o da sua disciplina).",
-        "Espere a ferramenta gerar o <b>JSON</b> e extrair as <b>imagens</b>.",
+        "Espere a ferramenta gerar o <b>JSON</b> e extrair as <b>imagens</b> (isso funciona sem chave).",
         "Abra a <b>pasta de imagens</b> e exclua o que não faz sentido.",
-        "Rode a geração do <b>ALT com IA</b> (texto alternativo das imagens).",
+        "Confirme que a <b>chave Gemini</b> (enviada no Slack) está em Configuração e rode a geração do <b>ALT com IA</b>.",
         "Siga para a próxima etapa e suba o <b>HTML de referência</b>.",
-        "Aguarde a ferramenta terminar.",
+        "Aguarde a ferramenta terminar a geração do livro.",
         "Baixe o <b>zip</b> com o HTML e as imagens."
       ],
-      check: ["Excluí as imagens sem sentido antes de gerar o ALT", "O ALT foi gerado", "Baixei o zip com HTML e imagens"],
+      check: ["Excluí as imagens sem sentido antes de gerar o ALT", "A chave Gemini está cadastrada", "O ALT foi gerado", "Baixei o zip com HTML e imagens"],
       attn: ["Limpe as imagens <b>antes</b> de gerar o ALT. Assim a IA não gasta texto com imagem que vai sair.", "Imagens soltas, como ícones criados à mão, não vêm pelo JSON. O passo 8 cuida disso."]
     },
     {
@@ -545,7 +552,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     ["Divisor de PDF", "Dividir o PDF por disciplina", "2", "https://divisor-pdf.netlify.app/"],
     ["Drive do projeto (2027_L1)", "Baixar 2027_L1 (GERAL + L1/AI/MAT...) e guardar PDF/HTML", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
     ["Planilha de controle (LD_Novos)", "Reservar capítulo, filtrar pelo seu nome e registrar o link", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"],
-    ["DIA LD", "Gerar JSON, extrair imagens, ALT por IA e HTML", "5, 7", ""],
+    ["DIA LD", "Baixar no Drive, extrair o ZIP e abrir; chave Gemini pelo Slack", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
     ["Visual Studio Code ou Cursor", "Abrir e editar o código-fonte do livro digital (HTML). Se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]]],
     ["Biblioteca de códigos do LD", "Consultar códigos, padrões e questões interativas", "9, 11", "https://luizsb.github.io/Biblioteca_LD/"],
     ["Manual de programação SAE", "Consultar regras e padrões de programação do LD", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"],
@@ -556,7 +563,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
   var GLOSS = [
     ["LD", "Livro Digital, o produto que este fluxo entrega."],
     ["SAE", "Linha de livros à qual este tutorial se aplica. Aqui está o fluxo de criação dos livros digitais novos, feito internamente pelo time. O aproveitamento é terceirizado e fica fora daqui."],
-    ["DIA LD", "Ferramenta que recebe o PDF e devolve o HTML do capítulo com as imagens, gerando o JSON e o ALT no caminho."],
+    ["DIA LD", "Ferramenta que recebe o PDF e devolve o HTML do capítulo. Baixa no Drive, extrai o ZIP e abre pelo DIA-LD.bat. A chave Gemini (enviada no Slack) entra em Configuração na primeira vez — só para gerar o livro e o ALT com IA; a extração do PDF funciona sem chave."],
     ["JSON", "Arquivo de dados que o DIA LD gera a partir do PDF para montar o HTML."],
     ["ALT", "Texto alternativo das imagens, gerado com IA dentro do DIA LD."],
     ["Biblioteca de códigos", "Página com os códigos mais usados no livro, padrões e questões interativas. Ajuda a decidir qual código aplicar."],

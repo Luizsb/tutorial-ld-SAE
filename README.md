@@ -115,10 +115,9 @@ Ao mudar a ordem ou a quantidade de passos, revise também: o texto das fases em
 
 Marcadas como "A completar" na própria página:
 
-- [ ] Passo 5: como abrir o DIA LD, com link, e o que a pessoa deve ver quando estiver pronto.
+- [x] Passo 5: baixar DIA LD no Drive, extrair ZIP, abrir DIA-LD.bat e cadastrar chave Gemini (Slack).
 - [ ] Passo 10: quem faz o cotejo e como o capítulo é encaminhado.
 - [ ] Passo 11: o que fazer com ajustes do cotejo que não fazem sentido.
-- [ ] Link / como iniciar o DIA LD.
 - [ ] Confirmar no Drive o pacote 2027_L1 (GERAL + L1 com AI/MAT...) pronto para download.
 - [ ] Seção de problemas comuns por passo ("Se der ruim").
 - [ ] Página de pré-requisitos (o que a pessoa precisa saber antes de começar).
