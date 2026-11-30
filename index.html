@@ -382,17 +382,17 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       n: 3, phase: 1, title: "Subir os PDFs no Drive compartilhado",
       tool: "Google Drive (pasta do projeto)", access: "Acesso à pasta do Drive do LD",
       links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "Cada PDF cortado tem um endereço certo no Drive. Nessa pasta também ficam a entrega, o PDF e a estrutura geral do LD.",
-      path: ["Pasta do Drive", "PDF", "Entrega", "Geral (estrutura do LD)"],
+      lead: "No Drive ficam o PDF cortado e o pacote pronto da estrutura do LD (ex.: 2027_L1), com GERAL e as pastas de disciplina.",
+      path: ["Drive do projeto", "2027_L1", "GERAL + L1", "AI / MAT / ..."],
       doPath: true,
       doList: [
         "Abra a <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>pasta do Drive do projeto</a>.",
-        "Use a pasta de <b>PDF</b> para guardar os arquivos cortados por disciplina.",
-        "A pasta de <b>entrega</b> é onde o capítulo produzido vai ficar organizado.",
-        "A pasta <b>geral</b> traz a estrutura que faz o Livro Digital funcionar na máquina — mantenha esses arquivos no lugar."
+        "Guarde os PDFs cortados na pasta de <b>PDF</b> correspondente.",
+        "Localize o pacote <span class='ui'>2027_L1</span> — ele já vem com a pasta <span class='ui'>GERAL</span> (estrutura que faz o LD funcionar na máquina) e a pasta <span class='ui'>L1</span>.",
+        "Dentro de <span class='ui'>L1</span> ficam as disciplinas (ex.: <span class='ui'>AI</span>, <span class='ui'>MAT</span>). É nessa estrutura que o HTML novo entra depois (passo 8)."
       ],
-      check: ["Consegui abrir a pasta do Drive", "Sei onde ficam PDF, entrega e geral", "Os PDFs cortados foram para a pasta certa"],
-      attn: ["Subir na pasta errada atrapalha quem pegar o capítulo depois.", "O time ainda vai completar o conteúdo dessa pasta no Drive; se algo estiver faltando, avise no encontro."]
+      check: ["Consegui abrir a pasta do Drive", "Achei o pacote 2027_L1 com GERAL e L1", "Os PDFs cortados foram para a pasta certa"],
+      attn: ["Não mexa na pasta GERAL: ela é a base para o livro abrir na máquina.", "O time ainda pode completar arquivos nessa pasta; se algo estiver faltando, avise no encontro."]
     },
     {
       n: 4, phase: 2, title: "Escolher e reservar um capítulo na planilha",
@@ -453,19 +453,20 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     },
     {
       n: 8, phase: 2, title: "Guardar HTML e imagens na pasta da disciplina",
-      tool: "Google Drive", access: "Edição nas pastas do volume",
+      tool: "Google Drive (pacote 2027_L1)", access: "Acesso à pasta do Drive do LD",
       links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "A pasta da disciplina / entrega guarda também o que veio de volumes antigos. Não limpe nada.",
-      path: ["Drive do projeto", "Entrega", "Disciplina"],
+      lead: "Baixe o pacote pronto com GERAL + L1 e coloque o HTML novo dentro da disciplina certa.",
+      path: ["2027_L1", "GERAL", "L1", "MAT (ou AI...)", "HTML novo"],
       doPath: true,
       doList: [
-        "Abra a <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>pasta do Drive</a> e entre na área de <b>entrega</b> / disciplina correspondente.",
-        "<b>Mantenha as pastas antigas</b> (como a do V1). Parte das imagens são ícones criados à mão e não vêm pelo JSON.",
-        "Adicione nessa pasta as <b>imagens que vieram do DIA LD</b>.",
-        "Adicione também o <b>HTML</b> gerado."
+        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive</a>, baixe o pacote <span class='ui'>2027_L1</span>.",
+        "Dentro dele já vêm <span class='ui'>GERAL</span> (estrutura do LD na máquina) e <span class='ui'>L1</span>.",
+        "Abra <span class='ui'>L1</span> e entre na pasta da disciplina do seu capítulo (ex.: <span class='ui'>MAT</span>, <span class='ui'>AI</span>).",
+        "Dentro dessa disciplina, coloque o <b>HTML novo</b> gerado no DIA LD e as <b>imagens</b>.",
+        "<b>Não apague nem mova a pasta GERAL</b> — sem ela o livro não abre direito na máquina."
       ],
-      check: ["As pastas antigas continuam no lugar", "Imagens do DIA LD e HTML estão na pasta da disciplina"],
-      attn: ["Apagar a pasta antiga some com os ícones que só existem lá."]
+      check: ["Baixei o 2027_L1", "GERAL e L1 estão no pacote", "O HTML novo está dentro da disciplina certa (ex.: L1/MAT)", "A pasta GERAL continua intacta"],
+      attn: ["Exemplo: HTML de Matemática vai em <span class='ui'>2027_L1 / L1 / MAT</span>.", "Apagar a GERAL ou misturar disciplina quebra a estrutura do LD."]
     },
     {
       n: 9, phase: 3, title: "Conferir PDF e HTML lado a lado",
@@ -541,7 +542,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
   var TOOLS = [
     ["Assets", "Baixar o PDF do professor", "1", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin"],
     ["Divisor de PDF", "Dividir o PDF por disciplina", "2", "https://divisor-pdf.netlify.app/"],
-    ["Drive do projeto (PDF, entrega e geral)", "Pastas de PDF, entrega e estrutura do LD na máquina", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
+    ["Drive do projeto (2027_L1)", "Baixar 2027_L1 (GERAL + L1/AI/MAT...) e guardar PDF/HTML", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
     ["Planilha de controle (LD_Novos)", "Reservar capítulo, filtrar pelo seu nome e registrar o link", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"],
     ["DIA LD", "Gerar JSON, extrair imagens, ALT por IA e HTML", "5, 7", ""],
     ["Visual Studio Code ou Cursor", "Abrir e editar o código-fonte do livro digital (HTML)", "9, 11", ""],

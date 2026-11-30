@@ -119,7 +119,7 @@ Marcadas como "A completar" na própria página:
 - [ ] Passo 10: quem faz o cotejo e como o capítulo é encaminhado.
 - [ ] Passo 11: o que fazer com ajustes do cotejo que não fazem sentido.
 - [ ] Link / como iniciar o DIA LD.
-- [ ] Completar no Drive as pastas de PDF, entrega e geral (estrutura do LD) para o projeto de exemplo.
+- [ ] Confirmar no Drive o pacote 2027_L1 (GERAL + L1 com AI/MAT...) pronto para download.
 - [ ] Seção de problemas comuns por passo ("Se der ruim").
 - [ ] Página de pré-requisitos (o que a pessoa precisa saber antes de começar).
 - [ ] Prints das ferramentas nos passos.
