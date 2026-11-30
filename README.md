@@ -118,7 +118,8 @@ Marcadas como "A completar" na própria página:
 - [ ] Passo 5: como abrir o DIA LD, com link, e o que a pessoa deve ver quando estiver pronto.
 - [ ] Passo 10: quem faz o cotejo e como o capítulo é encaminhado.
 - [ ] Passo 11: o que fazer com ajustes do cotejo que não fazem sentido.
-- [ ] Links do DIA LD, da pasta do Drive e da planilha de controle do volume na página "Acessos e ferramentas".
+- [ ] Link / como iniciar o DIA LD.
+- [ ] Completar no Drive as pastas de PDF, entrega e geral (estrutura do LD) para o projeto de exemplo.
 - [ ] Seção de problemas comuns por passo ("Se der ruim").
 - [ ] Página de pré-requisitos (o que a pessoa precisa saber antes de começar).
 - [ ] Prints das ferramentas nos passos.
