@@ -134,7 +134,8 @@ ol.do .do-num {
 .checks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; flex: 1; min-width: 0; }
 .checks input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--ok); flex: none; }
 .checks input:checked + span { color: var(--muted); text-decoration: line-through; }
-.checks .check-row { display: flex; gap: 8px; align-items: stretch; }
+.checks .check-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.checks .check-row > label { flex: 1 1 280px; }
 .checks .check-row > .btn { align-self: center; flex: none; }
 
 .attn { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 16px; max-width: 70ch; }
@@ -470,7 +471,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     },
     {
       n: 9, phase: 3, title: "Conferir PDF e HTML lado a lado",
-      tool: "PDF, navegador e editor de código (VS Code ou Cursor)", access: "Visual Studio Code ou Cursor instalado", links: [["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
+      tool: "PDF, navegador e editor de código (VS Code ou Cursor)", access: "Visual Studio Code ou Cursor instalado", links: [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"], ["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
       lead: "A conferência é a principal garantia de qualidade da sua entrega.",
       doList: [
         "Abra o <b>PDF</b> e o <b>HTML gerado</b> lado a lado no navegador.",
@@ -480,7 +481,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
         "Ficou em dúvida sobre qual código aplicar? Consulte a <a href='https://luizsb.github.io/Biblioteca_LD/' target='_blank' rel='noopener'>Biblioteca de códigos do LD</a> e o <a href='https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing' target='_blank' rel='noopener'>Manual de programação SAE</a>."
       ],
       check: ["Todo o conteúdo do PDF aparece no HTML", "Imagens estão nos lugares certos", "As atividades interativas funcionam", "Consigo abrir o HTML no VS Code ou no Cursor"],
-      attn: ["Sem editor instalado (Visual Studio Code ou Cursor), fica difícil revisar e corrigir o código-fonte do capítulo.", "Atividades interativas pedem teste de verdade: clique, responda e veja o retorno."]
+      attn: ["Se ainda não tiver editor, baixe o <a href='https://code.visualstudio.com/download' target='_blank' rel='noopener'>Visual Studio Code</a> ou o <a href='https://cursor.com/pt-BR/download' target='_blank' rel='noopener'>Cursor</a> antes de seguir.", "Atividades interativas pedem teste de verdade: clique, responda e veja o retorno."]
     },
     {
       n: 10, phase: 3, title: "Passar pelo cotejo",
@@ -497,7 +498,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     },
     {
       n: 11, phase: 3, title: "Aplicar os ajustes do cotejo",
-      tool: "HTML no Visual Studio Code ou Cursor", access: "Visual Studio Code ou Cursor instalado", links: [["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
+      tool: "HTML no Visual Studio Code ou Cursor", access: "Visual Studio Code ou Cursor instalado", links: [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"], ["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
       lead: "Nem todo apontamento precisa virar mudança. Você decide com critério.",
       doList: [
         "Leia os ajustes apontados no cotejo.",
@@ -545,7 +546,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     ["Drive do projeto (2027_L1)", "Baixar 2027_L1 (GERAL + L1/AI/MAT...) e guardar PDF/HTML", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
     ["Planilha de controle (LD_Novos)", "Reservar capítulo, filtrar pelo seu nome e registrar o link", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"],
     ["DIA LD", "Gerar JSON, extrair imagens, ALT por IA e HTML", "5, 7", ""],
-    ["Visual Studio Code ou Cursor", "Abrir e editar o código-fonte do livro digital (HTML)", "9, 11", ""],
+    ["Visual Studio Code ou Cursor", "Abrir e editar o código-fonte do livro digital (HTML). Se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]]],
     ["Biblioteca de códigos do LD", "Consultar códigos, padrões e questões interativas", "9, 11", "https://luizsb.github.io/Biblioteca_LD/"],
     ["Manual de programação SAE", "Consultar regras e padrões de programação do LD", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"],
     ["Bigodão e portal", "Publicar o capítulo (login enviado pelo Slack ou no encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters"],
@@ -561,7 +562,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     ["Biblioteca de códigos", "Página com os códigos mais usados no livro, padrões e questões interativas. Ajuda a decidir qual código aplicar."],
     ["Manual de programação SAE", "Documento de consulta com regras e padrões de programação do Livro Digital SAE."],
     ["LD_Novos", "Aba da planilha de controle dos livros digitais novos. Na coluna J aparece o LD com o nome da pessoa; use o filtro/visualização com o seu nome."],
-    ["Visual Studio Code / Cursor", "Editores para abrir o código-fonte do livro digital (HTML). Precisam estar instalados antes da validação e dos ajustes do cotejo."],
+    ["Visual Studio Code / Cursor", "Editores para abrir o código-fonte do livro digital (HTML). Se não tiver, baixe em code.visualstudio.com/download ou cursor.com/pt-BR/download."],
     ["Bookmarks", "Marcadores do PDF usados no Assistente de Divisão. No SAE, carregar com o modelo do SAS costuma separar melhor por disciplina."],
     ["Cotejo", "Etapa de conferência do capítulo depois de produzido, que devolve apontamentos de ajuste."],
     ["Bigodão", "Ferramenta onde o capítulo é subido antes de ganhar link no portal. Fica em bigodao.sae.digital."],
@@ -1168,14 +1169,18 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 
   function pageAcessos() {
     var h = '<div class="page"><p class="eyebrow" style="color:var(--accent)">Antes do Encontro 1</p><h1>Acessos e ferramentas</h1>' +
-      '<p class="lead">Teste tudo <b>antes</b> do encontro para não travar no dia. Em alguns casos basta abrir o link; em outros, como Drive ou planilha, pode ser preciso pedir acesso ao time. No DIA LD, confira se consegue baixar e rodar o executável. Para o código-fonte do livro digital, tenha o <b>Visual Studio Code</b> ou o <b>Cursor</b> instalado.</p>' +
+      '<p class="lead">Teste tudo <b>antes</b> do encontro para não travar no dia. Em alguns casos basta abrir o link; em outros, como Drive ou planilha, pode ser preciso pedir acesso ao time. No DIA LD, confira se consegue baixar e rodar o executável. Para o código-fonte do livro digital, tenha o <b>Visual Studio Code</b> ou o <b>Cursor</b> instalado — se não tiver, baixe um dos dois pelos botões da lista.</p>' +
       '<h2>Verifique se você consegue usar</h2><ul class="checks">';
     TOOLS.forEach(function (t, i) {
       var k = "acc-" + i;
       var label = "Consigo usar: <b>" + esc(t[0]) + "</b> — " + esc(t[1]) + " (passos " + esc(t[2]) + ")";
       h += '<li class="check-row"><label><input type="checkbox" data-k="' + k + '"' + (store.checks[k] ? " checked" : "") + "><span>" + label + "</span></label>";
       if (t[3]) {
-        h += linkBtn("Abrir", t[3]);
+        if (Array.isArray(t[3])) {
+          t[3].forEach(function (lnk) { h += linkBtn(lnk[0], lnk[1]); });
+        } else {
+          h += linkBtn("Abrir", t[3]);
+        }
       }
       h += "</li>";
     });
