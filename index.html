@@ -356,6 +356,9 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     { id: 4, name: "Publicação e pagamento", range: "Passos 12 e 13", color: "var(--p4)", blurb: "Subir no Bigodão, registrar o link e liberar o pagamento." }
   ];
 
+  // Capítulo de prática deste treinamento
+  var EX = { linha: "AI", ano: "5º", vol: "V1", disc: "MAT", cap: "2", label: "AI · 5º · V1 · MAT · cap. 2" };
+
   var STEPS = [
     {
       n: 1, phase: 1, title: "Baixar o PDF do professor no Assets",
@@ -415,10 +418,10 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
         "Vá na aba <span class='ui'>LD_Novos</span>.",
         "Na <b>coluna J</b> fica o LD com o <b>nome da pessoa</b> responsável.",
         "Para ver só os seus itens, use o <b>filtro / visualização</b> com o seu nome (ex.: Juliana) — fica na lista de visualizações da planilha.",
-        "Escolha um <b>capítulo e disciplina</b> para produzir. Exemplo deste tutorial: <b>Geografia, 5º ano</b>.",
-        "Confirme que o <b>seu nome</b> está na linha desse capítulo (ou reserve colocando o nome, se ainda estiver livre)."
+        "Neste treinamento, o capítulo de prática é: <b>AI · 5º · V1 · MAT · cap. 2</b> (Matemática, capítulo 2).",
+        "Na planilha, localize essa linha e confirme que o <b>seu nome</b> está nela (ou reserve colocando o nome, se ainda estiver livre)."
       ],
-      check: ["Abri a aba LD_Novos", "Achei meus itens pelo filtro com o meu nome", "Meu nome está na linha do capítulo", "Conferi que ninguém tinha pegado esse capítulo antes"],
+      check: ["Abri a aba LD_Novos", "Achei a linha AI 5º V1 MAT cap. 2", "Meu nome está na linha do capítulo", "Conferi que ninguém tinha pegado esse capítulo antes"],
       attn: ["O filtro por nome evita se perder na planilha cheia. Use a visualização com o seu nome sempre que for trabalhar.", "Olhe a data de recebimento do segmento antes de escolher. Ela define o prazo do seu capítulo."]
     },
     {
@@ -443,14 +446,14 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       n: 6, phase: 2, title: "Separar um HTML de referência",
       tool: "Google Drive", access: "Leitura nas pastas do volume anterior",
       links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "O DIA LD precisa de um exemplo de como o HTML dessa disciplina deve ficar.",
+      lead: "O DIA LD precisa de um exemplo de como o HTML de Matemática (MAT) deve ficar.",
       doList: [
-        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive do projeto</a>, vá ao volume anterior (por exemplo, <span class='ui'>V1</span>).",
-        "Pegue um <b>arquivo HTML da mesma disciplina e ano</b>. No exemplo: Geografia, 5º ano.",
+        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive do projeto</a>, busque um HTML de referência da mesma disciplina e ano: <b>MAT · 5º</b>.",
+        "Como o capítulo de prática é o <b>MAT cap. 2</b> do <b>AI 5º V1</b>, use um HTML de MAT 5º já pronto (outro capítulo ou edição anterior).",
         "Deixe o arquivo à mão para o próximo passo."
       ],
-      check: ["O HTML de referência é da mesma disciplina e do mesmo ano do capítulo"],
-      attn: ["Referência de outra disciplina gera um HTML com estrutura diferente da esperada."]
+      check: ["O HTML de referência é de MAT 5º (mesma disciplina e ano)"],
+      attn: ["Referência de outra disciplina (ex.: AI em vez de MAT) gera um HTML com estrutura diferente da esperada."]
     },
     {
       n: 7, phase: 2, title: "Gerar o HTML no DIA LD",
@@ -458,7 +461,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       links: [["Pasta do Drive (DIA LD)", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
       lead: "O passo mais longo. A ferramenta faz boa parte, mas você decide quais imagens ficam. Sem chave Gemini dá para extrair o PDF; para gerar o livro e o ALT com IA, a chave precisa estar em Configuração.",
       doList: [
-        "Suba o <b>PDF escolhido</b> (o da sua disciplina).",
+        "Suba o <b>PDF do MAT cap. 2</b> (AI · 5º · V1).",
         "Espere a ferramenta gerar o <b>JSON</b> e extrair as <b>imagens</b> (isso funciona sem chave).",
         "Abra a <b>pasta de imagens</b> e exclua o que não faz sentido.",
         "Confirme que a <b>chave Gemini</b> (enviada no Slack) está em Configuração e rode a geração do <b>ALT com IA</b>.",
@@ -473,18 +476,18 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       n: 8, phase: 2, title: "Guardar HTML e imagens na pasta da disciplina",
       tool: "Google Drive (pacote 2027_L1)", access: "Acesso à pasta do Drive do LD",
       links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "Baixe o pacote pronto com GERAL + L1 e coloque o HTML novo dentro da disciplina certa.",
-      path: ["2027_L1", "GERAL", "L1", "MAT (ou AI...)", "HTML novo"],
+      lead: "Baixe o pacote pronto com GERAL + L1 e coloque o HTML do MAT cap. 2 dentro da pasta MAT.",
+      path: ["2027_L1", "GERAL", "L1", "MAT", "HTML do cap. 2"],
       doPath: true,
       doList: [
         "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive</a>, baixe o pacote <span class='ui'>2027_L1</span>.",
         "Dentro dele já vêm <span class='ui'>GERAL</span> (estrutura do LD na máquina) e <span class='ui'>L1</span>.",
-        "Abra <span class='ui'>L1</span> e entre na pasta da disciplina do seu capítulo (ex.: <span class='ui'>MAT</span>, <span class='ui'>AI</span>).",
-        "Dentro dessa disciplina, coloque o <b>HTML novo</b> gerado no DIA LD e as <b>imagens</b>.",
+        "Abra <span class='ui'>L1</span> e entre na pasta <span class='ui'>MAT</span> (disciplina do capítulo de prática).",
+        "Dentro de <span class='ui'>MAT</span>, coloque o <b>HTML novo</b> do cap. 2 gerado no DIA LD e as <b>imagens</b>.",
         "<b>Não apague nem mova a pasta GERAL</b> — sem ela o livro não abre direito na máquina."
       ],
-      check: ["Baixei o 2027_L1", "GERAL e L1 estão no pacote", "O HTML novo está dentro da disciplina certa (ex.: L1/MAT)", "A pasta GERAL continua intacta"],
-      attn: ["Exemplo: HTML de Matemática vai em <span class='ui'>2027_L1 / L1 / MAT</span>.", "Apagar a GERAL ou misturar disciplina quebra a estrutura do LD."]
+      check: ["Baixei o 2027_L1", "GERAL e L1 estão no pacote", "O HTML do MAT cap. 2 está em L1/MAT", "A pasta GERAL continua intacta"],
+      attn: ["Destino deste treinamento: <span class='ui'>2027_L1 / L1 / MAT</span>.", "Apagar a GERAL ou colocar o HTML em outra disciplina (ex.: AI) quebra a estrutura do LD."]
     },
     {
       n: 9, phase: 3, title: "Conferir PDF e HTML lado a lado",
@@ -1175,8 +1178,8 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       '<div class="card"><strong>Antes do encontro.</strong><br>Abra <a href="#acessos">Acessos e ferramentas</a>, marque o que já consegue usar e peça o que faltar. Assim o Encontro 1 começa sem surpresa.</div>' +
       '<div class="card"><strong>Passos bloqueados.</strong><br>O detalhe de cada etapa só abre depois do Encontro 1, com a senha que o time passa na hora.</div>' +
       "</div>" +
-      "<h2>Projeto de exemplo</h2>" +
-      '<p>O fluxo usa como exemplo <b>um capítulo de Geografia, 5º ano</b>, de um volume novo (V2) com HTML de referência do V1. Qualquer disciplina segue o mesmo caminho.</p>' +
+      "<h2>Capítulo de prática</h2>" +
+      '<p>Neste treinamento você produz: <b>' + esc(EX.label) + '</b> — Matemática, capítulo 2, do livro AI 5º V1. O HTML de referência deve ser de <b>MAT 5º</b>. O mesmo caminho vale para qualquer outro capítulo depois.</p>' +
       '<div class="attn"><strong>Escopo.</strong> Este guia cobre a criação dos livros digitais novos do SAE, que o time faz internamente. O aproveitamento é terceirizado e não entra aqui.</div>' +
       '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Você já começou." : "Módulos liberados.") : "Prepare os acessos antes do dia 07/12.") + '</span><span>' +
         (unlocked && store.last && /^passo-/.test(store.last) ? '<a class="btn primary" href="#' + store.last + '">Continuar no ' + store.last.replace("passo-", "passo ") + ' &rarr;</a> ' : "") +
