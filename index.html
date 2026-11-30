@@ -130,13 +130,18 @@ ol.do .do-num {
 }
 .ui { font-family: var(--font-mono); font-size: 13.5px; background: var(--accent-soft); border-radius: 5px; padding: 1px 7px; white-space: nowrap; }
 
-.checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; max-width: 70ch; }
-.checks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; flex: 1; min-width: 0; }
+.checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; max-width: 72ch; }
+.checks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
 .checks input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--ok); flex: none; }
 .checks input:checked + span { color: var(--muted); text-decoration: line-through; }
-.checks .check-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
-.checks .check-row > label { flex: 1 1 280px; }
-.checks .check-row > .btn { align-self: center; flex: none; }
+.checks .check-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.checks .check-row > label { width: 100%; }
+.checks .check-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.checks .check-actions .btn { white-space: nowrap; text-align: center; }
+@media (max-width: 640px) {
+  .checks .check-row { grid-template-columns: 1fr; }
+  .checks .check-actions { flex-direction: row; flex-wrap: wrap; }
+}
 
 .attn { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 16px; max-width: 70ch; }
 .attn ul { margin: 0; padding-left: 18px; }
@@ -553,7 +558,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     ["Drive do projeto (2027_L1)", "Baixar 2027_L1 (GERAL + L1/AI/MAT...) e guardar PDF/HTML", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
     ["Planilha de controle (LD_Novos)", "Reservar capítulo, filtrar pelo seu nome e registrar o link", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"],
     ["DIA LD", "Baixar no Drive, extrair o ZIP e abrir; chave Gemini pelo Slack", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
-    ["Visual Studio Code ou Cursor", "Abrir e editar o código-fonte do livro digital (HTML). Se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]]],
+    ["Visual Studio Code ou Cursor", "Editar o HTML do livro — se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]]],
     ["Biblioteca de códigos do LD", "Consultar códigos, padrões e questões interativas", "9, 11", "https://luizsb.github.io/Biblioteca_LD/"],
     ["Manual de programação SAE", "Consultar regras e padrões de programação do LD", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"],
     ["Bigodão e portal", "Publicar o capítulo (login enviado pelo Slack ou no encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters"],
@@ -1183,11 +1188,13 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       var label = "Consigo usar: <b>" + esc(t[0]) + "</b> — " + esc(t[1]) + " (passos " + esc(t[2]) + ")";
       h += '<li class="check-row"><label><input type="checkbox" data-k="' + k + '"' + (store.checks[k] ? " checked" : "") + "><span>" + label + "</span></label>";
       if (t[3]) {
+        h += '<div class="check-actions">';
         if (Array.isArray(t[3])) {
           t[3].forEach(function (lnk) { h += linkBtn(lnk[0], lnk[1]); });
         } else {
           h += linkBtn("Abrir", t[3]);
         }
+        h += "</div>";
       }
       h += "</li>";
     });
