@@ -27,7 +27,7 @@ Além dos passos, a página tem: **Visão geral**, **Acessos e ferramentas**, **
 
 Cada passo traz: ferramenta usada, acesso necessário, caminho de pastas quando existe, o que fazer, itens para conferir antes de seguir, pontos de atenção e links diretos.
 
-Projeto de exemplo usado ao longo do texto: um capítulo de **Geografia, 5º ano**, de um volume novo (V2), usando o HTML do V1 como referência.
+Capítulo de prática: **AI · 5º · V1 · MAT · cap. 2** (AI = linha Anos Iniciais; MAT = Matemática; HTML em `2027_L1/L1/MAT`; referência = HTML de MAT 5º).
 
 ## Estrutura da pasta
 
@@ -115,14 +115,11 @@ Ao mudar a ordem ou a quantidade de passos, revise também: o texto das fases em
 
 Marcadas como "A completar" na própria página:
 
-- [x] Passo 5: baixar DIA LD no Drive, extrair ZIP, abrir DIA-LD.bat e cadastrar chave Gemini (Slack).
-- [ ] Passo 10: quem faz o cotejo e como o capítulo é encaminhado.
-- [ ] Passo 11: o que fazer com ajustes do cotejo que não fazem sentido.
-- [ ] Confirmar no Drive o pacote 2027_L1 (GERAL + L1 com AI/MAT...) pronto para download.
-- [ ] Seção de problemas comuns por passo ("Se der ruim").
-- [ ] Página de pré-requisitos (o que a pessoa precisa saber antes de começar).
-- [ ] Prints das ferramentas nos passos.
-- [ ] Datas reais do plano de encontros.
+- [x] Fluxo revisado (13 passos): AI≠pasta de disciplina; produção vs validação do time; DIA LD + Gemini; destino L1/MAT.
+- [ ] Confirmar no Drive o pacote 2027_L1 e o ZIP do DIA LD prontos para download.
+- [ ] Canal exato do cotejo (se for outro além do Slack do time).
+- [ ] Datas dos Encontros 2–4.
+- [ ] Seção "Se der ruim" / prints (opcional).
 
 ## Trabalhando em dupla
 

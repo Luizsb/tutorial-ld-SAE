@@ -350,251 +350,242 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 <script>
 (function () {
   var PHASES = [
-    { id: 1, name: "Preparação", range: "Passos 1 a 3", color: "var(--p1)", blurb: "Buscar o PDF, separar por disciplina e deixar tudo no lugar certo do Drive." },
-    { id: 2, name: "Produção", range: "Passos 4 a 9", color: "var(--p2)", blurb: "Reservar o capítulo, gerar o HTML no DIA LD e editar com VS Code/Cursor, Biblioteca e Manual." },
-    { id: 3, name: "Validação", range: "Passos 10 e 11", color: "var(--p3)", blurb: "O time valida a entrega (cotejo). Depois você aplica os ajustes apontados." },
-    { id: 4, name: "Publicação e pagamento", range: "Passos 12 e 13", color: "var(--p4)", blurb: "Subir no Bigodão, registrar o link e liberar o pagamento." }
+    { id: 1, name: "Preparação", range: "Passos 1 a 3", color: "var(--p1)", blurb: "Baixar o PDF do professor, cortar por disciplina e organizar no Drive." },
+    { id: 2, name: "Produção", range: "Passos 4 a 9", color: "var(--p2)", blurb: "Reservar o capítulo, gerar o HTML no DIA LD, guardar em L1/MAT e conferir com o editor." },
+    { id: 3, name: "Validação", range: "Passos 10 e 11", color: "var(--p3)", blurb: "O time faz o cotejo da entrega; você aplica os ajustes." },
+    { id: 4, name: "Publicação e pagamento", range: "Passos 12 e 13", color: "var(--p4)", blurb: "Publicar no Bigodão, registrar o link e liberar o pagamento." }
   ];
 
-  // Capítulo de prática deste treinamento
+  // Capítulo de prática: AI = linha/segmento (Anos Iniciais), MAT = disciplina Matemática
   var EX = { linha: "AI", ano: "5º", vol: "V1", disc: "MAT", cap: "2", label: "AI · 5º · V1 · MAT · cap. 2" };
 
   var STEPS = [
     {
       n: 1, phase: 1, title: "Baixar o PDF do professor no Assets",
       tool: "Assets", access: "Acesso ao Assets", links: [["Abrir o Assets", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin"]],
-      lead: "Tudo começa pelo PDF do livro do professor, na versão final da gráfica.",
-      path: ["Segmento", "Ano", "Ano e Volume", "PDF_FINAL", "PDF_GRAFICA", "Livro do professor"],
+      lead: "Tudo começa pelo PDF do livro do professor (versão da gráfica). Neste treinamento: linha <b>AI</b>, <b>5º</b>, volume <b>V1</b>.",
+      path: ["Segmento AI", "Ano", "…_V1", "PDF_FINAL", "PDF_GRAFICA", "Livro do professor"],
       doPath: true,
       doList: [
-        "Abra o <span class='ui'>Assets</span> e escolha o <b>segmento</b> (EI, AI...).",
-        "Escolha o <b>ano</b> (2025, 2026...).",
-        "Escolha o <b>ano e volume</b>. Os nomes seguem o padrão <span class='ui'>SAE_AI_01_V1</span>, <span class='ui'>SAE_AI_01_V2</span>, <span class='ui'>SAE_AI_02_V1</span>...",
-        "Entre em <span class='ui'>PDF_FINAL</span>, depois em <span class='ui'>PDF_GRAFICA</span>.",
-        "Selecione o <b>livro do professor</b> e baixe."
+        "Abra o <span class='ui'>Assets</span> e escolha o segmento <b>AI</b> (Anos Iniciais — a linha do capítulo de prática).",
+        "Escolha o <b>ano</b> do ciclo em produção.",
+        "Escolha o volume <b>V1</b> (nomes no padrão <span class='ui'>SAE_AI_…_V1</span>). Não pegue V2 por engano.",
+        "Entre em <span class='ui'>PDF_FINAL</span> → <span class='ui'>PDF_GRAFICA</span>.",
+        "Baixe o <b>livro do professor</b> (não o do aluno)."
       ],
-      check: ["Baixei o livro do professor, não o do aluno", "O volume baixado é o do ciclo que vou produzir"],
-      attn: ["Confira o volume no nome do arquivo antes de seguir. V1 e V2 ficam lado a lado na mesma lista."]
+      check: ["Baixei o livro do professor", "É o volume AI 5º V1 do ciclo certo"],
+      attn: ["V1 e V2 ficam lado a lado: confira o nome do arquivo antes de baixar."]
     },
     {
       n: 2, phase: 1, title: "Cortar o PDF por disciplina",
       tool: "Divisor de PDF", access: "Acesso ao divisor de PDF", links: [["Abrir o divisor de PDF", "https://divisor-pdf.netlify.app/"]],
-      lead: "O PDF do professor vem inteiro. Aqui ele vira um arquivo por disciplina.",
+      lead: "O PDF do professor vem inteiro. Você separa por disciplina e fica com o PDF de <b>MAT</b> para o cap. 2.",
       doList: [
-        "Abra o divisor de PDF e suba o <b>PDF do professor</b>.",
-        "Clique em <span class='ui'>Assistente de Divisão</span>.",
-        "Clique em <span class='ui'>Carregar bookmarks</span> e use o <b>modelo do SAS</b> — no SAE ele costuma separar melhor por disciplina.",
-        "Confira se os capítulos já aparecem separados por disciplina.",
-        "Aplique a divisão.",
-        "Confira se tudo foi aplicado corretamente.",
-        "Baixe o <b>zip</b>."
+        "Abra o divisor e suba o <b>PDF do professor</b> baixado no passo 1.",
+        "Use <span class='ui'>Assistente de Divisão</span> → <span class='ui'>Carregar bookmarks</span> com o <b>modelo do SAS</b> (no SAE costuma cortar melhor).",
+        "Confira a prévia: as disciplinas devem aparecer separadas.",
+        "Aplique a divisão, confira o resultado e baixe o <b>zip</b>.",
+        "No zip, localize o PDF de <b>MAT</b> (é o que você usa nos próximos passos)."
       ],
-      check: ["Os capítulos estão separados por disciplina", "Nenhuma disciplina ficou de fora ou duplicada", "Baixei o zip"],
-      attn: ["Mesmo sendo tutorial de livros digitais do SAE, o Assistente com o modelo do SAS (Carregar bookmarks) costuma dar um corte mais limpo.", "Não pule a conferência: um corte errado aqui contamina todos os capítulos seguintes."]
+      check: ["O zip baixou", "Existe o PDF de MAT", "Nenhuma disciplina ficou de fora ou duplicada"],
+      attn: ["Corte errado aqui contamina o capítulo inteiro — confira a prévia antes de baixar."]
     },
     {
-      n: 3, phase: 1, title: "Subir os PDFs no Drive compartilhado",
+      n: 3, phase: 1, title: "Organizar PDFs e a estrutura no Drive",
       tool: "Google Drive (pasta do projeto)", access: "Acesso à pasta do Drive do LD",
       links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "No Drive ficam o PDF cortado e o pacote pronto da estrutura do LD (ex.: 2027_L1), com GERAL e as pastas de disciplina.",
-      path: ["Drive do projeto", "2027_L1", "GERAL + L1", "AI / MAT / ..."],
+      lead: "No Drive ficam os PDFs cortados e o pacote <span class='ui'>2027_L1</span>. O HTML só entra na pasta da disciplina no passo 8.",
+      path: ["Drive", "PDFs cortados", "2027_L1", "GERAL + L1/MAT"],
       doPath: true,
       doList: [
         "Abra a <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>pasta do Drive do projeto</a>.",
-        "Guarde os PDFs cortados na pasta de <b>PDF</b> correspondente.",
-        "Localize o pacote <span class='ui'>2027_L1</span> — ele já vem com a pasta <span class='ui'>GERAL</span> (estrutura que faz o LD funcionar na máquina) e a pasta <span class='ui'>L1</span>.",
-        "Dentro de <span class='ui'>L1</span> ficam as disciplinas (ex.: <span class='ui'>AI</span>, <span class='ui'>MAT</span>). É nessa estrutura que o HTML novo entra depois (passo 8)."
+        "Guarde os PDFs cortados na pasta de <b>PDF</b> do volume (incluindo o de MAT).",
+        "Confirme que existe o pacote <span class='ui'>2027_L1</span> com <span class='ui'>GERAL</span> (base do LD na máquina) e <span class='ui'>L1</span> (pastas por disciplina, entre elas <span class='ui'>MAT</span>).",
+        "Não coloque o HTML ainda — isso é o passo 8, depois de gerar no DIA LD."
       ],
-      check: ["Consegui abrir a pasta do Drive", "Achei o pacote 2027_L1 com GERAL e L1", "Os PDFs cortados foram para a pasta certa"],
-      attn: ["Não mexa na pasta GERAL: ela é a base para o livro abrir na máquina.", "O time ainda pode completar arquivos nessa pasta; se algo estiver faltando, avise no encontro."]
+      check: ["PDFs cortados estão no Drive", "Vi o pacote 2027_L1 com GERAL e L1/MAT"],
+      attn: ["Não mexa na pasta <span class='ui'>GERAL</span>.", "AI no nome do livro (linha) não é a pasta da disciplina: o HTML deste treinamento vai em <span class='ui'>L1/MAT</span>."]
     },
     {
-      n: 4, phase: 2, title: "Escolher e reservar um capítulo na planilha",
+      n: 4, phase: 2, title: "Reservar o capítulo na planilha",
       tool: "Planilha de controle (aba LD_Novos)", access: "Edição na planilha de controle",
       links: [["Abrir a planilha de controle", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"]],
-      lead: "Na planilha você vê o que é seu e reserva o capítulo. Assim ninguém faz o mesmo trabalho duas vezes.",
+      lead: "Reserve <b>AI · 5º · V1 · MAT · cap. 2</b> na planilha para ninguém duplicar o trabalho.",
       doList: [
-        "Abra a <a href='https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing' target='_blank' rel='noopener'>planilha de controle</a>.",
-        "Vá na aba <span class='ui'>LD_Novos</span>.",
-        "Na <b>coluna J</b> fica o LD com o <b>nome da pessoa</b> responsável.",
-        "Para ver só os seus itens, use o <b>filtro / visualização</b> com o seu nome (ex.: Juliana) — fica na lista de visualizações da planilha.",
-        "Neste treinamento, o capítulo de prática é: <b>AI · 5º · V1 · MAT · cap. 2</b> (Matemática, capítulo 2).",
-        "Na planilha, localize essa linha e confirme que o <b>seu nome</b> está nela (ou reserve colocando o nome, se ainda estiver livre)."
+        "Abra a <a href='https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing' target='_blank' rel='noopener'>planilha de controle</a> → aba <span class='ui'>LD_Novos</span>.",
+        "Na <b>coluna J</b> aparece o nome de quem está com o LD.",
+        "Use o <b>filtro / visualização</b> com o seu nome para ver só os seus itens.",
+        "Ache a linha <b>AI · 5º · V1 · MAT · cap. 2</b> e deixe o <b>seu nome</b> nela (reserve se estiver livre)."
       ],
-      check: ["Abri a aba LD_Novos", "Achei a linha AI 5º V1 MAT cap. 2", "Meu nome está na linha do capítulo", "Conferi que ninguém tinha pegado esse capítulo antes"],
-      attn: ["O filtro por nome evita se perder na planilha cheia. Use a visualização com o seu nome sempre que for trabalhar.", "Olhe a data de recebimento do segmento antes de escolher. Ela define o prazo do seu capítulo."]
+      check: ["Achei a linha do MAT cap. 2", "Meu nome está nessa linha"],
+      attn: ["Olhe a data de recebimento do segmento: ela define o prazo."]
     },
     {
-      n: 5, phase: 2, title: "Rodar o DIA LD",
-      tool: "DIA LD", access: "Pasta do Drive com o DIA LD + chave Gemini no Slack",
+      n: 5, phase: 2, title: "Instalar e abrir o DIA LD",
+      tool: "DIA LD", access: "ZIP no Drive + chave Gemini no Slack",
       links: [["Baixar o DIA LD no Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "O DIA LD é a ferramenta que transforma o PDF em HTML. Baixe no Drive, extrai e abre — na primeira vez cadastra a chave Gemini.",
+      lead: "O DIA LD transforma o PDF em HTML. Baixe, extraia, abra e cadastre a chave Gemini uma vez.",
       doList: [
-        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive do projeto</a>, baixe o <span class='ui'>DIA LD</span> (ZIP).",
-        "Extrai o ZIP na sua máquina.",
-        "Abra o <span class='ui'>DIA-LD.bat</span> (ou o atalho <span class='ui'>DIA-LD.lnk</span> / <span class='ui'>runtime\\electron\\DIA-LD.exe</span>).",
-        "Na primeira vez, vá em <span class='ui'>Configuração</span> e cadastre a <b>chave Gemini</b> — ela é enviada pelo <span class='ui'>Slack</span>.",
-        "Deixe a ferramenta aberta. Você vai usá-la nos próximos passos."
+        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive</a>, baixe o ZIP do <span class='ui'>DIA LD</span> e extraia.",
+        "Abra <span class='ui'>DIA-LD.bat</span> (ou <span class='ui'>DIA-LD.lnk</span> / <span class='ui'>runtime\\electron\\DIA-LD.exe</span>).",
+        "Na primeira vez: <span class='ui'>Configuração</span> → cole a <b>chave Gemini</b> enviada no <span class='ui'>Slack</span>.",
+        "Deixe o DIA LD aberto para o passo 7."
       ],
-      check: ["Baixei e extraí o ZIP do DIA LD", "O DIA LD abriu", "Cadastrei a chave Gemini em Configuração (se for a primeira vez)"],
-      attn: [
-        "A chave Gemini serve só para <b>gerar o livro</b> e o <b>ALT com IA</b>. A extração do PDF funciona sem chave.",
-        "Se ainda não recebeu a chave, peça no Slack antes de gerar o HTML e o ALT."
-      ]
+      check: ["DIA LD abriu", "Chave Gemini cadastrada (1ª vez)"],
+      attn: ["Sem chave dá para extrair o PDF; para gerar o livro e o ALT com IA a chave é obrigatória."]
     },
     {
-      n: 6, phase: 2, title: "Separar um HTML de referência",
-      tool: "Google Drive", access: "Leitura nas pastas do volume anterior",
+      n: 6, phase: 2, title: "Separar um HTML de referência (MAT 5º)",
+      tool: "Google Drive", access: "Leitura no Drive do projeto",
       links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "O DIA LD precisa de um exemplo de como o HTML de Matemática (MAT) deve ficar.",
+      lead: "O DIA LD precisa de um HTML de exemplo da <b>mesma disciplina e ano</b>: MAT 5º.",
       doList: [
-        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive do projeto</a>, busque um HTML de referência da mesma disciplina e ano: <b>MAT · 5º</b>.",
-        "Como o capítulo de prática é o <b>MAT cap. 2</b> do <b>AI 5º V1</b>, use um HTML de MAT 5º já pronto (outro capítulo ou edição anterior).",
-        "Deixe o arquivo à mão para o próximo passo."
+        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive</a>, pegue um HTML de <b>MAT 5º</b> já pronto (outro capítulo ou edição anterior).",
+        "Deixe o arquivo à mão — você sobe ele no passo 7."
       ],
-      check: ["O HTML de referência é de MAT 5º (mesma disciplina e ano)"],
-      attn: ["Referência de outra disciplina (ex.: AI em vez de MAT) gera um HTML com estrutura diferente da esperada."]
+      check: ["Tenho um HTML de referência de MAT 5º"],
+      attn: ["Referência de outra disciplina gera estrutura errada no HTML novo."]
     },
     {
       n: 7, phase: 2, title: "Gerar o HTML no DIA LD",
-      tool: "DIA LD", access: "DIA LD aberto + chave Gemini (Slack)",
-      links: [["Pasta do Drive (DIA LD)", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "O passo mais longo. A ferramenta faz boa parte, mas você decide quais imagens ficam. Sem chave Gemini dá para extrair o PDF; para gerar o livro e o ALT com IA, a chave precisa estar em Configuração.",
+      tool: "DIA LD (já aberto no passo 5)", access: "PDF de MAT + HTML de referência + chave Gemini",
+      lead: "Gere o capítulo: PDF → JSON/imagens → limpeza → ALT → HTML de referência → zip final.",
       doList: [
-        "Suba o <b>PDF do MAT cap. 2</b> (AI · 5º · V1).",
-        "Espere a ferramenta gerar o <b>JSON</b> e extrair as <b>imagens</b> (isso funciona sem chave).",
-        "Abra a <b>pasta de imagens</b> e exclua o que não faz sentido.",
-        "Confirme que a <b>chave Gemini</b> (enviada no Slack) está em Configuração e rode a geração do <b>ALT com IA</b>.",
-        "Siga para a próxima etapa e suba o <b>HTML de referência</b>.",
-        "Aguarde a ferramenta terminar a geração do livro.",
-        "Baixe o <b>zip</b> com o HTML e as imagens."
+        "Suba o <b>PDF de MAT</b> do cap. 2 (AI · 5º · V1).",
+        "Espere o <b>JSON</b> e a extração das <b>imagens</b>.",
+        "Abra a pasta de imagens e <b>exclua</b> o que não faz sentido <b>antes</b> do ALT.",
+        "Com a chave do passo 5 em Configuração, gere o <b>ALT com IA</b>.",
+        "Suba o <b>HTML de referência</b> (passo 6) e aguarde a geração do livro.",
+        "Baixe o <b>zip</b> com HTML e imagens."
       ],
-      check: ["Excluí as imagens sem sentido antes de gerar o ALT", "A chave Gemini está cadastrada", "O ALT foi gerado", "Baixei o zip com HTML e imagens"],
-      attn: ["Limpe as imagens <b>antes</b> de gerar o ALT. Assim a IA não gasta texto com imagem que vai sair.", "Imagens soltas, como ícones criados à mão, não vêm pelo JSON. O passo 8 cuida disso."]
+      check: ["Imagens limpas antes do ALT", "ALT gerado", "Zip com HTML e imagens baixado"],
+      attn: ["Ícones ou imagens feitas à mão podem não vir no JSON — inclua-as na pasta do capítulo no passo 8."]
     },
     {
-      n: 8, phase: 2, title: "Guardar HTML e imagens na pasta da disciplina",
-      tool: "Google Drive (pacote 2027_L1)", access: "Acesso à pasta do Drive do LD",
+      n: 8, phase: 2, title: "Guardar HTML e imagens em L1/MAT",
+      tool: "Pacote 2027_L1 no Drive", access: "Acesso ao Drive do LD",
       links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "Baixe o pacote pronto com GERAL + L1 e coloque o HTML do MAT cap. 2 dentro da pasta MAT.",
-      path: ["2027_L1", "GERAL", "L1", "MAT", "HTML do cap. 2"],
+      lead: "Coloque o resultado do DIA LD em <span class='ui'>2027_L1 / L1 / MAT</span>, sem mexer na GERAL.",
+      path: ["2027_L1", "GERAL (não mexer)", "L1", "MAT", "HTML + imagens"],
       doPath: true,
       doList: [
-        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive</a>, baixe o pacote <span class='ui'>2027_L1</span>.",
-        "Dentro dele já vêm <span class='ui'>GERAL</span> (estrutura do LD na máquina) e <span class='ui'>L1</span>.",
-        "Abra <span class='ui'>L1</span> e entre na pasta <span class='ui'>MAT</span> (disciplina do capítulo de prática).",
-        "Dentro de <span class='ui'>MAT</span>, coloque o <b>HTML novo</b> do cap. 2 gerado no DIA LD e as <b>imagens</b>.",
-        "<b>Não apague nem mova a pasta GERAL</b> — sem ela o livro não abre direito na máquina."
+        "Baixe o pacote <span class='ui'>2027_L1</span> no <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive</a> (se ainda não tiver na máquina).",
+        "Abra <span class='ui'>L1</span> → <span class='ui'>MAT</span>.",
+        "Coloque aí o <b>HTML do cap. 2</b>, as <b>imagens</b> do zip e qualquer imagem solta que faltou no JSON.",
+        "Mantenha a pasta <span class='ui'>GERAL</span> intacta."
       ],
-      check: ["Baixei o 2027_L1", "GERAL e L1 estão no pacote", "O HTML do MAT cap. 2 está em L1/MAT", "A pasta GERAL continua intacta"],
-      attn: ["Destino deste treinamento: <span class='ui'>2027_L1 / L1 / MAT</span>.", "Apagar a GERAL ou colocar o HTML em outra disciplina (ex.: AI) quebra a estrutura do LD."]
+      check: ["HTML e imagens estão em L1/MAT", "GERAL não foi alterada"],
+      attn: ["Destino deste treinamento: só <span class='ui'>L1/MAT</span> — não use outra pasta de disciplina."]
     },
     {
-      n: 9, phase: 2, title: "Conferir PDF e HTML lado a lado",
-      tool: "PDF, navegador e editor (VS Code ou Cursor)", access: "Ferramentas de produção instaladas", links: [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"], ["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
-      lead: "Antes de entregar ao time, você confere a própria produção: PDF contra HTML, com editor, Biblioteca e Manual.",
+      n: 9, phase: 2, title: "Conferir PDF e HTML (produção)",
+      tool: "VS Code ou Cursor + Biblioteca + Manual", access: "Editor instalado",
+      links: [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"], ["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
+      lead: "Última checagem sua antes de enviar ao time: PDF × HTML, no editor, com Biblioteca e Manual.",
       doList: [
-        "Abra o <b>PDF</b> e o <b>HTML gerado</b> lado a lado no navegador.",
-        "Abra o <b>código-fonte do HTML</b> no <span class='ui'>Visual Studio Code</span> ou no <span class='ui'>Cursor</span> — é nele que você lê e ajusta o livro digital.",
-        "Vá batendo se o conteúdo do PDF consta no HTML.",
-        "Teste também as <b>atividades interativas</b>.",
-        "Ficou em dúvida sobre qual código aplicar? Consulte a <a href='https://luizsb.github.io/Biblioteca_LD/' target='_blank' rel='noopener'>Biblioteca de códigos do LD</a> e o <a href='https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing' target='_blank' rel='noopener'>Manual de programação SAE</a>."
+        "Abra o <b>PDF de MAT</b> e o <b>HTML</b> lado a lado (navegador).",
+        "Abra o código-fonte no <span class='ui'>Visual Studio Code</span> ou no <span class='ui'>Cursor</span>.",
+        "Confira conteúdo, imagens e <b>atividades interativas</b> (teste de verdade).",
+        "Dúvida de código? Use a <a href='https://luizsb.github.io/Biblioteca_LD/' target='_blank' rel='noopener'>Biblioteca</a> e o <a href='https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing' target='_blank' rel='noopener'>Manual SAE</a>."
       ],
-      check: ["Todo o conteúdo do PDF aparece no HTML", "Imagens estão nos lugares certos", "As atividades interativas funcionam", "Consigo abrir o HTML no VS Code ou no Cursor"],
-      attn: ["Essa conferência faz parte da <b>produção</b>. A validação formal da entrega é do time (próximos passos).", "Atividades interativas pedem teste de verdade: clique, responda e veja o retorno."]
+      check: ["Conteúdo do PDF está no HTML", "Imagens ok", "Interativas funcionam"],
+      attn: ["Isto ainda é produção. A validação formal (cotejo) é do time, nos passos 10 e 11."]
     },
     {
-      n: 10, phase: 3, title: "Entregar para validação do time",
-      tool: "Cotejo / validação do time", access: "Canal com o time de validação",
-      lead: "A validação da entrega é feita pelo time. Você encaminha o capítulo e espera o cotejo.",
+      n: 10, phase: 3, title: "Entregar para o cotejo do time",
+      tool: "Validação do time", access: "Canal do time (Slack / combinado no encontro)",
+      lead: "Quem valida a entrega é o time. Você só encaminha e espera o retorno.",
       doList: [
-        "Com a produção fechada (passo 9 ok), encaminhe o capítulo para a <b>validação do time</b>.",
-        "Aguarde o <b>cotejo</b> — o time revisa a entrega e devolve apontamentos.",
-        "Não avance para publicação antes desse retorno."
+        "Com o passo 9 ok, avise no <b>canal do time</b> (Slack ou o meio combinado no encontro) que o <b>MAT cap. 2</b> está pronto para cotejo.",
+        "Aguarde os apontamentos.",
+        "Não publique no Bigodão antes desse retorno."
       ],
-      check: ["O capítulo foi encaminhado para a validação do time", "Recebi (ou estou aguardando) o retorno do cotejo"],
-      attn: ["Quem valida é o time, não a própria produção."],
-      todo: "Explicar como o capítulo é encaminhado ao cotejo (planilha, aviso no chat, outra forma) e quem do time faz essa etapa."
+      check: ["Avisei que está pronto para cotejo", "Estou aguardando ou já recebi o retorno"],
+      attn: ["Se o canal exato ainda não foi definido, alinhe no Encontro 1 ou com a supervisão."]
     },
     {
       n: 11, phase: 3, title: "Aplicar os ajustes do cotejo",
-      tool: "Retorno do time + editor de produção", access: "Apontamentos do cotejo",
-      lead: "Com o retorno do time, você aplica no HTML o que fizer sentido (usando o mesmo editor da produção).",
+      tool: "Retorno do time + editor", access: "Apontamentos do cotejo",
+      lead: "Aplique no HTML o que fizer sentido. Use o mesmo editor da produção.",
       doList: [
-        "Leia os ajustes apontados na <b>validação do time</b>.",
-        "Abra o código-fonte no <span class='ui'>Visual Studio Code</span> ou no <span class='ui'>Cursor</span>.",
-        "Aplique os que <b>fazem sentido</b>. Se precisar de outro código ou padrão, use a Biblioteca e o Manual (ferramentas de produção).",
-        "Se discordar de algum, siga a regra do time para justificar."
+        "Leia todos os apontamentos do time.",
+        "Abra o HTML no VS Code ou Cursor e aplique os que <b>fazem sentido</b> (Biblioteca/Manual se precisar de padrão).",
+        "Se algum ajuste não fizer sentido frente ao PDF, registre a justificativa com quem cotejou antes de publicar.",
+        "Salve o HTML atualizado em <span class='ui'>L1/MAT</span>."
       ],
-      check: ["Li todos os apontamentos do time", "Apliquei os que fazem sentido", "Salvei o HTML depois das alterações"],
-      attn: ["Aplicar sem avaliar também é risco: o cotejo pode apontar algo que o PDF original não pede."],
-      todo: "Registrar como o time trata os ajustes que não fazem sentido (responde no próprio apontamento, avisa quem fez o cotejo etc.)."
+      check: ["Li os apontamentos", "Apliquei o que faz sentido", "HTML salvo"],
+      attn: ["Não aplique no automático: o cotejo pode pedir algo que o PDF não pede."]
     },
     {
-      n: 12, phase: 4, title: "Subir o capítulo no Bigodão e registrar o link",
-      tool: "Bigodão, portal e planilha de controle", access: "Acesso ao Bigodão e ao portal",
-      lead: "O capítulo só conta como entregue quando o link está na planilha.",
-      path: ["Bigodão", "Portal", "Livro do ano", "Link do capítulo", "Planilha"],
+      n: 12, phase: 4, title: "Publicar no Bigodão e registrar o link",
+      tool: "Bigodão, portal e planilha LD_Novos", access: "Login do Bigodão (Slack ou encontro)",
+      links: [["Abrir o Bigodão", "https://bigodao.sae.digital/livro-digital/chapters"], ["Abrir a planilha de controle", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"]],
+      lead: "A entrega só conta quando o capítulo está no portal e o link está na planilha.",
+      path: ["Bigodão", "Portal", "Link", "Planilha LD_Novos"],
       doPath: true,
       cred: true,
       doList: [
-        "Entre no <a href='https://bigodao.sae.digital/livro-digital/chapters' target='_blank' rel='noopener'>Bigodão</a> com o login que o time te enviar e suba o capítulo na área de capítulos do Livro Digital.",
-        "Abra o <b>livro do ano correspondente</b> no portal.",
-        "Pegue o <b>link do capítulo</b>.",
-        "Cole o link na linha do capítulo na <a href='https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing' target='_blank' rel='noopener'>planilha de controle</a> (aba <span class='ui'>LD_Novos</span>)."
+        "Entre no <a href='https://bigodao.sae.digital/livro-digital/chapters' target='_blank' rel='noopener'>Bigodão</a> com o login enviado pelo time e suba o capítulo.",
+        "No portal, abra o livro do ano e copie o <b>link do capítulo</b>.",
+        "Cole o link na linha do MAT cap. 2 na <a href='https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing' target='_blank' rel='noopener'>planilha</a> (aba <span class='ui'>LD_Novos</span>).",
+        "Abra o link colado para confirmar que é o capítulo certo."
       ],
-      check: ["O capítulo abre no portal", "O link está na linha certa da planilha"],
-      attn: ["Abra o link depois de colar na planilha para ter certeza de que é o capítulo certo.", "Use o filtro com o seu nome na planilha para achar a linha mais rápido."]
+      check: ["Capítulo abre no portal", "Link na linha certa da planilha"],
+      attn: ["Use o filtro com o seu nome na planilha para achar a linha mais rápido."]
     },
     {
       n: 13, phase: 4, title: "Fechar o volume e liberar o pagamento",
-      tool: "Planilha GOPP - DIGITAL - Solicitações de Pagamento", access: "Edição na planilha GOPP", links: [["Abrir a planilha de pagamentos", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing"]],
-      lead: "O pagamento das freelas depende da contagem de capítulos por pessoa.",
+      tool: "Planilha GOPP", access: "Edição na planilha GOPP (quem fecha o volume)",
+      links: [["Abrir a planilha de pagamentos", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing"]],
+      lead: "Quando o volume inteiro fecha, quem coordena conta os capítulos por freela e libera o pagamento. No treinamento, você só precisa conhecer o passo.",
       doList: [
-        "Espere o <b>volume ser finalizado</b>.",
-        "Conte quantos capítulos <b>cada freela</b> fez.",
-        "Libere o pagamento na planilha <span class='ui'>GOPP - DIGITAL - Solicitações de Pagamento</span>."
+        "Espere o <b>volume</b> ser finalizado (não só o seu capítulo).",
+        "Conferir a contagem de capítulos por pessoa na planilha do volume.",
+        "Liberar o pagamento na planilha <span class='ui'>GOPP - DIGITAL - Solicitações de Pagamento</span> (quem tem essa responsabilidade)."
       ],
-      check: ["Contei os capítulos de cada freela", "O pagamento foi liberado na planilha GOPP"],
-      attn: ["A contagem deve bater com os capítulos registrados na planilha do volume."]
+      check: ["Entendi que o pagamento fecha com o volume", "Sei onde fica a planilha GOPP"],
+      attn: ["A contagem precisa bater com os links registrados na LD_Novos."]
     }
   ];
 
   // [nome, descrição, passos, link|links, fase]
   var TOOLS = [
-    ["Assets", "Baixar o PDF do professor", "1", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin", 1],
-    ["Divisor de PDF", "Dividir o PDF por disciplina", "2", "https://divisor-pdf.netlify.app/", 1],
-    ["Drive do projeto (2027_L1)", "Baixar 2027_L1 (GERAL + L1/AI/MAT...) e guardar PDF/HTML", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 1],
-    ["Planilha de controle (LD_Novos)", "Reservar capítulo, filtrar pelo seu nome e registrar o link", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing", 2],
-    ["DIA LD", "Baixar no Drive, extrair o ZIP e abrir; chave Gemini pelo Slack", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 2],
-    ["Visual Studio Code ou Cursor", "Editar o HTML do livro na produção — se não tiver, baixe um dos dois", "8, 9", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]], 2],
-    ["Biblioteca de códigos do LD", "Consultar códigos, padrões e questões interativas na produção", "9", "https://luizsb.github.io/Biblioteca_LD/", 2],
-    ["Manual de programação SAE", "Consultar regras e padrões de programação do LD na produção", "9", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing", 2],
-    ["Bigodão e portal", "Publicar o capítulo (login enviado pelo Slack ou no encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters", 4],
-    ["Planilha GOPP - DIGITAL - Solicitações de Pagamento", "Liberar o pagamento das freelas", "13", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing", 4]
+    ["Assets", "Baixar o PDF do professor (AI 5º V1 neste treinamento)", "1", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin", 1],
+    ["Divisor de PDF", "Cortar o PDF e obter o arquivo de MAT", "2", "https://divisor-pdf.netlify.app/", 1],
+    ["Drive do projeto", "PDFs cortados, DIA LD, 2027_L1 e HTML de referência", "3, 5, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 1],
+    ["Planilha de controle (LD_Novos)", "Reservar o capítulo e registrar o link depois", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing", 2],
+    ["DIA LD", "Gerar HTML: baixar ZIP, abrir e cadastrar chave Gemini (Slack)", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 2],
+    ["Visual Studio Code ou Cursor", "Editar o HTML na produção — se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]], 2],
+    ["Biblioteca de códigos do LD", "Códigos e padrões na produção", "9, 11", "https://luizsb.github.io/Biblioteca_LD/", 2],
+    ["Manual de programação SAE", "Regras de programação do LD na produção", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing", 2],
+    ["Bigodão e portal", "Publicar o capítulo (login pelo Slack ou encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters", 4],
+    ["Planilha GOPP", "Liberar pagamento ao fechar o volume", "13", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing", 4]
   ];
 
   var GLOSS = [
-    ["LD", "Livro Digital, o produto que este fluxo entrega."],
-    ["SAE", "Linha de livros à qual este tutorial se aplica. Aqui está o fluxo de criação dos livros digitais novos, feito internamente pelo time. O aproveitamento é terceirizado e fica fora daqui."],
-    ["DIA LD", "Ferramenta que recebe o PDF e devolve o HTML do capítulo. Baixa no Drive, extrai o ZIP e abre pelo DIA-LD.bat. A chave Gemini (enviada no Slack) entra em Configuração na primeira vez — só para gerar o livro e o ALT com IA; a extração do PDF funciona sem chave."],
-    ["JSON", "Arquivo de dados que o DIA LD gera a partir do PDF para montar o HTML."],
-    ["ALT", "Texto alternativo das imagens, gerado com IA dentro do DIA LD."],
-    ["Biblioteca de códigos", "Ferramenta de produção: códigos, padrões e questões interativas para montar o HTML."],
-    ["Manual de programação SAE", "Documento de produção com regras e padrões de programação do Livro Digital SAE."],
-    ["LD_Novos", "Aba da planilha de controle dos livros digitais novos. Na coluna J aparece o LD com o nome da pessoa; use o filtro/visualização com o seu nome."],
-    ["Visual Studio Code / Cursor", "Editores de produção para o código-fonte do livro (HTML). Se não tiver, baixe em code.visualstudio.com/download ou cursor.com/pt-BR/download."],
-    ["Bookmarks", "Marcadores do PDF usados no Assistente de Divisão. No SAE, carregar com o modelo do SAS costuma separar melhor por disciplina."],
-    ["Cotejo", "Validação da entrega feita pelo time. Devolve apontamentos; você aplica o que fizer sentido."],
-    ["Bigodão", "Ferramenta onde o capítulo é subido antes de ganhar link no portal. Fica em bigodao.sae.digital."],
-    ["Freela", "Pessoa que produz capítulos e recebe por quantidade entregue."]
+    ["LD", "Livro Digital."],
+    ["SAE", "Linha deste tutorial: criação de livros digitais novos, feita pelo time. O aproveitamento é terceirizado e fica fora."],
+    ["AI (linha)", "Segmento Anos Iniciais no Assets/planilha (ex.: AI 5º V1). Não confundir com pasta de disciplina no 2027_L1."],
+    ["MAT", "Disciplina Matemática. Neste treinamento o HTML vai em 2027_L1 / L1 / MAT."],
+    ["DIA LD", "Gera o HTML a partir do PDF. Baixa no Drive, abre pelo DIA-LD.bat. Chave Gemini (Slack) em Configuração para livro e ALT; extração do PDF funciona sem chave."],
+    ["JSON", "Dados que o DIA LD gera a partir do PDF para montar o HTML."],
+    ["ALT", "Texto alternativo das imagens, gerado com IA no DIA LD."],
+    ["2027_L1", "Pacote do LD: pasta GERAL (não mexer) + L1 com pastas por disciplina."],
+    ["Biblioteca de códigos", "Consulta de códigos e padrões na produção do HTML."],
+    ["Manual de programação SAE", "Regras e padrões de programação do LD."],
+    ["LD_Novos", "Aba da planilha de controle. Coluna J = responsável; use o filtro com o seu nome."],
+    ["Visual Studio Code / Cursor", "Editores do HTML na produção. Download: code.visualstudio.com ou cursor.com."],
+    ["Bookmarks", "Marcadores do PDF no Assistente de Divisão. No SAE, modelo do SAS costuma cortar melhor."],
+    ["Cotejo", "Validação da entrega pelo time. Você encaminha, recebe apontamentos e aplica o que fizer sentido."],
+    ["Bigodão", "Onde o capítulo é publicado antes de ganhar link no portal (bigodao.sae.digital)."],
+    ["Freela", "Quem produz capítulos e recebe por quantidade entregue, após o volume fechar."]
   ];
 
   var MEETINGS = [
-    ["Encontro 1", "07/12 · 15:00 às 16:00", "Visão geral, acessos e passos 1 a 3", "Preparação: baixar, cortar e organizar no Drive.", "https://meet.google.com/spd-wzvn-cat"],
-    ["Encontro 2", "A agendar", "Passos 4 a 9", "Produção: capítulo, DIA LD, editor, Biblioteca e Manual.", ""],
-    ["Encontro 3", "A agendar", "Passos 10 e 11", "Validação pelo time (cotejo) e aplicação dos ajustes.", ""],
-    ["Encontro 4", "A agendar", "Passos 12 e 13", "Publicação no Bigodão e fluxo de pagamento.", ""]
+    ["Encontro 1", "07/12 · 15:00 às 16:00", "Visão geral, acessos e passos 1 a 3", "Preparação: PDF, corte e Drive.", "https://meet.google.com/spd-wzvn-cat"],
+    ["Encontro 2", "A agendar", "Passos 4 a 9", "Produção do MAT cap. 2 até a conferência PDF × HTML.", ""],
+    ["Encontro 3", "A agendar", "Passos 10 e 11", "Cotejo do time e aplicação dos ajustes.", ""],
+    ["Encontro 4", "A agendar", "Passos 12 e 13", "Bigodão, link na planilha e visão do pagamento.", ""]
   ];
 
   var store = { done: {}, checks: {}, unlocked: false, theme: "system" };
@@ -1179,7 +1170,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       '<div class="card"><strong>Passos bloqueados.</strong><br>O detalhe de cada etapa só abre depois do Encontro 1, com a senha que o time passa na hora.</div>' +
       "</div>" +
       "<h2>Capítulo de prática</h2>" +
-      '<p>Neste treinamento você produz: <b>' + esc(EX.label) + '</b> — Matemática, capítulo 2, do livro AI 5º V1. O HTML de referência deve ser de <b>MAT 5º</b>. O mesmo caminho vale para qualquer outro capítulo depois.</p>' +
+      '<p>Você produz: <b>' + esc(EX.label) + '</b>. <b>AI</b> é a linha (Anos Iniciais); <b>MAT</b> é a disciplina — o HTML fica em <span class="ui">2027_L1 / L1 / MAT</span>. Referência: HTML de <b>MAT 5º</b>. O mesmo fluxo vale para outros capítulos depois.</p>' +
       '<div class="attn"><strong>Escopo.</strong> Este guia cobre a criação dos livros digitais novos do SAE, que o time faz internamente. O aproveitamento é terceirizado e não entra aqui.</div>' +
       '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Você já começou." : "Módulos liberados.") : "Prepare os acessos antes do dia 07/12.") + '</span><span>' +
         (unlocked && store.last && /^passo-/.test(store.last) ? '<a class="btn primary" href="#' + store.last + '">Continuar no ' + store.last.replace("passo-", "passo ") + ' &rarr;</a> ' : "") +
@@ -1206,7 +1197,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 
   function pageAcessos() {
     var h = '<div class="page"><p class="eyebrow" style="color:var(--accent)">Antes do Encontro 1</p><h1>Acessos e ferramentas</h1>' +
-      '<p class="lead">Teste tudo <b>antes</b> do encontro para não travar no dia. A lista abaixo segue as <b>quatro fases</b> do tutorial. Em alguns casos basta abrir o link; em outros, como Drive ou planilha, pode ser preciso pedir acesso ao time.</p>' +
+      '<p class="lead">Marque o que já abre <b>antes</b> do Encontro 1. Pedir acesso (Drive, planilha, Assets) agora evita travar no dia. Editor, Biblioteca e Manual entram na <b>produção</b>; a <b>validação</b> é do time.</p>' +
       '<p class="eyebrow" style="color:var(--muted);margin-top:8px">Verifique se você consegue usar</p>';
     PHASES.forEach(function (ph) {
       var items = "";
@@ -1220,7 +1211,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       if (items) {
         h += '<ul class="checks">' + items + "</ul>";
       } else if (ph.id === 3) {
-        h += '<div class="attn"><strong>Sem ferramenta extra para marcar aqui.</strong> A validação da entrega é do time (cotejo). Você só precisa conseguir encaminhar o capítulo e, depois, aplicar os ajustes com as ferramentas de produção.</div>';
+        h += '<div class="attn"><strong>Sem checklist de ferramenta.</strong> O time faz o cotejo. Você avisa que o capítulo está pronto e, no retorno, usa o editor da produção para os ajustes.</div>';
       }
       h += "</section>";
     });
