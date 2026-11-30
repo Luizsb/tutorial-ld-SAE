@@ -380,30 +380,35 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     },
     {
       n: 3, phase: 1, title: "Subir os PDFs no Drive compartilhado",
-      tool: "Google Drive (Drive compartilhado Livro Digital)", access: "Acesso ao Drive compartilhado Livro Digital",
-      lead: "Cada PDF cortado tem um endereço certo no Drive.",
-      path: ["Livro Digital", "Volume (ex.: V2_27)", "Livros_Novos", "2-PDF's", "Segmento", "Disciplina"],
+      tool: "Google Drive (pasta do projeto)", access: "Acesso à pasta do Drive do LD",
+      links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
+      lead: "Cada PDF cortado tem um endereço certo no Drive. Nessa pasta também ficam a entrega, o PDF e a estrutura geral do LD.",
+      path: ["Pasta do Drive", "PDF", "Entrega", "Geral (estrutura do LD)"],
       doPath: true,
       doList: [
-        "No Drive compartilhado <span class='ui'>Livro Digital</span>, abra a pasta do <b>volume correspondente</b> (por exemplo, <span class='ui'>V2_27</span>).",
-        "Entre em <span class='ui'>Livros_Novos</span> e depois em <span class='ui'>2-PDF's</span>.",
-        "Ache o <b>segmento</b> e a <b>disciplina</b> correspondentes.",
-        "Faça o upload de cada PDF na sua disciplina."
+        "Abra a <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>pasta do Drive do projeto</a>.",
+        "Use a pasta de <b>PDF</b> para guardar os arquivos cortados por disciplina.",
+        "A pasta de <b>entrega</b> é onde o capítulo produzido vai ficar organizado.",
+        "A pasta <b>geral</b> traz a estrutura que faz o Livro Digital funcionar na máquina — mantenha esses arquivos no lugar."
       ],
-      check: ["Cada PDF está na pasta do segmento e da disciplina certos", "O volume da pasta é o mesmo do PDF baixado"],
-      attn: ["Subir na disciplina errada atrapalha quem pegar o capítulo depois. Confira o nome do arquivo contra o nome da pasta."]
+      check: ["Consegui abrir a pasta do Drive", "Sei onde ficam PDF, entrega e geral", "Os PDFs cortados foram para a pasta certa"],
+      attn: ["Subir na pasta errada atrapalha quem pegar o capítulo depois.", "O time ainda vai completar o conteúdo dessa pasta no Drive; se algo estiver faltando, avise no encontro."]
     },
     {
       n: 4, phase: 2, title: "Escolher e reservar um capítulo na planilha",
-      tool: "Planilha de controle do volume", access: "Edição na planilha de controle",
-      lead: "Colocar o seu nome no capítulo evita que duas pessoas façam o mesmo trabalho.",
+      tool: "Planilha de controle (aba LD_Novos)", access: "Edição na planilha de controle",
+      links: [["Abrir a planilha de controle", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"]],
+      lead: "Na planilha você vê o que é seu e reserva o capítulo. Assim ninguém faz o mesmo trabalho duas vezes.",
       doList: [
-        "Abra a planilha do volume (ela já vem pronta, com as datas de recebimento de cada segmento).",
+        "Abra a <a href='https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing' target='_blank' rel='noopener'>planilha de controle</a>.",
+        "Vá na aba <span class='ui'>LD_Novos</span>.",
+        "Na <b>coluna J</b> fica o LD com o <b>nome da pessoa</b> responsável.",
+        "Para ver só os seus itens, use o <b>filtro / visualização</b> com o seu nome (ex.: Juliana) — fica na lista de visualizações da planilha.",
         "Escolha um <b>capítulo e disciplina</b> para produzir. Exemplo deste tutorial: <b>Geografia, 5º ano</b>.",
-        "Coloque o <b>seu nome</b> na linha desse capítulo."
+        "Confirme que o <b>seu nome</b> está na linha desse capítulo (ou reserve colocando o nome, se ainda estiver livre)."
       ],
-      check: ["Meu nome está na linha do capítulo", "Conferi que ninguém tinha pegado esse capítulo antes"],
-      attn: ["Olhe a data de recebimento do segmento antes de escolher. Ela define o prazo do seu capítulo."]
+      check: ["Abri a aba LD_Novos", "Achei meus itens pelo filtro com o meu nome", "Meu nome está na linha do capítulo", "Conferi que ninguém tinha pegado esse capítulo antes"],
+      attn: ["O filtro por nome evita se perder na planilha cheia. Use a visualização com o seu nome sempre que for trabalhar.", "Olhe a data de recebimento do segmento antes de escolher. Ela define o prazo do seu capítulo."]
     },
     {
       n: 5, phase: 2, title: "Rodar o DIA LD",
@@ -420,9 +425,10 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     {
       n: 6, phase: 2, title: "Separar um HTML de referência",
       tool: "Google Drive", access: "Leitura nas pastas do volume anterior",
+      links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
       lead: "O DIA LD precisa de um exemplo de como o HTML dessa disciplina deve ficar.",
       doList: [
-        "Vá ao volume anterior (por exemplo, <span class='ui'>V1</span>).",
+        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive do projeto</a>, vá ao volume anterior (por exemplo, <span class='ui'>V1</span>).",
         "Pegue um <b>arquivo HTML da mesma disciplina e ano</b>. No exemplo: Geografia, 5º ano.",
         "Deixe o arquivo à mão para o próximo passo."
       ],
@@ -448,11 +454,12 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     {
       n: 8, phase: 2, title: "Guardar HTML e imagens na pasta da disciplina",
       tool: "Google Drive", access: "Edição nas pastas do volume",
-      lead: "A pasta da disciplina guarda também o que veio de volumes antigos. Não limpe nada.",
-      path: ["Volume", "Ano", "Segmento", "Disciplina"],
+      links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
+      lead: "A pasta da disciplina / entrega guarda também o que veio de volumes antigos. Não limpe nada.",
+      path: ["Drive do projeto", "Entrega", "Disciplina"],
       doPath: true,
       doList: [
-        "Abra a pasta <span class='ui'>Volume / Ano / Segmento / Disciplina</span>.",
+        "Abra a <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>pasta do Drive</a> e entre na área de <b>entrega</b> / disciplina correspondente.",
         "<b>Mantenha as pastas antigas</b> (como a do V1). Parte das imagens são ícones criados à mão e não vêm pelo JSON.",
         "Adicione nessa pasta as <b>imagens que vieram do DIA LD</b>.",
         "Adicione também o <b>HTML</b> gerado."
@@ -462,14 +469,14 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     },
     {
       n: 9, phase: 3, title: "Conferir PDF e HTML lado a lado",
-      tool: "PDF, navegador e editor de código (VS Code ou Cursor)", access: "Visual Studio Code ou Cursor instalado", links: [["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"]],
+      tool: "PDF, navegador e editor de código (VS Code ou Cursor)", access: "Visual Studio Code ou Cursor instalado", links: [["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
       lead: "A conferência é a principal garantia de qualidade da sua entrega.",
       doList: [
         "Abra o <b>PDF</b> e o <b>HTML gerado</b> lado a lado no navegador.",
         "Abra o <b>código-fonte do HTML</b> no <span class='ui'>Visual Studio Code</span> ou no <span class='ui'>Cursor</span> — é nele que você lê e ajusta o livro digital.",
         "Vá batendo se o conteúdo do PDF consta no HTML.",
         "Valide também as <b>atividades interativas</b>.",
-        "Ficou em dúvida sobre qual código aplicar? Consulte a <a href='https://luizsb.github.io/Biblioteca_LD/' target='_blank' rel='noopener'>Biblioteca de códigos do LD</a>: ela reúne os códigos mais usados no livro, padrões e questões interativas."
+        "Ficou em dúvida sobre qual código aplicar? Consulte a <a href='https://luizsb.github.io/Biblioteca_LD/' target='_blank' rel='noopener'>Biblioteca de códigos do LD</a> e o <a href='https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing' target='_blank' rel='noopener'>Manual de programação SAE</a>."
       ],
       check: ["Todo o conteúdo do PDF aparece no HTML", "Imagens estão nos lugares certos", "As atividades interativas funcionam", "Consigo abrir o HTML no VS Code ou no Cursor"],
       attn: ["Sem editor instalado (Visual Studio Code ou Cursor), fica difícil revisar e corrigir o código-fonte do capítulo.", "Atividades interativas pedem teste de verdade: clique, responda e veja o retorno."]
@@ -489,12 +496,12 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     },
     {
       n: 11, phase: 3, title: "Aplicar os ajustes do cotejo",
-      tool: "HTML no Visual Studio Code ou Cursor", access: "Visual Studio Code ou Cursor instalado", links: [["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"]],
+      tool: "HTML no Visual Studio Code ou Cursor", access: "Visual Studio Code ou Cursor instalado", links: [["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
       lead: "Nem todo apontamento precisa virar mudança. Você decide com critério.",
       doList: [
         "Leia os ajustes apontados no cotejo.",
         "Abra o <b>código-fonte do capítulo</b> no <span class='ui'>Visual Studio Code</span> ou no <span class='ui'>Cursor</span>.",
-        "Aplique os que <b>fazem sentido</b>. Se o ajuste pedir outro código ou outro padrão de atividade, procure na Biblioteca de códigos do LD.",
+        "Aplique os que <b>fazem sentido</b>. Se o ajuste pedir outro código ou outro padrão de atividade, procure na Biblioteca de códigos do LD e no Manual de programação SAE.",
         "Se discordar de algum, siga a regra do time para justificar."
       ],
       check: ["Li todos os apontamentos", "Apliquei os que fazem sentido no editor", "Salvei o HTML depois das alterações"],
@@ -512,10 +519,10 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
         "Entre no <a href='https://bigodao.sae.digital/livro-digital/chapters' target='_blank' rel='noopener'>Bigodão</a> com o login que o time te enviar e suba o capítulo na área de capítulos do Livro Digital.",
         "Abra o <b>livro do ano correspondente</b> no portal.",
         "Pegue o <b>link do capítulo</b>.",
-        "Cole o link na linha do capítulo na planilha."
+        "Cole o link na linha do capítulo na <a href='https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing' target='_blank' rel='noopener'>planilha de controle</a> (aba <span class='ui'>LD_Novos</span>)."
       ],
       check: ["O capítulo abre no portal", "O link está na linha certa da planilha"],
-      attn: ["Abra o link depois de colar na planilha para ter certeza de que é o capítulo certo."]
+      attn: ["Abra o link depois de colar na planilha para ter certeza de que é o capítulo certo.", "Use o filtro com o seu nome na planilha para achar a linha mais rápido."]
     },
     {
       n: 13, phase: 4, title: "Fechar o volume e liberar o pagamento",
@@ -534,11 +541,12 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
   var TOOLS = [
     ["Assets", "Baixar o PDF do professor", "1", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin"],
     ["Divisor de PDF", "Dividir o PDF por disciplina", "2", "https://divisor-pdf.netlify.app/"],
-    ["Drive compartilhado Livro Digital", "Guardar PDFs, HTML e imagens", "3, 6, 8", ""],
-    ["Planilha de controle do volume", "Reservar capítulo e registrar o link", "4, 12", ""],
+    ["Drive do projeto (PDF, entrega e geral)", "Pastas de PDF, entrega e estrutura do LD na máquina", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
+    ["Planilha de controle (LD_Novos)", "Reservar capítulo, filtrar pelo seu nome e registrar o link", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"],
     ["DIA LD", "Gerar JSON, extrair imagens, ALT por IA e HTML", "5, 7", ""],
     ["Visual Studio Code ou Cursor", "Abrir e editar o código-fonte do livro digital (HTML)", "9, 11", ""],
     ["Biblioteca de códigos do LD", "Consultar códigos, padrões e questões interativas", "9, 11", "https://luizsb.github.io/Biblioteca_LD/"],
+    ["Manual de programação SAE", "Consultar regras e padrões de programação do LD", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"],
     ["Bigodão e portal", "Publicar o capítulo (login enviado pelo Slack ou no encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters"],
     ["Planilha GOPP - DIGITAL - Solicitações de Pagamento", "Liberar o pagamento das freelas", "13", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing"]
   ];
@@ -550,6 +558,8 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     ["JSON", "Arquivo de dados que o DIA LD gera a partir do PDF para montar o HTML."],
     ["ALT", "Texto alternativo das imagens, gerado com IA dentro do DIA LD."],
     ["Biblioteca de códigos", "Página com os códigos mais usados no livro, padrões e questões interativas. Ajuda a decidir qual código aplicar."],
+    ["Manual de programação SAE", "Documento de consulta com regras e padrões de programação do Livro Digital SAE."],
+    ["LD_Novos", "Aba da planilha de controle dos livros digitais novos. Na coluna J aparece o LD com o nome da pessoa; use o filtro/visualização com o seu nome."],
     ["Visual Studio Code / Cursor", "Editores para abrir o código-fonte do livro digital (HTML). Precisam estar instalados antes da validação e dos ajustes do cotejo."],
     ["Bookmarks", "Marcadores do PDF usados no Assistente de Divisão. No SAE, carregar com o modelo do SAS costuma separar melhor por disciplina."],
     ["Cotejo", "Etapa de conferência do capítulo depois de produzido, que devolve apontamentos de ajuste."],
