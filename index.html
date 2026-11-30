@@ -351,8 +351,8 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 (function () {
   var PHASES = [
     { id: 1, name: "Preparação", range: "Passos 1 a 3", color: "var(--p1)", blurb: "Buscar o PDF, separar por disciplina e deixar tudo no lugar certo do Drive." },
-    { id: 2, name: "Produção", range: "Passos 4 a 8", color: "var(--p2)", blurb: "Escolher o capítulo e gerar o HTML com o DIA LD." },
-    { id: 3, name: "Validação", range: "Passos 9 a 11", color: "var(--p3)", blurb: "Conferir PDF contra HTML, passar pelo cotejo e aplicar ajustes." },
+    { id: 2, name: "Produção", range: "Passos 4 a 9", color: "var(--p2)", blurb: "Reservar o capítulo, gerar o HTML no DIA LD e editar com VS Code/Cursor, Biblioteca e Manual." },
+    { id: 3, name: "Validação", range: "Passos 10 e 11", color: "var(--p3)", blurb: "O time valida a entrega (cotejo). Depois você aplica os ajustes apontados." },
     { id: 4, name: "Publicação e pagamento", range: "Passos 12 e 13", color: "var(--p4)", blurb: "Subir no Bigodão, registrar o link e liberar o pagamento." }
   ];
 
@@ -490,44 +490,44 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       attn: ["Destino deste treinamento: <span class='ui'>2027_L1 / L1 / MAT</span>.", "Apagar a GERAL ou colocar o HTML em outra disciplina (ex.: AI) quebra a estrutura do LD."]
     },
     {
-      n: 9, phase: 3, title: "Conferir PDF e HTML lado a lado",
-      tool: "PDF, navegador e editor de código (VS Code ou Cursor)", access: "Visual Studio Code ou Cursor instalado", links: [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"], ["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
-      lead: "A conferência é a principal garantia de qualidade da sua entrega.",
+      n: 9, phase: 2, title: "Conferir PDF e HTML lado a lado",
+      tool: "PDF, navegador e editor (VS Code ou Cursor)", access: "Ferramentas de produção instaladas", links: [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"], ["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
+      lead: "Antes de entregar ao time, você confere a própria produção: PDF contra HTML, com editor, Biblioteca e Manual.",
       doList: [
         "Abra o <b>PDF</b> e o <b>HTML gerado</b> lado a lado no navegador.",
         "Abra o <b>código-fonte do HTML</b> no <span class='ui'>Visual Studio Code</span> ou no <span class='ui'>Cursor</span> — é nele que você lê e ajusta o livro digital.",
         "Vá batendo se o conteúdo do PDF consta no HTML.",
-        "Valide também as <b>atividades interativas</b>.",
+        "Teste também as <b>atividades interativas</b>.",
         "Ficou em dúvida sobre qual código aplicar? Consulte a <a href='https://luizsb.github.io/Biblioteca_LD/' target='_blank' rel='noopener'>Biblioteca de códigos do LD</a> e o <a href='https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing' target='_blank' rel='noopener'>Manual de programação SAE</a>."
       ],
       check: ["Todo o conteúdo do PDF aparece no HTML", "Imagens estão nos lugares certos", "As atividades interativas funcionam", "Consigo abrir o HTML no VS Code ou no Cursor"],
-      attn: ["Se ainda não tiver editor, baixe o <a href='https://code.visualstudio.com/download' target='_blank' rel='noopener'>Visual Studio Code</a> ou o <a href='https://cursor.com/pt-BR/download' target='_blank' rel='noopener'>Cursor</a> antes de seguir.", "Atividades interativas pedem teste de verdade: clique, responda e veja o retorno."]
+      attn: ["Essa conferência faz parte da <b>produção</b>. A validação formal da entrega é do time (próximos passos).", "Atividades interativas pedem teste de verdade: clique, responda e veja o retorno."]
     },
     {
-      n: 10, phase: 3, title: "Passar pelo cotejo",
-      tool: "Etapa de cotejo", access: "Aviso ao time responsável",
-      lead: "Com a produção fechada, o capítulo segue para a conferência de cotejo.",
+      n: 10, phase: 3, title: "Entregar para validação do time",
+      tool: "Cotejo / validação do time", access: "Canal com o time de validação",
+      lead: "A validação da entrega é feita pelo time. Você encaminha o capítulo e espera o cotejo.",
       doList: [
-        "Finalize a produção do capítulo.",
-        "Encaminhe o capítulo para a <b>etapa de cotejo</b>.",
-        "Aguarde o retorno com os apontamentos."
+        "Com a produção fechada (passo 9 ok), encaminhe o capítulo para a <b>validação do time</b>.",
+        "Aguarde o <b>cotejo</b> — o time revisa a entrega e devolve apontamentos.",
+        "Não avance para publicação antes desse retorno."
       ],
-      check: ["O capítulo foi encaminhado para o cotejo"],
-      attn: [],
-      todo: "Explicar como o capítulo é encaminhado ao cotejo (planilha, aviso no chat, outra forma) e quem faz essa etapa."
+      check: ["O capítulo foi encaminhado para a validação do time", "Recebi (ou estou aguardando) o retorno do cotejo"],
+      attn: ["Quem valida é o time, não a própria produção."],
+      todo: "Explicar como o capítulo é encaminhado ao cotejo (planilha, aviso no chat, outra forma) e quem do time faz essa etapa."
     },
     {
       n: 11, phase: 3, title: "Aplicar os ajustes do cotejo",
-      tool: "HTML no Visual Studio Code ou Cursor", access: "Visual Studio Code ou Cursor instalado", links: [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"], ["Biblioteca de códigos do LD", "https://luizsb.github.io/Biblioteca_LD/"], ["Manual de programação SAE", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"]],
-      lead: "Nem todo apontamento precisa virar mudança. Você decide com critério.",
+      tool: "Retorno do time + editor de produção", access: "Apontamentos do cotejo",
+      lead: "Com o retorno do time, você aplica no HTML o que fizer sentido (usando o mesmo editor da produção).",
       doList: [
-        "Leia os ajustes apontados no cotejo.",
-        "Abra o <b>código-fonte do capítulo</b> no <span class='ui'>Visual Studio Code</span> ou no <span class='ui'>Cursor</span>.",
-        "Aplique os que <b>fazem sentido</b>. Se o ajuste pedir outro código ou outro padrão de atividade, procure na Biblioteca de códigos do LD e no Manual de programação SAE.",
+        "Leia os ajustes apontados na <b>validação do time</b>.",
+        "Abra o código-fonte no <span class='ui'>Visual Studio Code</span> ou no <span class='ui'>Cursor</span>.",
+        "Aplique os que <b>fazem sentido</b>. Se precisar de outro código ou padrão, use a Biblioteca e o Manual (ferramentas de produção).",
         "Se discordar de algum, siga a regra do time para justificar."
       ],
-      check: ["Li todos os apontamentos", "Apliquei os que fazem sentido no editor", "Salvei o HTML depois das alterações"],
-      attn: ["Os ajustes do cotejo entram no código-fonte do livro digital; por isso o editor (VS Code ou Cursor) precisa estar instalado.", "Aplicar sem avaliar também é risco: o cotejo pode apontar algo que o PDF original não pede."],
+      check: ["Li todos os apontamentos do time", "Apliquei os que fazem sentido", "Salvei o HTML depois das alterações"],
+      attn: ["Aplicar sem avaliar também é risco: o cotejo pode apontar algo que o PDF original não pede."],
       todo: "Registrar como o time trata os ajustes que não fazem sentido (responde no próprio apontamento, avisa quem fez o cotejo etc.)."
     },
     {
@@ -567,9 +567,9 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     ["Drive do projeto (2027_L1)", "Baixar 2027_L1 (GERAL + L1/AI/MAT...) e guardar PDF/HTML", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 1],
     ["Planilha de controle (LD_Novos)", "Reservar capítulo, filtrar pelo seu nome e registrar o link", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing", 2],
     ["DIA LD", "Baixar no Drive, extrair o ZIP e abrir; chave Gemini pelo Slack", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 2],
-    ["Visual Studio Code ou Cursor", "Editar o HTML do livro — se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]], 3],
-    ["Biblioteca de códigos do LD", "Consultar códigos, padrões e questões interativas", "9, 11", "https://luizsb.github.io/Biblioteca_LD/", 3],
-    ["Manual de programação SAE", "Consultar regras e padrões de programação do LD", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing", 3],
+    ["Visual Studio Code ou Cursor", "Editar o HTML do livro na produção — se não tiver, baixe um dos dois", "8, 9", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]], 2],
+    ["Biblioteca de códigos do LD", "Consultar códigos, padrões e questões interativas na produção", "9", "https://luizsb.github.io/Biblioteca_LD/", 2],
+    ["Manual de programação SAE", "Consultar regras e padrões de programação do LD na produção", "9", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing", 2],
     ["Bigodão e portal", "Publicar o capítulo (login enviado pelo Slack ou no encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters", 4],
     ["Planilha GOPP - DIGITAL - Solicitações de Pagamento", "Liberar o pagamento das freelas", "13", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing", 4]
   ];
@@ -580,20 +580,20 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     ["DIA LD", "Ferramenta que recebe o PDF e devolve o HTML do capítulo. Baixa no Drive, extrai o ZIP e abre pelo DIA-LD.bat. A chave Gemini (enviada no Slack) entra em Configuração na primeira vez — só para gerar o livro e o ALT com IA; a extração do PDF funciona sem chave."],
     ["JSON", "Arquivo de dados que o DIA LD gera a partir do PDF para montar o HTML."],
     ["ALT", "Texto alternativo das imagens, gerado com IA dentro do DIA LD."],
-    ["Biblioteca de códigos", "Página com os códigos mais usados no livro, padrões e questões interativas. Ajuda a decidir qual código aplicar."],
-    ["Manual de programação SAE", "Documento de consulta com regras e padrões de programação do Livro Digital SAE."],
+    ["Biblioteca de códigos", "Ferramenta de produção: códigos, padrões e questões interativas para montar o HTML."],
+    ["Manual de programação SAE", "Documento de produção com regras e padrões de programação do Livro Digital SAE."],
     ["LD_Novos", "Aba da planilha de controle dos livros digitais novos. Na coluna J aparece o LD com o nome da pessoa; use o filtro/visualização com o seu nome."],
-    ["Visual Studio Code / Cursor", "Editores para abrir o código-fonte do livro digital (HTML). Se não tiver, baixe em code.visualstudio.com/download ou cursor.com/pt-BR/download."],
+    ["Visual Studio Code / Cursor", "Editores de produção para o código-fonte do livro (HTML). Se não tiver, baixe em code.visualstudio.com/download ou cursor.com/pt-BR/download."],
     ["Bookmarks", "Marcadores do PDF usados no Assistente de Divisão. No SAE, carregar com o modelo do SAS costuma separar melhor por disciplina."],
-    ["Cotejo", "Etapa de conferência do capítulo depois de produzido, que devolve apontamentos de ajuste."],
+    ["Cotejo", "Validação da entrega feita pelo time. Devolve apontamentos; você aplica o que fizer sentido."],
     ["Bigodão", "Ferramenta onde o capítulo é subido antes de ganhar link no portal. Fica em bigodao.sae.digital."],
     ["Freela", "Pessoa que produz capítulos e recebe por quantidade entregue."]
   ];
 
   var MEETINGS = [
     ["Encontro 1", "07/12 · 15:00 às 16:00", "Visão geral, acessos e passos 1 a 3", "Preparação: baixar, cortar e organizar no Drive.", "https://meet.google.com/spd-wzvn-cat"],
-    ["Encontro 2", "A agendar", "Passos 4 a 8", "Produção: escolher o capítulo e gerar o HTML no DIA LD.", ""],
-    ["Encontro 3", "A agendar", "Passos 9 a 11", "Validação: PDF contra HTML, cotejo e ajustes.", ""],
+    ["Encontro 2", "A agendar", "Passos 4 a 9", "Produção: capítulo, DIA LD, editor, Biblioteca e Manual.", ""],
+    ["Encontro 3", "A agendar", "Passos 10 e 11", "Validação pelo time (cotejo) e aplicação dos ajustes.", ""],
     ["Encontro 4", "A agendar", "Passos 12 e 13", "Publicação no Bigodão e fluxo de pagamento.", ""]
   ];
 
@@ -1209,14 +1209,20 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       '<p class="lead">Teste tudo <b>antes</b> do encontro para não travar no dia. A lista abaixo segue as <b>quatro fases</b> do tutorial. Em alguns casos basta abrir o link; em outros, como Drive ou planilha, pode ser preciso pedir acesso ao time.</p>' +
       '<p class="eyebrow" style="color:var(--muted);margin-top:8px">Verifique se você consegue usar</p>';
     PHASES.forEach(function (ph) {
+      var items = "";
+      TOOLS.forEach(function (t, i) {
+        if (t[4] === ph.id) items += renderToolCheck(t, i);
+      });
       h += '<section class="access-phase">' +
         '<h2><span class="phase-dot" style="background:' + ph.color + '"></span>' + esc(ph.name) +
         '<span style="font-size:13px;font-weight:500;color:var(--muted)">' + esc(ph.range) + "</span></h2>" +
-        "<p>" + esc(ph.blurb) + '</p><ul class="checks">';
-      TOOLS.forEach(function (t, i) {
-        if (t[4] === ph.id) h += renderToolCheck(t, i);
-      });
-      h += "</ul></section>";
+        "<p>" + esc(ph.blurb) + "</p>";
+      if (items) {
+        h += '<ul class="checks">' + items + "</ul>";
+      } else if (ph.id === 3) {
+        h += '<div class="attn"><strong>Sem ferramenta extra para marcar aqui.</strong> A validação da entrega é do time (cotejo). Você só precisa conseguir encaminhar o capítulo e, depois, aplicar os ajustes com as ferramentas de produção.</div>';
+      }
+      h += "</section>";
     });
     h += '<div style="height:16px"></div><div class="attn"><strong>Os passos do tutorial continuam bloqueados.</strong> No Encontro 1 (07/12) você recebe a senha que libera o fluxo completo.</div>' + pager("acessos") + "</div>";
     return h;

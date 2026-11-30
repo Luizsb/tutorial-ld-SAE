@@ -19,8 +19,8 @@ São 13 passos, em 4 fases:
 | Fase | Passos | O que acontece |
 |---|---|---|
 | Preparação | 1 a 3 | Baixar o PDF do professor no Assets, dividir por disciplina e subir no Drive |
-| Produção | 4 a 8 | Reservar o capítulo na planilha, gerar o HTML no DIA LD e guardar HTML e imagens na pasta da disciplina |
-| Validação | 9 a 11 | Conferir PDF e HTML lado a lado, passar pelo cotejo e aplicar os ajustes |
+| Produção | 4 a 9 | Reservar o capítulo, gerar o HTML no DIA LD, editar com VS Code/Cursor, Biblioteca e Manual, e conferir PDF × HTML |
+| Validação | 10 e 11 | Time valida a entrega (cotejo); depois aplicar os ajustes |
 | Publicação e pagamento | 12 e 13 | Subir no Bigodão, registrar o link na planilha e liberar o pagamento |
 
 Além dos passos, a página tem: **Visão geral**, **Acessos e ferramentas**, **Plano de encontros** (sugestão de 4 encontros, um por fase) e **Glossário**.
