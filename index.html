@@ -130,6 +130,11 @@ ol.do .do-num {
 }
 .ui { font-family: var(--font-mono); font-size: 13.5px; background: var(--accent-soft); border-radius: 5px; padding: 1px 7px; white-space: nowrap; }
 
+.access-phase { margin: 22px 0 0; max-width: 72ch; }
+.access-phase:first-of-type { margin-top: 8px; }
+.access-phase > h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 18px; margin: 0 0 4px; }
+.access-phase > h2 .phase-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+.access-phase > p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
 .checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; max-width: 72ch; }
 .checks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
 .checks input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--ok); flex: none; }
@@ -552,17 +557,18 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     }
   ];
 
+  // [nome, descrição, passos, link|links, fase]
   var TOOLS = [
-    ["Assets", "Baixar o PDF do professor", "1", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin"],
-    ["Divisor de PDF", "Dividir o PDF por disciplina", "2", "https://divisor-pdf.netlify.app/"],
-    ["Drive do projeto (2027_L1)", "Baixar 2027_L1 (GERAL + L1/AI/MAT...) e guardar PDF/HTML", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
-    ["Planilha de controle (LD_Novos)", "Reservar capítulo, filtrar pelo seu nome e registrar o link", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"],
-    ["DIA LD", "Baixar no Drive, extrair o ZIP e abrir; chave Gemini pelo Slack", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
-    ["Visual Studio Code ou Cursor", "Editar o HTML do livro — se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]]],
-    ["Biblioteca de códigos do LD", "Consultar códigos, padrões e questões interativas", "9, 11", "https://luizsb.github.io/Biblioteca_LD/"],
-    ["Manual de programação SAE", "Consultar regras e padrões de programação do LD", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing"],
-    ["Bigodão e portal", "Publicar o capítulo (login enviado pelo Slack ou no encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters"],
-    ["Planilha GOPP - DIGITAL - Solicitações de Pagamento", "Liberar o pagamento das freelas", "13", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing"]
+    ["Assets", "Baixar o PDF do professor", "1", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin", 1],
+    ["Divisor de PDF", "Dividir o PDF por disciplina", "2", "https://divisor-pdf.netlify.app/", 1],
+    ["Drive do projeto (2027_L1)", "Baixar 2027_L1 (GERAL + L1/AI/MAT...) e guardar PDF/HTML", "3, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 1],
+    ["Planilha de controle (LD_Novos)", "Reservar capítulo, filtrar pelo seu nome e registrar o link", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing", 2],
+    ["DIA LD", "Baixar no Drive, extrair o ZIP e abrir; chave Gemini pelo Slack", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 2],
+    ["Visual Studio Code ou Cursor", "Editar o HTML do livro — se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]], 3],
+    ["Biblioteca de códigos do LD", "Consultar códigos, padrões e questões interativas", "9, 11", "https://luizsb.github.io/Biblioteca_LD/", 3],
+    ["Manual de programação SAE", "Consultar regras e padrões de programação do LD", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing", 3],
+    ["Bigodão e portal", "Publicar o capítulo (login enviado pelo Slack ou no encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters", 4],
+    ["Planilha GOPP - DIGITAL - Solicitações de Pagamento", "Liberar o pagamento das freelas", "13", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing", 4]
   ];
 
   var GLOSS = [
@@ -1179,26 +1185,37 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     return h;
   }
 
+  function renderToolCheck(t, i) {
+    var k = "acc-" + i;
+    var label = "Consigo usar: <b>" + esc(t[0]) + "</b> — " + esc(t[1]) + " (passos " + esc(t[2]) + ")";
+    var h = '<li class="check-row"><label><input type="checkbox" data-k="' + k + '"' + (store.checks[k] ? " checked" : "") + "><span>" + label + "</span></label>";
+    if (t[3]) {
+      h += '<div class="check-actions">';
+      if (Array.isArray(t[3])) {
+        t[3].forEach(function (lnk) { h += linkBtn(lnk[0], lnk[1]); });
+      } else {
+        h += linkBtn("Abrir", t[3]);
+      }
+      h += "</div>";
+    }
+    return h + "</li>";
+  }
+
   function pageAcessos() {
     var h = '<div class="page"><p class="eyebrow" style="color:var(--accent)">Antes do Encontro 1</p><h1>Acessos e ferramentas</h1>' +
-      '<p class="lead">Teste tudo <b>antes</b> do encontro para não travar no dia. Em alguns casos basta abrir o link; em outros, como Drive ou planilha, pode ser preciso pedir acesso ao time. No DIA LD, confira se consegue baixar e rodar o executável. Para o código-fonte do livro digital, tenha o <b>Visual Studio Code</b> ou o <b>Cursor</b> instalado — se não tiver, baixe um dos dois pelos botões da lista.</p>' +
-      '<h2>Verifique se você consegue usar</h2><ul class="checks">';
-    TOOLS.forEach(function (t, i) {
-      var k = "acc-" + i;
-      var label = "Consigo usar: <b>" + esc(t[0]) + "</b> — " + esc(t[1]) + " (passos " + esc(t[2]) + ")";
-      h += '<li class="check-row"><label><input type="checkbox" data-k="' + k + '"' + (store.checks[k] ? " checked" : "") + "><span>" + label + "</span></label>";
-      if (t[3]) {
-        h += '<div class="check-actions">';
-        if (Array.isArray(t[3])) {
-          t[3].forEach(function (lnk) { h += linkBtn(lnk[0], lnk[1]); });
-        } else {
-          h += linkBtn("Abrir", t[3]);
-        }
-        h += "</div>";
-      }
-      h += "</li>";
+      '<p class="lead">Teste tudo <b>antes</b> do encontro para não travar no dia. A lista abaixo segue as <b>quatro fases</b> do tutorial. Em alguns casos basta abrir o link; em outros, como Drive ou planilha, pode ser preciso pedir acesso ao time.</p>' +
+      '<p class="eyebrow" style="color:var(--muted);margin-top:8px">Verifique se você consegue usar</p>';
+    PHASES.forEach(function (ph) {
+      h += '<section class="access-phase">' +
+        '<h2><span class="phase-dot" style="background:' + ph.color + '"></span>' + esc(ph.name) +
+        '<span style="font-size:13px;font-weight:500;color:var(--muted)">' + esc(ph.range) + "</span></h2>" +
+        "<p>" + esc(ph.blurb) + '</p><ul class="checks">';
+      TOOLS.forEach(function (t, i) {
+        if (t[4] === ph.id) h += renderToolCheck(t, i);
+      });
+      h += "</ul></section>";
     });
-    h += '</ul><div style="height:16px"></div><div class="attn"><strong>Os passos do tutorial continuam bloqueados.</strong> No Encontro 1 (07/12) você recebe a senha que libera o fluxo completo.</div>' + pager("acessos") + "</div>";
+    h += '<div style="height:16px"></div><div class="attn"><strong>Os passos do tutorial continuam bloqueados.</strong> No Encontro 1 (07/12) você recebe a senha que libera o fluxo completo.</div>' + pager("acessos") + "</div>";
     return h;
   }
 
