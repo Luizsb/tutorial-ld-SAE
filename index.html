@@ -435,16 +435,20 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       attn: ["Sem chave dá para extrair o PDF; para gerar o livro e o ALT com IA a chave é obrigatória."]
     },
     {
-      n: 6, phase: 2, title: "Separar um HTML de referência (MAT 5º)",
-      tool: "Google Drive", access: "Leitura no Drive do projeto",
-      links: [["Abrir a pasta do Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "O DIA LD precisa de um HTML de exemplo da <b>mesma disciplina e ano</b>: MAT 5º.",
+      n: 6, phase: 2, title: "Separar o HTML template de referência",
+      tool: "Google Drive (HTML template)", access: "Leitura no Drive",
+      links: [
+        ["Abrir pasta do HTML template", "https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link"],
+        ["Drive do projeto", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]
+      ],
+      lead: "O DIA LD precisa de um HTML de exemplo. Neste treinamento use o <b>HTML template</b> da pasta indicada (também está dentro do Drive do projeto).",
       doList: [
-        "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive</a>, pegue um HTML de <b>MAT 5º</b> já pronto (outro capítulo ou edição anterior).",
+        "Abra a pasta do <a href='https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link' target='_blank' rel='noopener'>HTML template</a> (a mesma pasta também aparece no <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive do projeto</a>).",
+        "Baixe o HTML template de referência (MAT 5º / estrutura que o DIA LD deve seguir).",
         "Deixe o arquivo à mão — você sobe ele no passo 7."
       ],
-      check: ["Tenho um HTML de referência de MAT 5º"],
-      attn: ["Referência de outra disciplina gera estrutura errada no HTML novo."]
+      check: ["Baixei o HTML template de referência"],
+      attn: ["Use o template desta pasta neste treinamento. Em outros capítulos, a referência deve ser da mesma disciplina e ano."]
     },
     {
       n: 7, phase: 2, title: "Gerar o HTML no DIA LD",
@@ -455,7 +459,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
         "Espere o <b>JSON</b> e a extração das <b>imagens</b>.",
         "Abra a pasta de imagens e <b>exclua</b> o que não faz sentido <b>antes</b> do ALT.",
         "Com a chave do passo 5 em Configuração, gere o <b>ALT com IA</b>.",
-        "Suba o <b>HTML de referência</b> (passo 6) e aguarde a geração do livro.",
+        "Suba o <b>HTML template</b> baixado no passo 6 e aguarde a geração do livro.",
         "Baixe o <b>zip</b> com HTML e imagens."
       ],
       check: ["Imagens limpas antes do ALT", "ALT gerado", "Zip com HTML e imagens baixado"],
@@ -552,8 +556,9 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
   var TOOLS = [
     ["Assets", "Baixar o PDF do professor (AI 5º V1 neste treinamento)", "1", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin", 1],
     ["Divisor de PDF", "Cortar o PDF e obter o arquivo de MAT", "2", "https://divisor-pdf.netlify.app/", 1],
-    ["Drive do projeto", "PDFs cortados, DIA LD, 2027_L1 e HTML de referência", "3, 5, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 1],
+    ["Drive do projeto", "PDFs cortados, DIA LD, 2027_L1 e pasta do HTML template", "3, 5, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 1],
     ["Planilha de controle (LD_Novos)", "Reservar o capítulo e registrar o link depois", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing", 2],
+    ["HTML template (referência)", "HTML de exemplo para o DIA LD — também está no Drive do projeto", "6, 7", "https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link", 2],
     ["DIA LD", "Gerar HTML: baixar ZIP, abrir e cadastrar chave Gemini (Slack)", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 2],
     ["Visual Studio Code ou Cursor", "Editar o HTML na produção — se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]], 2],
     ["Biblioteca de códigos do LD", "Códigos e padrões na produção", "9, 11", "https://luizsb.github.io/Biblioteca_LD/", 2],
@@ -571,6 +576,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     ["JSON", "Dados que o DIA LD gera a partir do PDF para montar o HTML."],
     ["ALT", "Texto alternativo das imagens, gerado com IA no DIA LD."],
     ["2027_L1", "Pacote do LD: pasta GERAL (não mexer) + L1 com pastas por disciplina."],
+    ["HTML template", "HTML de referência para o DIA LD neste treinamento. Pasta no Drive (também dentro da pasta do projeto)."],
     ["Biblioteca de códigos", "Consulta de códigos e padrões na produção do HTML."],
     ["Manual de programação SAE", "Regras e padrões de programação do LD."],
     ["LD_Novos", "Aba da planilha de controle. Coluna J = responsável; use o filtro com o seu nome."],
@@ -1170,7 +1176,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       '<div class="card"><strong>Passos bloqueados.</strong><br>O detalhe de cada etapa só abre depois do Encontro 1, com a senha que o time passa na hora.</div>' +
       "</div>" +
       "<h2>Capítulo de prática</h2>" +
-      '<p>Você produz: <b>' + esc(EX.label) + '</b>. <b>AI</b> é a linha (Anos Iniciais); <b>MAT</b> é a disciplina — o HTML fica em <span class="ui">2027_L1 / L1 / MAT</span>. Referência: HTML de <b>MAT 5º</b>. O mesmo fluxo vale para outros capítulos depois.</p>' +
+      '<p>Você produz: <b>' + esc(EX.label) + '</b>. <b>AI</b> é a linha (Anos Iniciais); <b>MAT</b> é a disciplina — o HTML fica em <span class="ui">2027_L1 / L1 / MAT</span>. Referência: <a href="https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link" target="_blank" rel="noopener">HTML template</a> (também no Drive do projeto). O mesmo fluxo vale para outros capítulos depois.</p>' +
       '<div class="attn"><strong>Escopo.</strong> Este guia cobre a criação dos livros digitais novos do SAE, que o time faz internamente. O aproveitamento é terceirizado e não entra aqui.</div>' +
       '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Você já começou." : "Módulos liberados.") : "Prepare os acessos antes do dia 07/12.") + '</span><span>' +
         (unlocked && store.last && /^passo-/.test(store.last) ? '<a class="btn primary" href="#' + store.last + '">Continuar no ' + store.last.replace("passo-", "passo ") + ' &rarr;</a> ' : "") +
