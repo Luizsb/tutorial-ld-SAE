@@ -1118,8 +1118,8 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 
   function celebrateHomeHtml() {
     return '<img class="mascot" src="digi.png" alt="">' +
-      '<p class="eyebrow" style="color:var(--ok);justify-content:center">Missão cumprida</p>' +
-      '<h2 id="celebrateTitle">Parabéns! Você concluiu todas as etapas da criação</h2>' +
+      '<p class="eyebrow" style="color:var(--ok);justify-content:center">Curso concluído</p>' +
+      '<h2 id="celebrateTitle">Parabéns — você fechou todas as aulas</h2>' +
       '<p>Do PDF do professor até a liberação do pagamento, o caminho inteiro do Livro Digital novo do SAE está feito.</p>' +
       '<div class="btns">' +
         '<button type="button" class="btn" id="celebrateClose">Fechar</button>' +
@@ -1238,9 +1238,9 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     var count = STEPS.filter(function (s) { return store.done[s.id]; }).length;
     var pct = unlocked ? Math.round(count / STEPS.length * 100) : 0;
     document.getElementById("saveNote").textContent = canSave
-      ? (unlocked ? "Progresso salvo neste navegador." : "Antes do Encontro 1: teste os acessos. As aulas liberam com a senha.")
-      : "Este navegador bloqueou o salvamento. O progresso vale só enquanto a página estiver aberta.";
-    document.getElementById("progText").textContent = unlocked ? (count + " de " + STEPS.length + " aulas") : "Módulos bloqueados";
+      ? (unlocked ? "Seu progresso fica salvo neste navegador." : "Antes do Encontro 1, confira só os acessos. As aulas abrem com a senha do dia.")
+      : "Não foi possível salvar o progresso neste navegador.";
+    document.getElementById("progText").textContent = unlocked ? (count + " de " + STEPS.length + " aulas") : "Aguardando o Encontro 1";
     document.getElementById("progPct").textContent = pct + "%";
     var fill = document.getElementById("progRingFill");
     if (fill) fill.setAttribute("stroke-dashoffset", String(RING - (RING * pct / 100)));
@@ -1248,11 +1248,11 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     if (ring) {
       ring.setAttribute("aria-valuemax", String(STEPS.length));
       ring.setAttribute("aria-valuenow", unlocked ? String(count) : "0");
-      ring.setAttribute("aria-valuetext", unlocked ? (count + " de " + STEPS.length + " aulas concluídas") : "Módulos bloqueados até o Encontro 1");
+      ring.setAttribute("aria-valuetext", unlocked ? (count + " de " + STEPS.length + " aulas concluídas") : "Aguardando desbloqueio no Encontro 1");
     }
     var hp = document.getElementById("headerProg");
     var ha = document.getElementById("headerAula");
-    if (hp) hp.textContent = unlocked ? (pct + "% concluído") : "Bloqueado";
+    if (hp) hp.textContent = unlocked ? (pct + "%") : "Em breve";
     if (ha) {
       var cur = STEPS.filter(function (s) { return s.id === current; })[0];
       ha.textContent = cur ? ("Aula " + cur.n + " de " + STEPS.length) : (STEPS.length + " aulas");
@@ -1273,8 +1273,9 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
   function finishStatusText(s) {
     if (store.done[s.id]) return "";
     var nChk = s.check.filter(function (c, i) { return store.checks[s.id + "-c" + i]; }).length;
-    if (nChk >= s.check.length) return "Checklist completo — pode marcar a aula.";
-    return "Checklist: " + nChk + " de " + s.check.length;
+    if (nChk >= s.check.length) return "Tudo conferido.";
+    if (nChk === 0) return "Confira os itens acima antes de seguir.";
+    return nChk + " de " + s.check.length + " conferidos";
   }
 
   function wrapLesson(inner, opts) {
@@ -1317,9 +1318,9 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       "<h2>Projeto prático do curso</h2>" +
       '<p>Você produz: <b>' + esc(EX.label) + '</b>. <b>AI</b> é a linha (Anos Iniciais); <b>MAT</b> é a disciplina — o HTML fica em <span class="ui">2027_L1 / L1 / MAT</span>. Referência: <a href="https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link" target="_blank" rel="noopener">HTML template</a> (também no Drive do projeto).</p>' +
       '<div class="attn"><strong>Escopo.</strong> Este curso cobre a criação dos livros digitais novos do SAE, feita internamente pelo time. O aproveitamento é terceirizado e não entra aqui.</div>' +
-      '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Você já começou o curso." : "Módulos liberados.") : "Prepare os acessos antes do dia 07/12.") + '</span><span>' +
-        (unlocked && store.last && /^passo-/.test(store.last) ? '<a class="btn primary" href="#' + store.last + '">Continuar na ' + store.last.replace("passo-", "aula ") + ' &rarr;</a> ' : "") +
-        '<a class="btn' + (unlocked && store.last && /^passo-/.test(store.last) ? "" : " primary") + '" href="#acessos">Ver acessos e ferramentas</a></span></div>' +
+      '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Continue de onde parou." : "Curso liberado. Pode começar.") : "Antes do dia 07/12, confira seus acessos.") + '</span><span>' +
+        (unlocked && store.last && /^passo-/.test(store.last) ? '<a class="btn primary" href="#' + store.last + '">Continuar na aula ' + store.last.replace("passo-", "") + ' &rarr;</a> ' : "") +
+        '<a class="btn' + (unlocked && store.last && /^passo-/.test(store.last) ? "" : " primary") + '" href="#acessos">Ver acessos</a></span></div>' +
       "</div>";
     return wrapLesson(h, { mod: "Início do curso", aula: "Visão geral", color: "var(--accent)" });
   }
@@ -1360,7 +1361,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       }
       h += "</section>";
     });
-    h += '<div style="height:16px"></div><div class="attn"><strong>As aulas do curso continuam bloqueadas.</strong> No Encontro 1 (07/12) você recebe a senha que libera os módulos.</div>' + pager("acessos") + "</div>";
+    h += '<div style="height:16px"></div><div class="attn"><strong>As aulas ainda estão fechadas.</strong> No Encontro 1 (07/12) o time passa a senha que libera o curso.</div>' + pager("acessos") + "</div>";
     return wrapLesson(h, { mod: "Início do curso", aula: "Acessos e ferramentas", color: "var(--accent)" });
   }
 
@@ -1386,21 +1387,21 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
   }
 
   function pageUnlockGate(targetId) {
-    var h = '<div class="page"><p class="eyebrow" style="color:var(--warn)">Aula bloqueada</p>' +
-      "<h1>As aulas liberam no Encontro 1</h1>" +
-      '<p class="lead">Para evitar spoiler antes do treinamento, o conteúdo das aulas fica fechado. No dia <b>07/12</b> você recebe a senha e desbloqueia os módulos neste navegador.</p>' +
+    var h = '<div class="page"><p class="eyebrow" style="color:var(--warn)">Conteúdo fechado</p>' +
+      "<h1>Esta aula abre no Encontro 1</h1>" +
+      '<p class="lead">O detalhe das aulas fica fechado até o treinamento. No dia <b>07/12</b> o time passa a senha e você libera o curso neste navegador.</p>' +
       '<div class="unlock-box">' +
         '<label for="unlockCode">Senha do Encontro 1</label>' +
         '<input type="password" id="unlockCode" autocomplete="off" placeholder="Digite a senha" aria-describedby="unlockErr">' +
         '<p class="err" id="unlockErr" role="status" aria-live="assertive"></p>' +
         '<div class="btns" style="display:flex;flex-wrap:wrap;gap:8px">' +
-          '<button type="button" class="btn primary" id="unlockBtn">Desbloquear módulos</button>' +
-          '<a class="btn" href="#acessos">Ir para acessos</a>' +
+          '<button type="button" class="btn primary" id="unlockBtn">Liberar o curso</button>' +
+          '<a class="btn" href="#acessos">Ver acessos</a>' +
         "</div>" +
       "</div>" +
-      '<p style="color:var(--muted);font-size:14px;margin-top:18px">Destino após liberar: <b>' + esc(targetId.replace("passo-", "Aula ")) + "</b></p>" +
+      '<p style="color:var(--muted);font-size:14px;margin-top:18px">Depois de liberar, você vai para: <b>' + esc(targetId.replace("passo-", "Aula ")) + "</b></p>" +
       "</div>";
-    return wrapLesson(h, { mod: "Curso bloqueado", aula: "Desbloqueio", color: "var(--warn)" });
+    return wrapLesson(h, { mod: "Ainda fechado", aula: "Senha do encontro", color: "var(--warn)" });
   }
 
   function pageGlossario() {
@@ -1420,7 +1421,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     var ph = phaseOf(s);
     var d = !!store.done[s.id];
     var doneBtn = '<button type="button" class="btn ' + (d ? "done" : "primary") + '" id="doneBtn">' +
-      (d ? "Desmarcar conclusão" : "Marcar como concluída") + "</button>";
+      (d ? "Concluída · desfazer" : "Concluir aula") + "</button>";
     var h = '<div class="page">' +
       "<h1>" + esc(s.title) + "</h1><p class='lead'>" + s.lead + "</p>" +
       '<p style="margin:0 0 18px"><span class="pill">' + esc(s.tool) + "</span> &nbsp;<span style='color:var(--muted);font-size:14px'>Acesso: " + esc(s.access) + "</span></p>";
@@ -1499,10 +1500,10 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
             render();
             return;
           }
-          unlockErr.textContent = "Senha incorreta. Ela é passada no Encontro 1.";
+          unlockErr.textContent = "Senha incorreta. Peça de novo no Encontro 1.";
           unlockInput.focus();
         }).catch(function () {
-          unlockErr.textContent = "Não foi possível validar a senha neste navegador.";
+          unlockErr.textContent = "Não deu para validar a senha neste navegador.";
         }).then(function () {
           unlockBtn.disabled = false;
         });
@@ -1556,7 +1557,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
   document.getElementById("resetBtn").addEventListener("click", function () {
     if (!window.__confirmReset) {
       window.__confirmReset = true;
-      this.textContent = "Clique de novo para confirmar";
+      this.textContent = "Clique outra vez para confirmar";
       var b = this;
       setTimeout(function () { window.__confirmReset = false; b.textContent = "Limpar meu progresso"; }, 4000);
       return;
