@@ -3,49 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Curso · Livros Digitais novos do SAE</title>
+<title>Livros Digitais novos do SAE · Do PDF ao digital</title>
 <link rel="icon" href="sae-logo.png" type="image/png">
 <link rel="apple-touch-icon" href="sae-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* Layout: menu lateral fixo com fases e passos, conteúdo de um passo por vez, navegação anterior/próximo. */
 :root {
-  --bg: #f3f5f7;
+  --bg: #eef2f6;
   --surface: #ffffff;
-  --ink: #15202b;
-  --muted: #5a6877;
-  --line: #dbe1e7;
-  --accent: #0a63d1;
+  --ink: #121a22;
+  --muted: #4a5968;
+  --line: #cfd7e0;
+  --accent: #0a5ec4;
   --accent-soft: #e3eefc;
-  --warn: #8a5a00;
+  --warn: #7a4e00;
   --warn-soft: #fff3d6;
-  --ok: #1d7a4a;
+  --ok: #176b40;
   --on-ok: #ffffff;
-  --p1: #0a63d1;
+  --on-accent: #ffffff;
+  --danger: #a11f1f;
+  --p1: #0a5ec4;
   --p2: #7f2a8e;
-  --p3: #9a5a00;
-  --p4: #1d7a4a;
+  --p3: #8a5200;
+  --p4: #176b40;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius: 12px;
+  --prose: 68ch;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f1519;
     --surface: #172028;
-    --ink: #e8eef3;
-    --muted: #b7c4d0;
-    --line: #2a3742;
-    --accent: #5aa9ff;
+    --ink: #eef3f8;
+    --muted: #b6c4d1;
+    --line: #2f3d4a;
+    --accent: #6bb0ff;
     --accent-soft: #12294a;
     --warn: #f0c36a;
     --warn-soft: #34290f;
     --ok: #5fd08f;
     --on-ok: #04152b;
-    --p1: #5aa9ff;
+    --on-accent: #04152b;
+    --danger: #ff8f8f;
+    --p1: #6bb0ff;
     --p2: #d08ae0;
     --p3: #fbb633;
     --p4: #5fd08f;
@@ -55,16 +68,18 @@
 :root[data-theme="dark"] {
   --bg: #0f1519;
   --surface: #172028;
-  --ink: #e8eef3;
-  --muted: #b7c4d0;
-  --line: #2a3742;
-  --accent: #5aa9ff;
+  --ink: #eef3f8;
+  --muted: #b6c4d1;
+  --line: #2f3d4a;
+  --accent: #6bb0ff;
   --accent-soft: #12294a;
   --warn: #f0c36a;
   --warn-soft: #34290f;
   --ok: #5fd08f;
   --on-ok: #04152b;
-  --p1: #5aa9ff;
+  --on-accent: #04152b;
+  --danger: #ff8f8f;
+  --p1: #6bb0ff;
   --p2: #d08ae0;
   --p3: #fbb633;
   --p4: #5fd08f;
@@ -72,15 +87,22 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
-a { color: var(--accent); }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 .shell { min-height: 100vh; display: flex; flex-direction: column; }
 .course-header {
   position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 14px 20px; background: #0b2748; color: #eaf2ff; border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 14px 20px; background: #0a2340; color: #f2f7ff; border-bottom: 1px solid rgba(255,255,255,.1);
   min-height: 92px;
 }
 .course-header a { color: inherit; text-decoration: none; }
@@ -89,22 +111,28 @@ button { font: inherit; color: inherit; }
   height: 68px; width: auto; display: block; background: #fff; border-radius: 12px;
   padding: 8px 12px; flex: none;
 }
-.course-header .ch-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.course-header .ch-sub { display: block; font-size: 12px; opacity: .72; font-weight: 400; margin-top: 2px; }
+.course-header .ch-title {
+  font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ffffff;
+}
+.course-header .ch-sub {
+  display: block; font-size: 12.5px; font-weight: 500; margin-top: 3px; line-height: 1.35;
+  color: #c5d6eb; /* contraste sólido no header escuro, sem opacity */
+}
 .course-header .ch-right { display: flex; align-items: center; gap: 10px; flex: none; }
 .course-header .ch-status {
   display: flex; align-items: stretch; gap: 8px; flex: none;
 }
 .course-header .ch-stat {
-  display: grid; gap: 1px; padding: 5px 10px; border-radius: 10px;
-  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); min-width: 72px;
+  display: grid; gap: 2px; padding: 6px 10px; border-radius: 10px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); min-width: 76px;
 }
 .course-header .ch-stat small {
-  font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-  opacity: .65; line-height: 1.1;
+  font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: #b7cae0; line-height: 1.15;
 }
 .course-header .ch-stat b {
-  font-size: 13px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums;
+  font-size: 14px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; color: #ffffff;
 }
 .course-header .ch-menu {
   display: none; align-items: center; gap: 6px;
@@ -128,7 +156,7 @@ button { font: inherit; color: inherit; }
   min-width: 0;
 }
 .side-course-label {
-  margin: 0 8px 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  margin: 0 8px 12px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
 }
 .progress-ring-wrap {
   display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center;
@@ -164,8 +192,8 @@ button { font: inherit; color: inherit; }
 .nav-mod-lessons { display: grid; gap: 2px; padding: 2px 0 6px 2px; }
 .nav-mod-lessons[hidden] { display: none; }
 .nav a {
-  display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; margin: 0 2px; border-radius: 8px;
-  color: var(--ink); text-decoration: none; font-size: 13.5px; line-height: 1.4;
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 10px; margin: 0 2px; border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.45; min-height: 44px;
 }
 .nav a:hover { background: var(--bg); }
 .nav a[aria-current="page"] { background: var(--accent-soft); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
@@ -174,8 +202,8 @@ button { font: inherit; color: inherit; }
   display: grid; place-items: center; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted);
 }
 .nav a.done .num { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
-.nav a.locked { color: var(--muted); opacity: .78; }
-.nav a.locked .num { border-style: dashed; font-size: 10px; }
+.nav a.locked { color: var(--muted); }
+.nav a.locked .num { border-style: dashed; font-size: 10px; color: var(--muted); }
 .nav .plain { flex: none; width: 22px; text-align: center; color: var(--muted); margin-top: 1px; }
 .side-tools { margin: 16px 6px 0; padding-top: 14px; border-top: 1px solid var(--line); position: relative; }
 .cfg-btn {
@@ -201,21 +229,34 @@ button { font: inherit; color: inherit; }
 
 .topbar { display: none; }
 .main { padding: 0; background: var(--bg); min-width: 0; }
-.lesson-stage { padding: 20px clamp(16px, 3vw, 40px) 56px; }
-.page { max-width: 980px; margin: 0 auto; }
-.page.wide { max-width: 1100px; }
+.lesson-stage {
+  padding: 28px clamp(12px, 2.2vw, 40px) 64px;
+  display: flex; justify-content: center;
+}
+.page { max-width: 920px; margin: 0 auto; width: 100%; }
+.page.wide { max-width: 1040px; }
 .lesson-card {
+  width: min(1000px, 100%);
   background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-  padding: 28px clamp(18px, 3vw, 36px) 24px; box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 6%, transparent);
+  padding: 32px clamp(18px, 3vw, 44px) 28px;
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.lesson-card > .page > p,
+.lesson-card > .page > .lead,
+.lesson-card .attn,
+.lesson-card ol.do li,
+.lesson-card .todo,
+.lesson-card dl.gloss dd {
+  max-width: var(--prose);
 }
 .lesson-top {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
 }
 .lesson-top .lt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .lesson-top .lt-mod {
   font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-  padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent);
+  padding: 5px 11px; border-radius: 99px; background: var(--accent-soft); color: var(--accent);
 }
 .lesson-top .lt-aula { font-size: 13px; color: var(--muted); font-weight: 600; }
 .lesson-nav {
@@ -232,12 +273,25 @@ button { font: inherit; color: inherit; }
 .lesson-nav .ln-kicker { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .lesson-nav .ln-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px; }
 .lesson-nav .ln-done-slot { display: flex; align-items: center; justify-content: center; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; color: var(--accent);
+}
 .eyebrow i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 12px; text-wrap: balance; }
-h2 { font-family: var(--font-display); font-weight: 600; font-size: 20px; margin: 30px 0 10px; text-wrap: balance; }
-.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; max-width: none; }
-p { max-width: none; }
+h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 14px; text-wrap: balance; color: var(--ink);
+}
+h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.3; margin: 36px 0 12px; text-wrap: balance; color: var(--ink);
+}
+.lead {
+  font-size: clamp(16px, 1.6vw, 18px); line-height: 1.6; color: var(--muted);
+  margin: 0 0 28px; max-width: var(--prose); font-weight: 500;
+}
+p { margin: 0 0 14px; max-width: var(--prose); color: var(--ink); }
+.lesson-card li { line-height: 1.55; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
 .grid { display: grid; gap: 14px; }
 .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -251,15 +305,15 @@ ol.do { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 ol.do li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 12px 52px; max-width: none; }
 ol.do .do-num {
   position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%;
-  background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600;
+  background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 13px; font-weight: 700;
 }
 .ui { font-family: var(--font-mono); font-size: 13.5px; background: var(--accent-soft); border-radius: 5px; padding: 1px 7px; white-space: nowrap; }
 
 .access-phase { margin: 22px 0 0; max-width: none; }
 .access-phase:first-of-type { margin-top: 8px; }
-.access-phase > h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 18px; margin: 0 0 4px; }
+.access-phase > h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 18px; margin: 0 0 8px; }
 .access-phase > h2 .phase-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
-.access-phase > p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.access-phase > p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 .checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; max-width: none; }
 .checks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
 .checks input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--ok); flex: none; }
@@ -281,14 +335,15 @@ ol.do .do-num {
 
 .finish { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 30px; padding: 16px 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
 .finish #finishStatus:empty + .btn { margin-left: auto; }
-.btn { border: 1px solid var(--line); background: var(--surface); padding: 9px 16px; border-radius: 10px; cursor: pointer; font-weight: 500; text-decoration: none; color: var(--ink); display: inline-block; }
+.btn {
+  border: 1px solid var(--line); background: var(--surface); padding: 10px 16px; border-radius: 10px;
+  cursor: pointer; font-weight: 600; text-decoration: none; color: var(--ink); display: inline-flex;
+  align-items: center; justify-content: center; min-height: 44px; line-height: 1.3;
+}
 .btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-:root[data-theme="dark"] .btn.primary { color: #04152b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #04152b; } }
-.btn.done { background: var(--ok); border-color: var(--ok); color: #fff; }
-:root[data-theme="dark"] .btn.done { color: #04152b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.done { color: #04152b; } }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.done { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 
 table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 15px; }
@@ -314,8 +369,8 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   padding: 16px 16px 18px; display: block; min-height: 100%;
 }
 .phase-map a:hover { border-color: var(--c); }
-.phase-map .phase-card.locked { opacity: .78; cursor: default; }
-.phase-map .phase-card.locked:hover { opacity: 1; border-color: var(--c); }
+.phase-map .phase-card.locked { cursor: default; background: color-mix(in srgb, var(--bg) 55%, var(--surface)); }
+.phase-map .phase-card.locked:hover { border-color: var(--c); }
 .phase-map .lock-ico {
   position: absolute; top: 14px; right: 14px; width: 22px; height: 22px;
   color: var(--ink); display: block; flex: none; opacity: .85;
@@ -365,8 +420,13 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
   border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
 }
-.unlock-box .err { color: #c0392b; font-size: 14px; margin: 0; min-height: 1.2em; }
+.unlock-box .err { color: var(--danger); font-size: 14px; margin: 0; min-height: 1.2em; font-weight: 500; }
 
+@media (max-width: 1100px) {
+  .lesson-stage { padding-left: 12px; padding-right: 12px; }
+  .lesson-card { width: 100%; padding-left: 16px; padding-right: 16px; }
+  .page, .page.wide { max-width: none; }
+}
 @media (max-width: 900px) {
   .app { grid-template-columns: 1fr; }
   .course-header .ch-menu { display: inline-flex; }
@@ -385,6 +445,8 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   .lesson-nav { grid-template-columns: 1fr; }
   .lesson-nav .ln-next, .lesson-nav .ln-prev { justify-self: stretch; text-align: left; }
   .lesson-nav .ln-done-slot { order: -1; }
+  .lesson-stage { padding: 16px 10px 40px; }
+  .lesson-card { border-radius: 12px; padding: 20px 14px 18px; }
 }
 
 .brandrow { display: none; }
@@ -392,8 +454,12 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 .logo-chip img { height: 84px; width: auto; display: block; }
 .brandtitle { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.2; display: block; }
 .brandsub { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; margin-top: 4px; }
-.skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; }
-.skip:focus { left: 8px; }
+.skip {
+  position: absolute; left: -999px; top: 8px; z-index: 50;
+  background: var(--accent); color: var(--on-accent); padding: 10px 14px; border-radius: 8px;
+  font-weight: 700; text-decoration: none; min-height: 44px;
+}
+.skip:focus { left: 8px; outline: 3px solid #fff; outline-offset: 2px; }
 .main:focus { outline: none; }
 .save-note { margin: -10px 6px 14px; font-size: 12.5px; color: var(--muted); }
 .scrim { display: none; }
@@ -462,18 +528,18 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 <a class="skip" id="skipLink" href="#conteudo">Ir para o conteúdo</a>
 <div class="scrim" id="scrim"></div>
 <div class="shell">
-  <header class="course-header">
+  <header class="course-header" role="banner">
     <div class="ch-left">
       <button class="ch-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="side" aria-label="Abrir menu do curso">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span id="menuBtnLabel">Menu</span>
       </button>
-      <a href="#visao-geral" aria-label="Início do curso">
+      <a href="#visao-geral" aria-label="Início do curso: Livros Digitais novos do SAE">
         <img class="ch-logo" src="sae-logo.png" alt="SAE Digital">
       </a>
       <div style="min-width:0">
-        <div class="ch-title">Curso: Livros Digitais novos do SAE</div>
-        <span class="ch-sub">Do PDF do professor à publicação e pagamento</span>
+        <div class="ch-title" id="courseTitle">Livros Digitais novos do SAE</div>
+        <span class="ch-sub" id="courseSub">Do PDF ao digital · Fluxo Novos — criação do zero</span>
       </div>
     </div>
     <div class="ch-right">
@@ -488,7 +554,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     </div>
   </header>
   <div class="app" id="appLayout">
-    <aside class="side" id="side" aria-label="Conteúdo do curso">
+    <aside class="side" id="side" aria-label="Navegação do curso" aria-labelledby="courseTitle">
       <p class="side-course-label">Conteúdo do curso</p>
       <div class="progress-ring-wrap" aria-live="polite">
         <div class="progress-ring" id="progRing" role="progressbar" aria-labelledby="progLabel" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0">
@@ -1005,43 +1071,40 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     return lines;
   }
 
-  function clearBlackBackground(img, threshold) {
-    var c = document.createElement("canvas");
+  function trimTransparentAsset(img) {
+    if (!img) return null;
     var w = img.naturalWidth || img.width;
     var h = img.naturalHeight || img.height;
-    c.width = w;
-    c.height = h;
-    var cx = c.getContext("2d");
-    cx.drawImage(img, 0, 0);
-    var data = cx.getImageData(0, 0, w, h);
-    var d = data.data;
-    var seen = new Uint8Array(w * h);
-    var stack = [];
-    function dark(i) { return d[i] < threshold && d[i + 1] < threshold && d[i + 2] < threshold && d[i + 3] > 8; }
-    function push(x, y) {
-      if (x < 0 || y < 0 || x >= w || y >= h) return;
-      stack.push(y * w + x);
+    var src = document.createElement("canvas");
+    src.width = w;
+    src.height = h;
+    var sx = src.getContext("2d");
+    sx.drawImage(img, 0, 0);
+    var data = sx.getImageData(0, 0, w, h).data;
+    var minX = w, minY = h, maxX = -1, maxY = -1;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        if (data[(y * w + x) * 4 + 3] > 12) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
     }
-    for (var x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
-    for (var y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
-    while (stack.length) {
-      var p = stack.pop();
-      if (seen[p]) continue;
-      seen[p] = 1;
-      var i = p * 4;
-      if (!dark(i)) continue;
-      d[i + 3] = 0;
-      var px = p % w, py = (p / w) | 0;
-      push(px + 1, py); push(px - 1, py); push(px, py + 1); push(px, py - 1);
-    }
-    cx.putImageData(data, 0, 0);
-    return c;
+    if (maxX < 0) return img;
+    var tw = maxX - minX + 1, th = maxY - minY + 1;
+    var out = document.createElement("canvas");
+    out.width = tw;
+    out.height = th;
+    out.getContext("2d").drawImage(src, minX, minY, tw, th, 0, 0, tw, th);
+    return out;
   }
 
-  function getClearAsset(key, img) {
+  function getCertAsset(key, img) {
     if (!img) return null;
-    var cacheKey = key + "Clear";
-    if (!certAssets[cacheKey]) certAssets[cacheKey] = clearBlackBackground(img, 28);
+    var cacheKey = key + "Trim";
+    if (!certAssets[cacheKey]) certAssets[cacheKey] = trimTransparentAsset(img);
     return certAssets[cacheKey];
   }
 
@@ -1053,8 +1116,8 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     var name = (personName || "").trim() || "Seu nome aqui";
     var today = new Date();
     var dateStr = today.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
-    var logo = getClearAsset("logo", certAssets.logo);
-    var digi = getClearAsset("digi", certAssets.digi);
+    var logo = getCertAsset("logo", certAssets.logo);
+    var digi = getCertAsset("digi", certAssets.digi);
 
     // Papel chique de certificado (pergaminho + textura)
     var g = ctx.createLinearGradient(0, 0, W, H);
@@ -1076,10 +1139,10 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     ctx.putImageData(noise, 0, 0);
 
     ctx.save();
-    ctx.globalAlpha = 0.045;
+    ctx.globalAlpha = 0.04;
     ctx.strokeStyle = "#8a6a32";
     ctx.lineWidth = 1;
-    for (var fi = 0; fi < 90; fi++) {
+    for (var fi = 0; fi < 70; fi++) {
       ctx.beginPath();
       var fx = Math.random() * W;
       var fy = Math.random() * H;
@@ -1090,20 +1153,20 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     ctx.restore();
 
     ctx.save();
-    ctx.globalAlpha = 0.06;
+    ctx.globalAlpha = 0.05;
     ctx.strokeStyle = "#0a63d1";
     ctx.lineWidth = 1.2;
-    for (var ring = 0; ring < 8; ring++) {
+    for (var ring = 0; ring < 7; ring++) {
       ctx.beginPath();
-      ctx.arc(W / 2, H / 2, 180 + ring * 42, 0, Math.PI * 2);
+      ctx.arc(W / 2, H / 2, 200 + ring * 48, 0, Math.PI * 2);
       ctx.stroke();
     }
     ctx.restore();
 
     ctx.save();
-    var vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.78);
+    var vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.8);
     vig.addColorStop(0, "rgba(255,250,235,0)");
-    vig.addColorStop(1, "rgba(120,90,40,0.14)");
+    vig.addColorStop(1, "rgba(120,90,40,0.12)");
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
@@ -1140,91 +1203,179 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     corner(88, H - 88, false, true);
     corner(W - 88, H - 88, true, true);
 
-    var y = 108;
+    function drawHoloSeal(x, y, r) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Anel holográfico só na borda — centro limpo para leitura
+      ctx.shadowColor = "rgba(79, 70, 229, 0.28)";
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      var rim = ctx.createLinearGradient(-r, -r, r, r);
+      rim.addColorStop(0, "#fde68a");
+      rim.addColorStop(0.25, "#67e8f9");
+      rim.addColorStop(0.5, "#e879f9");
+      rim.addColorStop(0.75, "#38bdf8");
+      rim.addColorStop(1, "#fbbf24");
+      ctx.fillStyle = rim;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r - 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#5b21b6";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r - 11, 0, Math.PI * 2);
+      var soft = ctx.createRadialGradient(-18, -22, 4, 0, 0, r - 11);
+      soft.addColorStop(0, "rgba(255,255,255,0.22)");
+      soft.addColorStop(0.55, "rgba(255,255,255,0)");
+      soft.addColorStop(1, "rgba(15,23,42,0.18)");
+      ctx.fillStyle = soft;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r - 11, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255,255,255,0.55)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, r - 3, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.18)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(30, 10, 60, 0.35)";
+      ctx.font = "700 16px \"IBM Plex Sans\", sans-serif";
+      ctx.strokeText("PODER DE", 0, -12);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("PODER DE", 0, -12);
+      ctx.font = "800 20px \"IBM Plex Sans\", sans-serif";
+      ctx.strokeText("CRIAR LDs", 0, 14);
+      ctx.fillText("CRIAR LDs", 0, 14);
+      ctx.restore();
+    }
+
+    var cx = W / 2;
+    var body =
+      "concluiu o treinamento de criação de Livros Digitais novos do SAE — do PDF ao digital — e está apta(o) a conduzir a trilha completa: localização do PDF final, extração e geração no DIA LD, ajustes e validação da entrega, publicação no Bigodão e solicitação de pagamento do freela.";
+    ctx.font = "500 22px \"IBM Plex Sans\", sans-serif";
+    var bodyLines = wrapCanvasText(ctx, body, 980);
+    ctx.font = "700 56px \"Bricolage Grotesque\", \"Segoe UI\", sans-serif";
+    var nameLines = wrapCanvasText(ctx, name, W - 400).slice(0, 2);
+
+    var logoH = 0, logoW = 0;
     if (logo) {
-      var lw = 150, lh = lw * (logo.height / logo.width);
-      ctx.drawImage(logo, (W - lw) / 2, y, lw, lh);
-      y += lh + 36;
-    } else {
-      y = 150;
+      logoH = 96;
+      logoW = logoH * (logo.width / logo.height);
+    }
+    var digiW = 236, digiH = digi ? digiW * (digi.height / digi.width) : 0;
+    var sealR = 86;
+    // Faixa de rodapé confortável (não colada na borda)
+    var footerY = H - 230;
+    var gapLogo = 36;
+    var gapTitle = 56;   // mais ar entre "CERTIFICADO..." e o título
+    var gapCourse = 72;  // mais ar entre título e "Certificamos que"
+    var gapCert = 64;    // evita colisão com o nome grande
+    var gapName = 14;    // nome mais perto da linha
+    var gapLine = 36;
+    var bodyLH = 38;
+    var textH =
+      (logo ? logoH + gapLogo : 12) +
+      gapTitle + 28 + (gapCourse - 8) + gapCert +
+      nameLines.length * 56 +
+      gapName + gapLine +
+      bodyLines.length * bodyLH;
+
+    // Texto no centro óptico da folha, acima do rodapé
+    var zoneTop = 120;
+    var zoneBottom = footerY - Math.max(sealR, digiH / 2) - 48;
+    var y = zoneTop + Math.max(0, (zoneBottom - zoneTop - textH) / 2);
+
+    if (logo) {
+      ctx.drawImage(logo, cx - logoW / 2, y, logoW, logoH);
+      y += logoH + gapLogo;
     }
 
     ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#0a63d1";
-    ctx.font = "700 26px \"IBM Plex Sans\", sans-serif";
-    ctx.fillText("CERTIFICADO DE CONCLUSÃO", W / 2, y);
-    y += 58;
+    ctx.font = "700 22px \"IBM Plex Sans\", sans-serif";
+    ctx.fillText("CERTIFICADO DE CONCLUSÃO", cx, y);
+    y += gapTitle;
 
     ctx.fillStyle = "#15202b";
-    ctx.font = "700 52px \"Bricolage Grotesque\", \"Segoe UI\", sans-serif";
-    ctx.fillText("Livros Digitais novos do SAE", W / 2, y);
-    y += 56;
-
+    ctx.font = "700 42px \"Bricolage Grotesque\", \"Segoe UI\", sans-serif";
+    ctx.fillText("Livros Digitais novos do SAE", cx, y);
+    y += 28;
     ctx.fillStyle = "#5a6877";
-    ctx.font = "500 26px \"IBM Plex Sans\", sans-serif";
-    ctx.fillText("Certificamos que", W / 2, y);
-    y += 70;
-
-    ctx.fillStyle = "#7f2a8e";
-    ctx.font = "700 64px \"Bricolage Grotesque\", \"Segoe UI\", sans-serif";
-    var nameLines = wrapCanvasText(ctx, name, W - 320).slice(0, 2);
-    nameLines.forEach(function (ln, i) {
-      if (i) y += 68;
-      ctx.fillText(ln, W / 2, y);
-    });
-    y += 22;
-
-    ctx.strokeStyle = "#cfd6de";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(W / 2 - 260, y);
-    ctx.lineTo(W / 2 + 260, y);
-    ctx.stroke();
-    y += 44;
-
-    ctx.fillStyle = "#15202b";
-    ctx.font = "500 24px \"IBM Plex Sans\", sans-serif";
-    var body = "concluiu todas as etapas do tutorial de criação dos Livros Digitais novos e está apta(o) a produzir capítulos — do PDF do professor à liberação do pagamento.";
-    wrapCanvasText(ctx, body, W - 360).forEach(function (ln) {
-      ctx.fillText(ln, W / 2, y);
-      y += 34;
-    });
-
-    var sealY = H - 220;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(230, sealY, 78, 0, Math.PI * 2);
-    ctx.fillStyle = "#0a63d1";
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(230, sealY, 68, 0, Math.PI * 2);
-    ctx.fillStyle = "#f0b429";
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(230, sealY, 58, 0, Math.PI * 2);
-    ctx.fillStyle = "#7f2a8e";
-    ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "700 18px \"IBM Plex Sans\", sans-serif";
-    ctx.fillText("PODER DE", 230, sealY - 8);
-    ctx.fillText("CRIAR LDs", 230, sealY + 18);
-    ctx.restore();
+    ctx.font = "500 18px \"IBM Plex Sans\", sans-serif";
+    ctx.fillText("Fluxo Novos · Do PDF ao digital", cx, y);
+    y += gapCourse - 8;
 
     ctx.fillStyle = "#5a6877";
     ctx.font = "500 22px \"IBM Plex Sans\", sans-serif";
-    ctx.textAlign = "left";
-    ctx.fillText("Emitido em " + dateStr, 350, sealY + 4);
-    ctx.fillText("Tutorial interno · SAE Digital", 350, sealY + 36);
+    ctx.fillText("Certificamos que", cx, y);
+    y += gapCert;
+
+    ctx.fillStyle = "#7f2a8e";
+    ctx.font = "700 56px \"Bricolage Grotesque\", \"Segoe UI\", sans-serif";
+    nameLines.forEach(function (ln, i) {
+      if (i) y += 56;
+      ctx.fillText(ln, cx, y);
+    });
+    y += gapName;
+
+    ctx.strokeStyle = "rgba(127,42,142,0.32)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 200, y);
+    ctx.lineTo(cx + 200, y);
+    ctx.stroke();
+    y += gapLine;
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "500 22px \"IBM Plex Sans\", sans-serif";
+    bodyLines.forEach(function (ln) {
+      ctx.fillText(ln, cx, y);
+      y += bodyLH;
+    });
+
+    drawHoloSeal(250, footerY, sealR);
+
+    ctx.fillStyle = "#5a6877";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "500 21px \"IBM Plex Sans\", sans-serif";
+    ctx.fillText("Emitido em " + dateStr, cx, footerY - 14);
+    ctx.fillText("Tutorial interno · SAE Digital", cx, footerY + 16);
 
     if (digi) {
-      var dw = 170, dh = dw * (digi.height / digi.width);
-      ctx.drawImage(digi, W - 300, H - 300, dw, dh);
+      var dx = W - 250 - digiW / 2;
+      var dy = footerY - digiH / 2;
+      ctx.save();
+      ctx.shadowColor = "rgba(15, 23, 42, 0.38)";
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetX = 8;
+      ctx.shadowOffsetY = 14;
+      ctx.drawImage(digi, dx, dy, digiW, digiH);
+      ctx.restore();
     }
 
     ctx.fillStyle = "#8a97a5";
-    ctx.font = "500 16px \"IBM Plex Mono\", monospace";
+    ctx.font = "500 14px \"IBM Plex Mono\", monospace";
     ctx.textAlign = "center";
-    ctx.fillText("Documento simbólico de conclusão do tutorial · 13 passos · 4 fases", W / 2, H - 88);
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(
+      "Documento simbólico · Fluxo Novos · 13 passos · 4 fases",
+      cx,
+      H - 88
+    );
   }
 
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -1249,7 +1400,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     return '<img class="mascot" src="digi.png" alt="">' +
       '<p class="eyebrow" style="color:var(--ok);justify-content:center">Curso concluído</p>' +
       '<h2 id="celebrateTitle">Parabéns — você fechou todas as aulas</h2>' +
-      '<p>Do PDF do professor até a liberação do pagamento, o caminho inteiro do Livro Digital novo do SAE está feito.</p>' +
+      '<p>Você percorreu a trilha do fluxo Novos: do PDF final ao Livro Digital, até a publicação no Bigodão e a solicitação de pagamento.</p>' +
       '<div class="btns">' +
         '<button type="button" class="btn" id="celebrateClose">Fechar</button>' +
         '<button type="button" class="btn primary" id="celebrateCert">Emitir certificado</button>' +
@@ -1259,7 +1410,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   function celebrateCertHtml() {
     return '<p class="eyebrow" style="color:var(--accent);justify-content:center">Certificado</p>' +
       '<h2 id="celebrateTitle">Emitir certificado de conclusão</h2>' +
-      '<p>Digite seu nome para personalizar a arte. Com ela, você leva o selo simbólico de quem já pode criar Livros Digitais novos do SAE.</p>' +
+      '<p>Digite seu nome para personalizar. O certificado reconhece quem concluiu a trilha de Livros Digitais novos — do PDF ao digital, até Bigodão e pagamento.</p>' +
       '<div class="cert-form">' +
         '<label for="certName">Seu nome</label>' +
         '<input type="text" id="certName" maxlength="60" placeholder="(seu nome aqui)" autocomplete="name">' +
@@ -1447,9 +1598,9 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 
   function pageVisao() {
     var unlocked = modulesUnlocked();
-    var h = '<div class="page"><div class="hero"><img src="digi.png" alt="Digi, o robô guia do curso"><div><p class="eyebrow" style="color:var(--accent)">Curso prático</p>' +
-      "<h1>Criar um Livro Digital novo do SAE</h1>" +
-      '<p class="lead" style="margin:0">13 aulas em 4 módulos — do PDF do professor à liberação do pagamento. Antes do Encontro 1, teste os acessos; as aulas liberam com a senha do encontro.</p></div></div>' +
+    var h = '<div class="page"><div class="hero"><img src="digi.png" alt="Digi, o robô guia do curso"><div><p class="eyebrow" style="color:var(--accent)">Treinamento interno · Fluxo Novos</p>' +
+      "<h1>Criar um Livro Digital novo do zero</h1>" +
+      '<p class="lead" style="margin:0">13 aulas em 4 módulos — do PDF final ao digital: DIA LD, validação, Bigodão e solicitação de pagamento. Antes do Encontro 1, teste os acessos; as aulas liberam com a senha do encontro.</p></div></div>' +
       '<div class="phase-map">';
     PHASES.forEach(function (ph) {
       var first = STEPS.filter(function (s) { return s.phase === ph.id; })[0];
