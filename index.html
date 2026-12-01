@@ -97,14 +97,32 @@ button { font: inherit; color: inherit; }
   background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
 }
 .course-header .ch-menu {
-  display: none; border: 1px solid rgba(255,255,255,.22); background: transparent; color: inherit;
-  border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; font-size: 13px;
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid rgba(255,255,255,.22); background: transparent; color: inherit;
+  border-radius: 8px; padding: 8px 12px; cursor: pointer; font-weight: 600; font-size: 13px; flex: none;
 }
+.course-header .ch-menu:hover { background: rgba(255,255,255,.08); }
+.course-header .ch-menu svg { width: 16px; height: 16px; }
+.course-header .ch-theme {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: inherit;
+  border-radius: 8px; padding: 8px 12px; cursor: pointer; font-weight: 600; font-size: 13px; flex: none;
+}
+.course-header .ch-theme:hover { background: rgba(255,255,255,.14); }
+.course-header .ch-theme svg { width: 16px; height: 16px; }
 
-.app { display: grid; grid-template-columns: 320px minmax(0, 1fr); flex: 1; min-height: 0; }
+.app {
+  display: grid; grid-template-columns: 320px minmax(0, 1fr); flex: 1; min-height: 0;
+  transition: grid-template-columns .22s ease;
+}
+.app.nav-collapsed { grid-template-columns: 0 minmax(0, 1fr); }
 .side {
-  position: sticky; top: 92px; align-self: start; height: calc(100vh - 92px); overflow-y: auto;
+  position: sticky; top: 92px; align-self: start; height: calc(100vh - 92px); overflow-y: auto; overflow-x: hidden;
   background: var(--surface); border-right: 1px solid var(--line); padding: 16px 12px 28px;
+  min-width: 0; transition: opacity .18s ease;
+}
+.app.nav-collapsed .side {
+  opacity: 0; pointer-events: none; border-right: 0; padding-left: 0; padding-right: 0;
 }
 .side-course-label {
   margin: 0 8px 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
@@ -347,13 +365,14 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 .unlock-box .err { color: #c0392b; font-size: 14px; margin: 0; min-height: 1.2em; }
 
 @media (max-width: 900px) {
-  .app { grid-template-columns: 1fr; }
-  .course-header .ch-menu { display: inline-flex; }
+  .app, .app.nav-collapsed { grid-template-columns: 1fr; }
+  .app.nav-collapsed .side { opacity: 1; pointer-events: auto; }
   .course-header .ch-sub { display: none; }
+  .course-header .ch-theme span { display: none; }
   .side {
     position: fixed; top: 0; left: 0; bottom: 0; height: 100vh; width: min(320px, 88vw); z-index: 40;
     transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility 0s .2s;
-    box-shadow: 0 0 40px rgba(0,0,0,.25);
+    box-shadow: 0 0 40px rgba(0,0,0,.25); opacity: 1; padding: 16px 12px 28px; border-right: 1px solid var(--line);
   }
   .side.open { transform: none; visibility: visible; transition: transform .2s; }
   .scrim.on { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 35; }
@@ -441,7 +460,10 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 <div class="shell">
   <header class="course-header">
     <div class="ch-left">
-      <button class="ch-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="side" aria-label="Abrir ou fechar menu do curso">Menu</button>
+      <button class="ch-menu" id="menuBtn" type="button" aria-expanded="true" aria-controls="side" aria-label="Recolher ou expandir o menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="menuBtnLabel">Menu</span>
+      </button>
       <a href="#visao-geral" aria-label="Início do curso">
         <img class="ch-logo" src="sae-logo.png" alt="SAE Digital">
       </a>
@@ -451,11 +473,15 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       </div>
     </div>
     <div class="ch-right">
+      <button type="button" class="ch-theme" id="themeBtn" aria-label="Alternar tema claro ou escuro">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="themeBtnLabel">Tema: sistema</span>
+      </button>
       <span class="ch-pill" id="headerProg">0%</span>
       <span class="ch-pill" id="headerAula">13 aulas</span>
     </div>
   </header>
-  <div class="app">
+  <div class="app" id="appLayout">
     <aside class="side" id="side" aria-label="Conteúdo do curso">
       <p class="side-course-label">Conteúdo do curso</p>
       <div class="progress-ring-wrap" aria-live="polite">
@@ -479,10 +505,6 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
           Configurações
         </button>
         <div class="cfg-panel" id="cfgPanel" hidden>
-          <button type="button" class="theme-toggle" id="themeBtn" aria-label="Alternar tema claro ou escuro">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span id="themeBtnLabel">Tema: sistema</span>
-          </button>
           <button type="button" class="reset-btn" id="resetBtn">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.7M20 12a8 8 0 0 1-13.5 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Limpar meu progresso
@@ -741,7 +763,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     ["Encontro 4", "A agendar", "Passos 12 e 13", "Bigodão, link na planilha e visão do pagamento.", ""]
   ];
 
-  var store = { done: {}, checks: {}, unlocked: false, theme: "system", modCollapsed: {} };
+  var store = { done: {}, checks: {}, unlocked: false, theme: "system", modCollapsed: {}, sideCollapsed: false };
   var KEY = "tutorial-ld-v1"; var canSave = false;
   // Verificação por hash (a senha em texto não fica no código).
   var _uGate = "c4aa39c9c54ac9034bae6f0bd95d24f5cf15ccffd1984a297182fab2e193f4d3";
@@ -753,11 +775,31 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       if (!store.done) store.done = {};
       if (!store.checks) store.checks = {};
       if (!store.modCollapsed) store.modCollapsed = {};
+      if (typeof store.sideCollapsed !== "boolean") store.sideCollapsed = false;
       if (typeof store.unlocked !== "boolean") store.unlocked = false;
       if (store.theme !== "light" && store.theme !== "dark" && store.theme !== "system") store.theme = "system";
     } catch (e) {}
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function isMobileNav() { return window.matchMedia("(max-width: 900px)").matches; }
+  function applySideNav() {
+    var app = document.getElementById("appLayout");
+    var btn = document.getElementById("menuBtn");
+    var label = document.getElementById("menuBtnLabel");
+    if (!app || !btn) return;
+    if (isMobileNav()) {
+      app.classList.remove("nav-collapsed");
+      var open = sideEl.classList.contains("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (label) label.textContent = open ? "Fechar" : "Menu";
+      return;
+    }
+    sideEl.classList.remove("open");
+    document.getElementById("scrim").classList.remove("on");
+    app.classList.toggle("nav-collapsed", !!store.sideCollapsed);
+    btn.setAttribute("aria-expanded", store.sideCollapsed ? "false" : "true");
+    if (label) label.textContent = store.sideCollapsed ? "Abrir menu" : "Ocultar menu";
+  }
   function applyTheme() {
     var t = store.theme || "system";
     var root = document.documentElement;
@@ -765,11 +807,11 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     else root.setAttribute("data-theme", t);
     var label = document.getElementById("themeBtnLabel");
     if (label) {
-      label.textContent = t === "light" ? "Tema: claro" : (t === "dark" ? "Tema: escuro" : "Tema: sistema");
+      label.textContent = t === "light" ? "Claro" : (t === "dark" ? "Escuro" : "Sistema");
     }
     var btn = document.getElementById("themeBtn");
     if (btn) {
-      btn.setAttribute("aria-label", "Tema atual: " + (t === "light" ? "claro" : (t === "dark" ? "escuro" : "sistema")) + ". Clique para alternar");
+      btn.setAttribute("aria-label", "Tema: " + (t === "light" ? "claro" : (t === "dark" ? "escuro" : "sistema")) + ". Clique para alternar");
     }
   }
   function cycleTheme() {
@@ -1017,12 +1059,57 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     var logo = getClearAsset("logo", certAssets.logo);
     var digi = getClearAsset("digi", certAssets.digi);
 
+    // Papel chique de certificado (pergaminho + textura)
     var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, "#f7f1e6");
-    g.addColorStop(0.55, "#fffdf8");
-    g.addColorStop(1, "#e8eef8");
+    g.addColorStop(0, "#f4e7c8");
+    g.addColorStop(0.35, "#fbf3df");
+    g.addColorStop(0.7, "#f7edd4");
+    g.addColorStop(1, "#ead9b4");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
+
+    var noise = ctx.getImageData(0, 0, W, H);
+    var nd = noise.data;
+    for (var ni = 0; ni < nd.length; ni += 16) {
+      var n = (Math.random() * 28) - 14;
+      nd[ni] = Math.max(0, Math.min(255, nd[ni] + n));
+      nd[ni + 1] = Math.max(0, Math.min(255, nd[ni + 1] + n * 0.85));
+      nd[ni + 2] = Math.max(0, Math.min(255, nd[ni + 2] + n * 0.55));
+    }
+    ctx.putImageData(noise, 0, 0);
+
+    ctx.save();
+    ctx.globalAlpha = 0.045;
+    ctx.strokeStyle = "#8a6a32";
+    ctx.lineWidth = 1;
+    for (var fi = 0; fi < 90; fi++) {
+      ctx.beginPath();
+      var fx = Math.random() * W;
+      var fy = Math.random() * H;
+      ctx.moveTo(fx, fy);
+      ctx.bezierCurveTo(fx + Math.random() * 80 - 40, fy + Math.random() * 40 - 20, fx + Math.random() * 120 - 60, fy + Math.random() * 60 - 30, fx + Math.random() * 160 - 80, fy + Math.random() * 40 - 20);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = 0.06;
+    ctx.strokeStyle = "#0a63d1";
+    ctx.lineWidth = 1.2;
+    for (var ring = 0; ring < 8; ring++) {
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 180 + ring * 42, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.save();
+    var vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.78);
+    vig.addColorStop(0, "rgba(255,250,235,0)");
+    vig.addColorStop(1, "rgba(120,90,40,0.14)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
 
     ctx.strokeStyle = "#0a63d1";
     ctx.lineWidth = 10;
@@ -1030,7 +1117,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     ctx.strokeStyle = "#7f2a8e";
     ctx.lineWidth = 3;
     ctx.strokeRect(52, 52, W - 104, H - 104);
-    ctx.strokeStyle = "#f0b429";
+    ctx.strokeStyle = "#c9a227";
     ctx.lineWidth = 2;
     ctx.strokeRect(64, 64, W - 128, H - 128);
 
@@ -1615,13 +1702,20 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   function closeMenu() {
     sideEl.classList.remove("open");
     document.getElementById("scrim").classList.remove("on");
-    document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+    applySideNav();
   }
   document.getElementById("menuBtn").addEventListener("click", function () {
-    var open = sideEl.classList.toggle("open");
-    document.getElementById("scrim").classList.toggle("on", open);
-    this.setAttribute("aria-expanded", open ? "true" : "false");
+    if (isMobileNav()) {
+      var open = sideEl.classList.toggle("open");
+      document.getElementById("scrim").classList.toggle("on", open);
+      applySideNav();
+      return;
+    }
+    store.sideCollapsed = !store.sideCollapsed;
+    save();
+    applySideNav();
   });
+  window.addEventListener("resize", function () { applySideNav(); });
   document.getElementById("skipLink").addEventListener("click", function (e) {
     e.preventDefault();
     mainEl.focus({ preventScroll: true });
@@ -1673,7 +1767,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     closeCelebrate();
     var keepUnlocked = !!store.unlocked;
     var keepTheme = store.theme || "system";
-    store = { done: {}, checks: {}, unlocked: keepUnlocked, theme: keepTheme, modCollapsed: {} };
+    store = { done: {}, checks: {}, unlocked: keepUnlocked, theme: keepTheme, modCollapsed: {}, sideCollapsed: !!store.sideCollapsed };
     save();
     window.__confirmReset = false;
     this.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.7M20 12a8 8 0 0 1-13.5 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Limpar meu progresso';
@@ -1683,6 +1777,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   window.addEventListener("hashchange", render);
   load();
   applyTheme();
+  applySideNav();
   render();
 })();
 </script>
