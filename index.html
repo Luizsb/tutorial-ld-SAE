@@ -121,54 +121,12 @@ button { font: inherit; color: inherit; }
 .course-header .ch-theme:hover { background: rgba(255,255,255,.14); }
 .course-header .ch-theme svg { width: 16px; height: 16px; }
 
-.app {
-  display: grid; grid-template-columns: 320px 18px minmax(0, 1fr); flex: 1; min-height: 0;
-  transition: grid-template-columns .22s ease;
-}
-.app.nav-collapsed { grid-template-columns: 76px 18px minmax(0, 1fr); }
+.app { display: grid; grid-template-columns: 320px minmax(0, 1fr); flex: 1; min-height: 0; }
 .side {
   position: sticky; top: 92px; align-self: start; height: calc(100vh - 92px); overflow-y: auto; overflow-x: hidden;
   background: var(--surface); border-right: 1px solid var(--line); padding: 16px 12px 28px;
   min-width: 0;
 }
-.side-rail {
-  position: sticky; top: 108px; align-self: start; z-index: 6;
-  width: 18px; height: 64px; margin: 0; padding: 0;
-  border: 1px solid var(--line); border-left: 0; border-radius: 0 10px 10px 0;
-  background: var(--surface); color: var(--muted); cursor: pointer;
-  display: grid; place-items: center;
-  box-shadow: 2px 0 10px color-mix(in srgb, var(--ink) 6%, transparent);
-}
-.side-rail:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-.side-rail svg { width: 14px; height: 14px; transition: transform .2s ease; }
-.app.nav-collapsed .side-rail svg { transform: rotate(180deg); }
-.app.nav-collapsed .side { padding: 12px 6px 20px; }
-.app.nav-collapsed .side-course-label,
-.app.nav-collapsed .progress-meta,
-.app.nav-collapsed .save-note,
-.app.nav-collapsed .nav-section,
-.app.nav-collapsed .nav-label,
-.app.nav-collapsed .nm-text,
-.app.nav-collapsed .nm-count,
-.app.nav-collapsed .nm-chevron,
-.app.nav-collapsed .cfg-label { display: none; }
-.app.nav-collapsed .progress-ring-wrap {
-  grid-template-columns: 1fr; justify-items: center; padding: 8px; margin: 0 0 10px;
-}
-.app.nav-collapsed .progress-ring,
-.app.nav-collapsed .progress-ring svg { width: 48px; height: 48px; }
-.app.nav-collapsed .progress-ring .pct { font-size: 11px; }
-.app.nav-collapsed .nav-module {
-  justify-content: center; padding: 8px; margin-bottom: 4px;
-}
-.app.nav-collapsed .nav-module .nm-left { gap: 0; }
-.app.nav-collapsed .nav-module .nm-dot { width: 12px; height: 12px; }
-.app.nav-collapsed .nav a {
-  justify-content: center; padding: 8px 4px; margin: 0;
-}
-.app.nav-collapsed .nav a[aria-current="page"] { box-shadow: none; }
-.app.nav-collapsed .cfg-btn { padding: 9px 6px; }
-.app.nav-collapsed .cfg-panel { left: 0; right: auto; min-width: 200px; position: absolute; bottom: 100%; margin-bottom: 8px; }
 .side-course-label {
   margin: 0 8px 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
 }
@@ -410,35 +368,16 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 .unlock-box .err { color: #c0392b; font-size: 14px; margin: 0; min-height: 1.2em; }
 
 @media (max-width: 900px) {
-  .app, .app.nav-collapsed { grid-template-columns: 1fr; }
+  .app { grid-template-columns: 1fr; }
   .course-header .ch-menu { display: inline-flex; }
   .course-header .ch-sub { display: none; }
   .course-header .ch-theme span { display: none; }
   .course-header .ch-stat { min-width: 58px; padding: 4px 8px; }
-  .side-rail { display: none; }
   .side {
     position: fixed; top: 0; left: 0; bottom: 0; height: 100vh; width: min(320px, 88vw); z-index: 40;
     transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility 0s .2s;
     box-shadow: 0 0 40px rgba(0,0,0,.25); padding: 16px 12px 28px; border-right: 1px solid var(--line);
   }
-  .app.nav-collapsed .side {
-    padding: 16px 12px 28px;
-  }
-  .app.nav-collapsed .side-course-label,
-  .app.nav-collapsed .progress-meta,
-  .app.nav-collapsed .save-note,
-  .app.nav-collapsed .nav-section,
-  .app.nav-collapsed .nav-label,
-  .app.nav-collapsed .nm-text,
-  .app.nav-collapsed .nm-count,
-  .app.nav-collapsed .nm-chevron,
-  .app.nav-collapsed .cfg-label { display: revert; }
-  .app.nav-collapsed .progress-ring-wrap { grid-template-columns: auto 1fr; justify-items: stretch; padding: 12px; margin: 0 6px 14px; }
-  .app.nav-collapsed .progress-ring,
-  .app.nav-collapsed .progress-ring svg { width: 64px; height: 64px; }
-  .app.nav-collapsed .nav-module { justify-content: space-between; padding: 10px 12px; }
-  .app.nav-collapsed .nav a { justify-content: flex-start; padding: 9px 10px; }
-  .app.nav-collapsed .cfg-btn { padding: 9px 12px; }
   .side.open { transform: none; visibility: visible; transition: transform .2s; }
   .scrim.on { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 35; }
   .topbar { display: none; }
@@ -579,9 +518,6 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
         </div>
       </div>
     </aside>
-    <button type="button" class="side-rail" id="sideRailBtn" aria-controls="side" aria-expanded="true" title="Recolher menu" aria-label="Recolher menu">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
     <main class="main" id="conteudo" tabindex="-1"></main>
   </div>
 </div>
@@ -833,7 +769,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     ["Encontro 4", "A agendar", "Passos 12 e 13", "Bigodão, link na planilha e visão do pagamento.", ""]
   ];
 
-  var store = { done: {}, checks: {}, unlocked: false, theme: "system", modCollapsed: {}, sideCollapsed: false };
+  var store = { done: {}, checks: {}, unlocked: false, theme: "system", modCollapsed: {} };
   var KEY = "tutorial-ld-v1"; var canSave = false;
   // Verificação por hash (a senha em texto não fica no código).
   var _uGate = "c4aa39c9c54ac9034bae6f0bd95d24f5cf15ccffd1984a297182fab2e193f4d3";
@@ -845,38 +781,20 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       if (!store.done) store.done = {};
       if (!store.checks) store.checks = {};
       if (!store.modCollapsed) store.modCollapsed = {};
-      if (typeof store.sideCollapsed !== "boolean") store.sideCollapsed = false;
       if (typeof store.unlocked !== "boolean") store.unlocked = false;
       if (store.theme !== "light" && store.theme !== "dark" && store.theme !== "system") store.theme = "system";
     } catch (e) {}
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
-  function isMobileNav() { return window.matchMedia("(max-width: 900px)").matches; }
-  function applySideNav() {
-    var app = document.getElementById("appLayout");
+  function syncMobileMenuBtn() {
     var menuBtn = document.getElementById("menuBtn");
     var menuLabel = document.getElementById("menuBtnLabel");
-    var rail = document.getElementById("sideRailBtn");
-    if (!app) return;
-    if (isMobileNav()) {
-      app.classList.remove("nav-collapsed");
-      var open = sideEl.classList.contains("open");
-      if (menuBtn) {
-        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-      }
-      if (menuLabel) menuLabel.textContent = open ? "Fechar" : "Menu";
-      if (rail) rail.setAttribute("aria-expanded", "true");
-      return;
+    var open = sideEl.classList.contains("open");
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     }
-    sideEl.classList.remove("open");
-    document.getElementById("scrim").classList.remove("on");
-    app.classList.toggle("nav-collapsed", !!store.sideCollapsed);
-    if (rail) {
-      rail.setAttribute("aria-expanded", store.sideCollapsed ? "false" : "true");
-      rail.setAttribute("aria-label", store.sideCollapsed ? "Expandir menu" : "Minimizar menu");
-      rail.title = store.sideCollapsed ? "Expandir menu" : "Minimizar menu";
-    }
+    if (menuLabel) menuLabel.textContent = open ? "Fechar" : "Menu";
   }
   function applyTheme() {
     var t = store.theme || "system";
@@ -1427,7 +1345,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       var modSteps = STEPS.filter(function (s) { return s.phase === ph.id; });
       var doneCount = modSteps.filter(function (s) { return store.done[s.id]; }).length;
       var hasCurrent = modSteps.some(function (s) { return s.id === current; });
-      var open = hasCurrent || !!store.sideCollapsed || !store.modCollapsed[ph.id];
+      var open = hasCurrent || !store.modCollapsed[ph.id];
       h += '<div class="nav-mod-block">' +
         '<button type="button" class="nav-module" data-mod="' + ph.id + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="mod-lessons-' + ph.id + '" title="Módulo ' + ph.id + " · " + esc(ph.name) + '" style="border-color:color-mix(in srgb, ' + ph.color + ' 35%, var(--line))">' +
         '<span class="nm-left"><span class="nm-dot" style="background:' + ph.color + '"></span><span class="nm-text">Módulo ' + ph.id + " · " + esc(ph.name) +
@@ -1787,22 +1705,13 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   function closeMenu() {
     sideEl.classList.remove("open");
     document.getElementById("scrim").classList.remove("on");
-    applySideNav();
+    syncMobileMenuBtn();
   }
-  function toggleSideCollapse() {
-    if (isMobileNav()) {
-      var open = sideEl.classList.toggle("open");
-      document.getElementById("scrim").classList.toggle("on", open);
-      applySideNav();
-      return;
-    }
-    store.sideCollapsed = !store.sideCollapsed;
-    save();
-    applySideNav();
-  }
-  document.getElementById("menuBtn").addEventListener("click", toggleSideCollapse);
-  document.getElementById("sideRailBtn").addEventListener("click", toggleSideCollapse);
-  window.addEventListener("resize", function () { applySideNav(); });
+  document.getElementById("menuBtn").addEventListener("click", function () {
+    var open = sideEl.classList.toggle("open");
+    document.getElementById("scrim").classList.toggle("on", open);
+    syncMobileMenuBtn();
+  });
   document.getElementById("skipLink").addEventListener("click", function (e) {
     e.preventDefault();
     mainEl.focus({ preventScroll: true });
@@ -1854,7 +1763,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     closeCelebrate();
     var keepUnlocked = !!store.unlocked;
     var keepTheme = store.theme || "system";
-    store = { done: {}, checks: {}, unlocked: keepUnlocked, theme: keepTheme, modCollapsed: {}, sideCollapsed: !!store.sideCollapsed };
+    store = { done: {}, checks: {}, unlocked: keepUnlocked, theme: keepTheme, modCollapsed: {} };
     save();
     window.__confirmReset = false;
     this.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.7M20 12a8 8 0 0 1-13.5 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Limpar meu progresso';
@@ -1864,7 +1773,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   window.addEventListener("hashchange", render);
   load();
   applyTheme();
-  applySideNav();
+  syncMobileMenuBtn();
   render();
 })();
 </script>
