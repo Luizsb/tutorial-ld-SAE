@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tutorial Livro Digital</title>
+<title>Curso · Livros Digitais novos do SAE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
@@ -75,25 +75,71 @@ a { color: var(--accent); }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
-.side { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line); padding: 20px 14px 28px; }
-.brand { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0 6px 4px; text-wrap: balance; }
-.brand-sub { margin: 0 6px 16px; text-align: center; color: var(--muted); font-size: 13px; }
-.progress { margin: 0 6px 18px; }
-.progress-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.bar { height: 8px; border-radius: 99px; background: var(--line); margin-top: 6px; overflow: hidden; }
-.bar > span { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s; }
-.nav-group { margin: 14px 0 4px; padding: 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-.nav-group i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.nav a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.3; }
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.course-header {
+  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 18px; background: #0b2748; color: #eaf2ff; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.course-header a { color: inherit; text-decoration: none; }
+.course-header .ch-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.course-header .ch-logo { height: 28px; width: auto; display: block; background: #fff; border-radius: 6px; padding: 3px 6px; }
+.course-header .ch-title { font-family: var(--font-display); font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.course-header .ch-sub { display: block; font-size: 12px; opacity: .72; font-weight: 400; }
+.course-header .ch-right { display: flex; align-items: center; gap: 10px; flex: none; }
+.course-header .ch-pill {
+  font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
+}
+.course-header .ch-menu {
+  display: none; border: 1px solid rgba(255,255,255,.22); background: transparent; color: inherit;
+  border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; font-size: 13px;
+}
+
+.app { display: grid; grid-template-columns: 320px minmax(0, 1fr); flex: 1; min-height: 0; }
+.side {
+  position: sticky; top: 49px; align-self: start; height: calc(100vh - 49px); overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--line); padding: 16px 12px 28px;
+}
+.side-course-label {
+  margin: 0 8px 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.progress-ring-wrap {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center;
+  margin: 0 6px 14px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg);
+}
+.progress-ring { width: 64px; height: 64px; position: relative; }
+.progress-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+.progress-ring .track { fill: none; stroke: var(--line); stroke-width: 6; }
+.progress-ring .fill { fill: none; stroke: var(--ok); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset .35s ease; }
+.progress-ring .pct {
+  position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.progress-meta strong { display: block; font-size: 14px; line-height: 1.3; }
+.progress-meta span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.nav-section { margin: 8px 0 2px; padding: 8px 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.nav-module {
+  margin: 6px 4px 2px; padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.nav-module .nm-left { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; font-weight: 700; }
+.nav-module .nm-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.nav-module .nm-count { flex: none; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav a {
+  display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; margin: 1px 4px; border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: 13.5px; line-height: 1.35;
+}
 .nav a:hover { background: var(--bg); }
-.nav a[aria-current="page"] { background: var(--accent-soft); font-weight: 600; }
-.nav .num { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.nav a[aria-current="page"] { background: var(--accent-soft); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+.nav .num {
+  flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; border: 2px solid var(--line);
+  display: grid; place-items: center; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted);
+}
 .nav a.done .num { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
 .nav a.locked { color: var(--muted); opacity: .78; }
-.nav a.locked .num { border-style: dashed; font-size: 11px; }
-.nav .plain { flex: none; width: 26px; text-align: center; color: var(--muted); }
-.side-tools { display: grid; gap: 8px; margin: 18px 6px 0; }
+.nav a.locked .num { border-style: dashed; font-size: 10px; }
+.nav .plain { flex: none; width: 22px; text-align: center; color: var(--muted); margin-top: 1px; }
+.side-tools { display: grid; gap: 8px; margin: 16px 6px 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .theme-toggle {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border: 1px solid var(--line); background: var(--bg); color: var(--ink);
@@ -104,9 +150,38 @@ button { font: inherit; color: inherit; }
 .reset { background: none; border: 0; padding: 0; color: var(--muted); font-size: 12.5px; text-decoration: underline; cursor: pointer; text-align: left; }
 
 .topbar { display: none; }
-.main { padding: 36px clamp(16px, 4vw, 56px) 72px; }
-.page { max-width: 1100px; margin: 0 auto; }
-.page.wide { max-width: 1200px; }
+.main { padding: 0; background: var(--bg); min-width: 0; }
+.lesson-stage { padding: 20px clamp(16px, 3vw, 40px) 56px; }
+.page { max-width: 980px; margin: 0 auto; }
+.page.wide { max-width: 1100px; }
+.lesson-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 28px clamp(18px, 3vw, 36px) 24px; box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.lesson-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+}
+.lesson-top .lt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lesson-top .lt-mod {
+  font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent);
+}
+.lesson-top .lt-aula { font-size: 13px; color: var(--muted); font-weight: 600; }
+.lesson-nav {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch;
+  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+}
+.lesson-nav .ln-prev, .lesson-nav .ln-next {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg); text-decoration: none; color: var(--ink); min-width: 0;
+}
+.lesson-nav .ln-prev:hover, .lesson-nav .ln-next:hover { border-color: var(--accent); }
+.lesson-nav .ln-next { text-align: right; justify-self: end; }
+.lesson-nav .ln-prev { justify-self: start; }
+.lesson-nav .ln-kicker { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.lesson-nav .ln-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px; }
+.lesson-nav .ln-done-slot { display: flex; align-items: center; justify-content: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
 .eyebrow i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 12px; text-wrap: balance; }
@@ -237,16 +312,23 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 
 @media (max-width: 900px) {
   .app { grid-template-columns: 1fr; }
-  .side { position: fixed; inset: 0 auto 0 0; width: min(320px, 88vw); z-index: 20; transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility 0s .2s; box-shadow: 0 0 40px rgba(0,0,0,.25); }
+  .course-header .ch-menu { display: inline-flex; }
+  .course-header .ch-sub { display: none; }
+  .side {
+    position: fixed; top: 0; left: 0; bottom: 0; height: 100vh; width: min(320px, 88vw); z-index: 40;
+    transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility 0s .2s;
+    box-shadow: 0 0 40px rgba(0,0,0,.25);
+  }
   .side.open { transform: none; visibility: visible; transition: transform .2s; }
-  .scrim.on { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 15; }
-  .topbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 16px; }
-  .topbar strong { font-family: var(--font-display); }
+  .scrim.on { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 35; }
+  .topbar { display: none; }
   .grid.two, .phase-map, .meet-grid { grid-template-columns: 1fr; }
-  .main { padding-top: 22px; }
+  .lesson-nav { grid-template-columns: 1fr; }
+  .lesson-nav .ln-next, .lesson-nav .ln-prev { justify-self: stretch; text-align: left; }
+  .lesson-nav .ln-done-slot { order: -1; }
 }
 
-.brandrow { display: flex; align-items: center; gap: 12px; margin: 0 4px 16px; }
+.brandrow { display: none; }
 .logo-chip { display: flex; flex: none; background: #fff; border-radius: 12px; padding: 8px 10px; border: 1px solid var(--line); }
 .logo-chip img { height: 84px; width: auto; display: block; }
 .brandtitle { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.2; display: block; }
@@ -320,31 +402,51 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 <body>
 <a class="skip" id="skipLink" href="#conteudo">Ir para o conteúdo</a>
 <div class="scrim" id="scrim"></div>
-<div class="topbar">
-  <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="side" aria-label="Abrir ou fechar menu">Menu</button>
-  <strong>Livros Digitais novos do SAE</strong>
-</div>
-<div class="app">
-  <aside class="side" id="side" aria-label="Menu do tutorial">
-    <a class="brandrow" href="#visao-geral" style="text-decoration:none;color:inherit" aria-label="SAE Digital, início do tutorial">
-      <span class="logo-chip"><img src="sae-logo.png" alt="SAE Digital"></span>
-      <span><span class="brandtitle">Livros Digitais novos</span><span class="brandsub">Tutorial de criação, do PDF ao pagamento</span></span>
-    </a>
-    <div class="progress" aria-live="polite">
-      <div class="progress-top"><span id="progLabel">Seu progresso</span><span id="progText">0 de 13 passos</span></div>
-      <div class="bar" role="progressbar" aria-labelledby="progLabel" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" id="progBarWrap"><span id="progBar"></span></div>
+<div class="shell">
+  <header class="course-header">
+    <div class="ch-left">
+      <button class="ch-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="side" aria-label="Abrir ou fechar menu do curso">Menu</button>
+      <a href="#visao-geral" aria-label="Início do curso">
+        <img class="ch-logo" src="sae-logo.png" alt="">
+      </a>
+      <div style="min-width:0">
+        <div class="ch-title">Curso: Livros Digitais novos do SAE</div>
+        <span class="ch-sub">Do PDF do professor à publicação e pagamento</span>
+      </div>
     </div>
-    <p class="save-note" id="saveNote"></p>
-    <nav class="nav" id="nav" aria-label="Passos do tutorial"></nav>
-    <div class="side-tools">
-      <button type="button" class="theme-toggle" id="themeBtn" aria-label="Alternar tema claro ou escuro">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span id="themeBtnLabel">Tema: sistema</span>
-      </button>
-      <button class="reset" id="resetBtn" type="button">Limpar meu progresso</button>
+    <div class="ch-right">
+      <span class="ch-pill" id="headerProg">0%</span>
+      <span class="ch-pill" id="headerAula">13 aulas</span>
     </div>
-  </aside>
-  <main class="main" id="conteudo" tabindex="-1"></main>
+  </header>
+  <div class="app">
+    <aside class="side" id="side" aria-label="Conteúdo do curso">
+      <p class="side-course-label">Conteúdo do curso</p>
+      <div class="progress-ring-wrap" aria-live="polite">
+        <div class="progress-ring" id="progRing" role="progressbar" aria-labelledby="progLabel" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="track" cx="32" cy="32" r="26"></circle>
+            <circle class="fill" id="progRingFill" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+          </svg>
+          <span class="pct" id="progPct">0%</span>
+        </div>
+        <div class="progress-meta">
+          <strong id="progLabel">Seu progresso</strong>
+          <span id="progText">0 de 13 aulas</span>
+        </div>
+      </div>
+      <p class="save-note" id="saveNote"></p>
+      <nav class="nav" id="nav" aria-label="Módulos e aulas"></nav>
+      <div class="side-tools">
+        <button type="button" class="theme-toggle" id="themeBtn" aria-label="Alternar tema claro ou escuro">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="themeBtnLabel">Tema: sistema</span>
+        </button>
+        <button class="reset" id="resetBtn" type="button">Limpar meu progresso</button>
+      </div>
+    </aside>
+    <main class="main" id="conteudo" tabindex="-1"></main>
+  </div>
 </div>
 
 <script>
@@ -1099,90 +1201,130 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     loadCertAssets();
   }
 
+  var RING = 2 * Math.PI * 26;
+
   function buildNav(current) {
     var unlocked = modulesUnlocked();
-    var h = "";
+    var h = '<div class="nav-section">Início</div>';
     PAGES.forEach(function (p) {
       h += '<a href="#' + p.id + '"' + (current === p.id ? ' aria-current="page"' : "") + '><span class="plain">&#9679;</span>' + p.title + "</a>";
     });
+    h += '<div class="nav-section">Módulos</div>';
     PHASES.forEach(function (ph) {
-      h += '<div class="nav-group"><i style="background:' + ph.color + '"></i>' + ph.name + (unlocked ? "" : " · bloqueado") + "</div>";
-      STEPS.filter(function (s) { return s.phase === ph.id; }).forEach(function (s) {
+      var modSteps = STEPS.filter(function (s) { return s.phase === ph.id; });
+      var doneCount = modSteps.filter(function (s) { return store.done[s.id]; }).length;
+      h += '<div class="nav-module" style="border-color:color-mix(in srgb, ' + ph.color + ' 35%, var(--line))">' +
+        '<span class="nm-left"><span class="nm-dot" style="background:' + ph.color + '"></span>Módulo ' + ph.id + " · " + esc(ph.name) +
+        (unlocked ? "" : " · bloqueado") + "</span>" +
+        '<span class="nm-count">' + (unlocked ? doneCount + "/" + modSteps.length : "—/" + modSteps.length) + "</span></div>";
+      modSteps.forEach(function (s) {
         var d = store.done[s.id];
         var locked = !unlocked;
         var cls = (d ? "done " : "") + (locked ? "locked" : "");
         h += '<a href="#' + s.id + '" class="' + cls.trim() + '"' + (current === s.id ? ' aria-current="page"' : "") +
           (locked ? ' aria-label="' + esc(s.title) + ' (bloqueado — desbloqueia no Encontro 1)" title="bloqueado"' : "") + '><span class="num">' +
           (locked
-            ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+            ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
             : (d ? "&#10003;" : s.n)) +
-          "</span>" + esc(s.title) + "</a>";
+          "</span>Aula " + s.n + " · " + esc(s.title) + "</a>";
       });
     });
-    h += '<div class="nav-group"><i style="background:var(--muted)"></i>Referência</div>';
+    h += '<div class="nav-section">Material extra</div>';
     EXTRA_END.forEach(function (p) {
       h += '<a href="#' + p.id + '"' + (current === p.id ? ' aria-current="page"' : "") + '><span class="plain">&#9679;</span>' + p.title + "</a>";
     });
     navEl.innerHTML = h;
     var count = STEPS.filter(function (s) { return store.done[s.id]; }).length;
+    var pct = unlocked ? Math.round(count / STEPS.length * 100) : 0;
     document.getElementById("saveNote").textContent = canSave
-      ? (unlocked ? "Seu progresso fica salvo neste navegador." : "Antes do Encontro 1: teste só os acessos. Os passos liberam com a senha do encontro.")
+      ? (unlocked ? "Progresso salvo neste navegador." : "Antes do Encontro 1: teste os acessos. As aulas liberam com a senha.")
       : "Este navegador bloqueou o salvamento. O progresso vale só enquanto a página estiver aberta.";
-    document.getElementById("progText").textContent = unlocked ? (count + " de " + STEPS.length + " passos") : "Bloqueado";
-    document.getElementById("progBar").style.width = unlocked ? (count / STEPS.length * 100) + "%" : "0%";
-    var barWrap = document.getElementById("progBarWrap");
-    if (barWrap) {
-      barWrap.setAttribute("aria-valuemax", String(STEPS.length));
-      barWrap.setAttribute("aria-valuenow", unlocked ? String(count) : "0");
-      barWrap.setAttribute("aria-valuetext", unlocked ? (count + " de " + STEPS.length + " passos concluídos") : "Módulos bloqueados até o Encontro 1");
+    document.getElementById("progText").textContent = unlocked ? (count + " de " + STEPS.length + " aulas") : "Módulos bloqueados";
+    document.getElementById("progPct").textContent = pct + "%";
+    var fill = document.getElementById("progRingFill");
+    if (fill) fill.setAttribute("stroke-dashoffset", String(RING - (RING * pct / 100)));
+    var ring = document.getElementById("progRing");
+    if (ring) {
+      ring.setAttribute("aria-valuemax", String(STEPS.length));
+      ring.setAttribute("aria-valuenow", unlocked ? String(count) : "0");
+      ring.setAttribute("aria-valuetext", unlocked ? (count + " de " + STEPS.length + " aulas concluídas") : "Módulos bloqueados até o Encontro 1");
     }
+    var hp = document.getElementById("headerProg");
+    var ha = document.getElementById("headerAula");
+    if (hp) hp.textContent = unlocked ? (pct + "% concluído") : "Bloqueado";
+    if (ha) {
+      var cur = STEPS.filter(function (s) { return s.id === current; })[0];
+      ha.textContent = cur ? ("Aula " + cur.n + " de " + STEPS.length) : (STEPS.length + " aulas");
+    }
+  }
+
+  function navLabel(x) {
+    var s = STEPS.filter(function (q) { return q.id === x; })[0];
+    if (s) return { kicker: "Aula " + s.n, title: s.title };
+    var all = PAGES.concat(EXTRA_END).filter(function (q) { return q.id === x; })[0];
+    return { kicker: all ? "Seção" : "", title: all ? all.title : x };
   }
 
   function pager(id) {
     var i = ORDER.indexOf(id), prev = ORDER[i - 1], next = ORDER[i + 1];
-    function label(x) {
-      var s = STEPS.filter(function (q) { return q.id === x; })[0];
-      if (s) return "Passo " + s.n;
-      var all = PAGES.concat(EXTRA_END).filter(function (q) { return q.id === x; })[0];
-      return all ? all.title : x;
+    var prevL = prev ? navLabel(prev) : null;
+    var nextL = next ? navLabel(next) : null;
+    return '<div class="lesson-nav">' +
+      (prev
+        ? '<a class="ln-prev" href="#' + prev + '"><span class="ln-kicker">Anterior</span><span class="ln-title">' + esc(prevL.kicker + " · " + prevL.title) + "</span></a>"
+        : "<span></span>") +
+      '<div class="ln-done-slot"></div>' +
+      (next
+        ? '<a class="ln-next" href="#' + next + '"><span class="ln-kicker">Próxima</span><span class="ln-title">' + esc(nextL.kicker + " · " + nextL.title) + "</span></a>"
+        : "<span></span>") +
+      "</div>";
+  }
+
+  function wrapLesson(inner, opts) {
+    opts = opts || {};
+    var top = "";
+    if (opts.mod || opts.aula) {
+      top = '<div class="lesson-top"><div class="lt-meta">' +
+        (opts.mod ? '<span class="lt-mod" style="color:' + (opts.color || "var(--accent)") + ';background:color-mix(in srgb, ' + (opts.color || "var(--accent)") + ' 16%, transparent)">' + esc(opts.mod) + "</span>" : "") +
+        (opts.aula ? '<span class="lt-aula">' + esc(opts.aula) + "</span>" : "") +
+        "</div>" + (opts.right || "") + "</div>";
     }
-    return '<div class="pager">' +
-      (prev ? '<a class="btn" href="#' + prev + '">&larr; ' + label(prev) + "</a>" : "<span></span>") +
-      (next ? '<a class="btn primary" href="#' + next + '">' + label(next) + " &rarr;</a>" : "") + "</div>";
+    return '<div class="lesson-stage"><article class="lesson-card">' + top + inner + "</article></div>";
   }
 
   function pageVisao() {
     var unlocked = modulesUnlocked();
-    var h = '<div class="page"><div class="hero"><img src="digi.png" alt="Digi, o robô guia do tutorial"><div><p class="eyebrow" style="color:var(--accent)">Guia prático</p>' +
+    var h = '<div class="page"><div class="hero"><img src="digi.png" alt="Digi, o robô guia do curso"><div><p class="eyebrow" style="color:var(--accent)">Curso prático</p>' +
       "<h1>Criar um Livro Digital novo do SAE</h1>" +
-      '<p class="lead" style="margin:0">Do PDF do professor até a liberação do pagamento. Antes do Encontro 1, teste só os acessos e ferramentas — os passos liberam com a senha do encontro.</p></div></div>' +
+      '<p class="lead" style="margin:0">13 aulas em 4 módulos — do PDF do professor à liberação do pagamento. Antes do Encontro 1, teste os acessos; as aulas liberam com a senha do encontro.</p></div></div>' +
       '<div class="phase-map">';
     PHASES.forEach(function (ph) {
       var first = STEPS.filter(function (s) { return s.phase === ph.id; })[0];
+      var modLabel = "Módulo " + ph.id;
       if (unlocked) {
-        h += '<a href="#' + first.id + '" style="--c:' + ph.color + '"><small>' + ph.range + "</small><strong>" + ph.name + "</strong><small>" + ph.blurb + "</small></a>";
+        h += '<a href="#' + first.id + '" style="--c:' + ph.color + '"><small>' + modLabel + " · " + ph.range + "</small><strong>" + ph.name + "</strong><small>" + ph.blurb + "</small></a>";
       } else {
         h += '<div class="phase-card locked" style="--c:' + ph.color + '" tabindex="0" aria-label="' + esc(ph.name) + ', bloqueado">' +
           '<span class="lock-tip">bloqueado</span>' +
           '<svg class="lock-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-          '<span class="lock-row"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' + ph.range + "</span>" +
+          '<span class="lock-row"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' + modLabel + " · " + ph.range + "</span>" +
           "<strong>" + ph.name + "</strong><small>" + ph.blurb + "</small></div>";
       }
     });
     h += "</div>" +
-      "<h2>Como usar este tutorial</h2>" +
+      "<h2>Como usar este curso</h2>" +
       '<div class="grid two">' +
-      '<div class="card"><strong>Antes do encontro.</strong><br>Abra <a href="#acessos">Acessos e ferramentas</a>, marque o que já consegue usar e peça o que faltar. Assim o Encontro 1 começa sem surpresa.</div>' +
-      '<div class="card"><strong>Passos bloqueados.</strong><br>O detalhe de cada etapa só abre depois do Encontro 1, com a senha que o time passa na hora.</div>' +
+      '<div class="card"><strong>Antes do encontro.</strong><br>Abra <a href="#acessos">Acessos e ferramentas</a>, marque o que já consegue usar e peça o que faltar.</div>' +
+      '<div class="card"><strong>Aulas bloqueadas.</strong><br>O detalhe de cada aula só abre depois do Encontro 1, com a senha que o time passa na hora.</div>' +
       "</div>" +
-      "<h2>Capítulo de prática</h2>" +
-      '<p>Você produz: <b>' + esc(EX.label) + '</b>. <b>AI</b> é a linha (Anos Iniciais); <b>MAT</b> é a disciplina — o HTML fica em <span class="ui">2027_L1 / L1 / MAT</span>. Referência: <a href="https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link" target="_blank" rel="noopener">HTML template</a> (também no Drive do projeto). O mesmo fluxo vale para outros capítulos depois.</p>' +
-      '<div class="attn"><strong>Escopo.</strong> Este guia cobre a criação dos livros digitais novos do SAE, que o time faz internamente. O aproveitamento é terceirizado e não entra aqui.</div>' +
-      '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Você já começou." : "Módulos liberados.") : "Prepare os acessos antes do dia 07/12.") + '</span><span>' +
-        (unlocked && store.last && /^passo-/.test(store.last) ? '<a class="btn primary" href="#' + store.last + '">Continuar no ' + store.last.replace("passo-", "passo ") + ' &rarr;</a> ' : "") +
+      "<h2>Projeto prático do curso</h2>" +
+      '<p>Você produz: <b>' + esc(EX.label) + '</b>. <b>AI</b> é a linha (Anos Iniciais); <b>MAT</b> é a disciplina — o HTML fica em <span class="ui">2027_L1 / L1 / MAT</span>. Referência: <a href="https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link" target="_blank" rel="noopener">HTML template</a> (também no Drive do projeto).</p>' +
+      '<div class="attn"><strong>Escopo.</strong> Este curso cobre a criação dos livros digitais novos do SAE, feita internamente pelo time. O aproveitamento é terceirizado e não entra aqui.</div>' +
+      '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Você já começou o curso." : "Módulos liberados.") : "Prepare os acessos antes do dia 07/12.") + '</span><span>' +
+        (unlocked && store.last && /^passo-/.test(store.last) ? '<a class="btn primary" href="#' + store.last + '">Continuar na ' + store.last.replace("passo-", "aula ") + ' &rarr;</a> ' : "") +
         '<a class="btn' + (unlocked && store.last && /^passo-/.test(store.last) ? "" : " primary") + '" href="#acessos">Ver acessos e ferramentas</a></span></div>' +
       "</div>";
-    return h;
+    return wrapLesson(h, { mod: "Início do curso", aula: "Visão geral", color: "var(--accent)" });
   }
 
   function renderToolCheck(t, i) {
@@ -1221,13 +1363,13 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       }
       h += "</section>";
     });
-    h += '<div style="height:16px"></div><div class="attn"><strong>Os passos do tutorial continuam bloqueados.</strong> No Encontro 1 (07/12) você recebe a senha que libera o fluxo completo.</div>' + pager("acessos") + "</div>";
-    return h;
+    h += '<div style="height:16px"></div><div class="attn"><strong>As aulas do curso continuam bloqueadas.</strong> No Encontro 1 (07/12) você recebe a senha que libera os módulos.</div>' + pager("acessos") + "</div>";
+    return wrapLesson(h, { mod: "Início do curso", aula: "Acessos e ferramentas", color: "var(--accent)" });
   }
 
   function pageEncontros() {
     var h = '<div class="page wide"><p class="eyebrow" style="color:var(--accent)">Calendário</p><h1>Plano de encontros</h1>' +
-      '<p class="lead">Quatro encontros, um por fase, para fechar o treinamento até <b>11/12</b>. Antes do primeiro, use a página de acessos. No Encontro 1 você recebe a senha que desbloqueia os módulos.</p>' +
+      '<p class="lead">Quatro encontros ao vivo, um por módulo, até <b>11/12</b>. No Encontro 1 você recebe a senha que desbloqueia as aulas.</p>' +
       '<div class="meet-grid">';
     MEETINGS.forEach(function (m, i) {
       var confirmed = i === 0;
@@ -1242,14 +1384,14 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       }
       h += "</article>";
     });
-    h += '</div><div class="attn"><strong>Encontro 1.</strong> 07/12, das 15:00 às 16:00 — visão geral, acessos e início do fluxo. Link da reunião: <a href="https://meet.google.com/spd-wzvn-cat" target="_blank" rel="noopener">meet.google.com/spd-wzvn-cat</a>. Os demais horários ainda serão alinhados com a agenda do time.</div>' + pager("encontros") + "</div>";
-    return h;
+    h += '</div><div class="attn"><strong>Encontro 1.</strong> 07/12, das 15:00 às 16:00 — visão geral, acessos e início do curso. Link: <a href="https://meet.google.com/spd-wzvn-cat" target="_blank" rel="noopener">meet.google.com/spd-wzvn-cat</a>.</div>' + pager("encontros") + "</div>";
+    return wrapLesson(h, { mod: "Início do curso", aula: "Plano de encontros", color: "var(--accent)" });
   }
 
   function pageUnlockGate(targetId) {
-    return '<div class="page"><p class="eyebrow" style="color:var(--warn)">Módulo bloqueado</p>' +
-      "<h1>Os passos liberam no Encontro 1</h1>" +
-      '<p class="lead">Para evitar spoiler antes do treinamento, o detalhe de cada passo fica fechado. No encontro do dia <b>07/12</b> você recebe a senha e desbloqueia os módulos neste navegador.</p>' +
+    var h = '<div class="page"><p class="eyebrow" style="color:var(--warn)">Aula bloqueada</p>' +
+      "<h1>As aulas liberam no Encontro 1</h1>" +
+      '<p class="lead">Para evitar spoiler antes do treinamento, o conteúdo das aulas fica fechado. No dia <b>07/12</b> você recebe a senha e desbloqueia os módulos neste navegador.</p>' +
       '<div class="unlock-box">' +
         '<label for="unlockCode">Senha do Encontro 1</label>' +
         '<input type="password" id="unlockCode" autocomplete="off" placeholder="Digite a senha" aria-describedby="unlockErr">' +
@@ -1259,15 +1401,16 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
           '<a class="btn" href="#acessos">Ir para acessos</a>' +
         "</div>" +
       "</div>" +
-      '<p style="color:var(--muted);font-size:14px;margin-top:18px">Destino após liberar: <b>' + esc(targetId.replace("passo-", "Passo ")) + "</b></p>" +
+      '<p style="color:var(--muted);font-size:14px;margin-top:18px">Destino após liberar: <b>' + esc(targetId.replace("passo-", "Aula ")) + "</b></p>" +
       "</div>";
+    return wrapLesson(h, { mod: "Curso bloqueado", aula: "Desbloqueio", color: "var(--warn)" });
   }
 
   function pageGlossario() {
-    var h = '<div class="page"><p class="eyebrow" style="color:var(--muted)">Referência</p><h1>Glossário</h1><p class="lead">Os termos que aparecem ao longo do fluxo.</p><dl class="gloss">';
+    var h = '<div class="page"><p class="eyebrow" style="color:var(--muted)">Material extra</p><h1>Glossário</h1><p class="lead">Os termos que aparecem ao longo do curso.</p><dl class="gloss">';
     GLOSS.forEach(function (g) { h += "<div><dt>" + esc(g[0]) + "</dt><dd>" + g[1] + "</dd></div>"; });
     h += "</dl>" + pager("glossario") + "</div>";
-    return h;
+    return wrapLesson(h, { mod: "Material extra", aula: "Glossário", color: "var(--muted)" });
   }
 
 
@@ -1278,7 +1421,12 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 
   function pageStep(s) {
     var ph = phaseOf(s);
-    var h = '<div class="page"><p class="eyebrow" style="color:' + ph.color + '"><i style="background:' + ph.color + '"></i>' + ph.name + " &middot; Passo " + s.n + " de " + STEPS.length + "</p>" +
+    var d = !!store.done[s.id];
+    var nChk = s.check.filter(function (c, i) { return store.checks[s.id + "-c" + i]; }).length;
+    var hasNext = s.n < STEPS.length;
+    var doneBtn = '<button type="button" class="btn ' + (d ? "done" : "primary") + '" id="doneBtn">' +
+      (d ? "Aula concluída" : "Marcar como concluída") + "</button>";
+    var h = '<div class="page">' +
       "<h1>" + esc(s.title) + "</h1><p class='lead'>" + s.lead + "</p>" +
       '<p style="margin:0 0 18px"><span class="pill">' + esc(s.tool) + "</span> &nbsp;<span style='color:var(--muted);font-size:14px'>Acesso: " + esc(s.access) + "</span></p>";
     if (s.links) {
@@ -1301,12 +1449,15 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       h += "<h2>Pontos de atenção</h2><div class='attn'><ul>" + s.attn.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul></div>";
     }
     if (s.todo) { h += "<div style='height:14px'></div><div class='todo'>A completar: " + esc(s.todo) + "</div>"; }
-    var d = !!store.done[s.id];
-    var nChk = s.check.filter(function (c, i) { return store.checks[s.id + "-c" + i]; }).length;
-    var hasNext = s.n < STEPS.length;
-    h += '<div class="finish"><span>' + (d ? "Passo concluído." : "Conferências feitas: " + nChk + " de " + s.check.length) + '</span><button type="button" class="btn ' + (d ? "done" : "primary") + '" id="doneBtn">' + (d ? "Concluído (clique para desfazer)" : (hasNext ? "Concluir e ir para o próximo passo" : "Concluir passo")) + "</button></div>";
+    h += '<div class="finish"><span>' + (d ? "Aula concluída." : "Checklist: " + nChk + " de " + s.check.length) +
+      (hasNext && !d ? " — marque para avançar." : "") + '</span>' + doneBtn + "</div>";
     h += pager(s.id) + "</div>";
-    return h;
+    return wrapLesson(h, {
+      mod: "Módulo " + ph.id + " · " + ph.name,
+      aula: "Aula " + s.n + " de " + STEPS.length,
+      color: ph.color,
+      right: d ? '<span class="pill" style="background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)">Concluída</span>' : ""
+    });
   }
 
   function render() {
@@ -1326,7 +1477,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     sideEl.classList.remove("open");
     document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
     var names = { "visao-geral": "Visão geral", acessos: "Acessos e ferramentas", encontros: "Plano de encontros", glossario: "Glossário" };
-    document.title = (locked ? "Módulo bloqueado" : (step ? "Passo " + step.n + ": " + step.title : names[id])) + " · Livros Digitais novos do SAE";
+    document.title = (locked ? "Aula bloqueada" : (step ? "Aula " + step.n + ": " + step.title : names[id])) + " · Curso LD SAE";
     if (step) { store.last = step.id; save(); }
     document.getElementById("scrim").classList.remove("on");
     window.scrollTo(0, 0);
