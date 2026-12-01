@@ -125,14 +125,11 @@ button { font: inherit; color: inherit; }
   display: grid; grid-template-columns: 320px 18px minmax(0, 1fr); flex: 1; min-height: 0;
   transition: grid-template-columns .22s ease;
 }
-.app.nav-collapsed { grid-template-columns: 0 18px minmax(0, 1fr); }
+.app.nav-collapsed { grid-template-columns: 76px 18px minmax(0, 1fr); }
 .side {
   position: sticky; top: 92px; align-self: start; height: calc(100vh - 92px); overflow-y: auto; overflow-x: hidden;
   background: var(--surface); border-right: 1px solid var(--line); padding: 16px 12px 28px;
-  min-width: 0; transition: opacity .18s ease;
-}
-.app.nav-collapsed .side {
-  opacity: 0; pointer-events: none; border-right: 0; padding-left: 0; padding-right: 0;
+  min-width: 0;
 }
 .side-rail {
   position: sticky; top: 108px; align-self: start; z-index: 6;
@@ -145,6 +142,33 @@ button { font: inherit; color: inherit; }
 .side-rail:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .side-rail svg { width: 14px; height: 14px; transition: transform .2s ease; }
 .app.nav-collapsed .side-rail svg { transform: rotate(180deg); }
+.app.nav-collapsed .side { padding: 12px 6px 20px; }
+.app.nav-collapsed .side-course-label,
+.app.nav-collapsed .progress-meta,
+.app.nav-collapsed .save-note,
+.app.nav-collapsed .nav-section,
+.app.nav-collapsed .nav-label,
+.app.nav-collapsed .nm-text,
+.app.nav-collapsed .nm-count,
+.app.nav-collapsed .nm-chevron,
+.app.nav-collapsed .cfg-label { display: none; }
+.app.nav-collapsed .progress-ring-wrap {
+  grid-template-columns: 1fr; justify-items: center; padding: 8px; margin: 0 0 10px;
+}
+.app.nav-collapsed .progress-ring,
+.app.nav-collapsed .progress-ring svg { width: 48px; height: 48px; }
+.app.nav-collapsed .progress-ring .pct { font-size: 11px; }
+.app.nav-collapsed .nav-module {
+  justify-content: center; padding: 8px; margin-bottom: 4px;
+}
+.app.nav-collapsed .nav-module .nm-left { gap: 0; }
+.app.nav-collapsed .nav-module .nm-dot { width: 12px; height: 12px; }
+.app.nav-collapsed .nav a {
+  justify-content: center; padding: 8px 4px; margin: 0;
+}
+.app.nav-collapsed .nav a[aria-current="page"] { box-shadow: none; }
+.app.nav-collapsed .cfg-btn { padding: 9px 6px; }
+.app.nav-collapsed .cfg-panel { left: 0; right: auto; min-width: 200px; position: absolute; bottom: 100%; margin-bottom: 8px; }
 .side-course-label {
   margin: 0 8px 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
 }
@@ -387,7 +411,6 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 
 @media (max-width: 900px) {
   .app, .app.nav-collapsed { grid-template-columns: 1fr; }
-  .app.nav-collapsed .side { opacity: 1; pointer-events: auto; }
   .course-header .ch-menu { display: inline-flex; }
   .course-header .ch-sub { display: none; }
   .course-header .ch-theme span { display: none; }
@@ -396,8 +419,26 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   .side {
     position: fixed; top: 0; left: 0; bottom: 0; height: 100vh; width: min(320px, 88vw); z-index: 40;
     transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility 0s .2s;
-    box-shadow: 0 0 40px rgba(0,0,0,.25); opacity: 1; padding: 16px 12px 28px; border-right: 1px solid var(--line);
+    box-shadow: 0 0 40px rgba(0,0,0,.25); padding: 16px 12px 28px; border-right: 1px solid var(--line);
   }
+  .app.nav-collapsed .side {
+    padding: 16px 12px 28px;
+  }
+  .app.nav-collapsed .side-course-label,
+  .app.nav-collapsed .progress-meta,
+  .app.nav-collapsed .save-note,
+  .app.nav-collapsed .nav-section,
+  .app.nav-collapsed .nav-label,
+  .app.nav-collapsed .nm-text,
+  .app.nav-collapsed .nm-count,
+  .app.nav-collapsed .nm-chevron,
+  .app.nav-collapsed .cfg-label { display: revert; }
+  .app.nav-collapsed .progress-ring-wrap { grid-template-columns: auto 1fr; justify-items: stretch; padding: 12px; margin: 0 6px 14px; }
+  .app.nav-collapsed .progress-ring,
+  .app.nav-collapsed .progress-ring svg { width: 64px; height: 64px; }
+  .app.nav-collapsed .nav-module { justify-content: space-between; padding: 10px 12px; }
+  .app.nav-collapsed .nav a { justify-content: flex-start; padding: 9px 10px; }
+  .app.nav-collapsed .cfg-btn { padding: 9px 12px; }
   .side.open { transform: none; visibility: visible; transition: transform .2s; }
   .scrim.on { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 35; }
   .topbar { display: none; }
@@ -526,9 +567,9 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       <p class="save-note" id="saveNote"></p>
       <nav class="nav" id="nav" aria-label="Módulos e aulas"></nav>
       <div class="side-tools">
-        <button type="button" class="cfg-btn" id="cfgBtn" aria-expanded="false" aria-controls="cfgPanel">
+        <button type="button" class="cfg-btn" id="cfgBtn" aria-expanded="false" aria-controls="cfgPanel" title="Configurações">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          Configurações
+          <span class="cfg-label">Configurações</span>
         </button>
         <div class="cfg-panel" id="cfgPanel" hidden>
           <button type="button" class="reset-btn" id="resetBtn">
@@ -833,8 +874,8 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     app.classList.toggle("nav-collapsed", !!store.sideCollapsed);
     if (rail) {
       rail.setAttribute("aria-expanded", store.sideCollapsed ? "false" : "true");
-      rail.setAttribute("aria-label", store.sideCollapsed ? "Abrir menu" : "Recolher menu");
-      rail.title = store.sideCollapsed ? "Abrir menu" : "Recolher menu";
+      rail.setAttribute("aria-label", store.sideCollapsed ? "Expandir menu" : "Minimizar menu");
+      rail.title = store.sideCollapsed ? "Expandir menu" : "Minimizar menu";
     }
   }
   function applyTheme() {
@@ -1379,18 +1420,18 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     if (!store.modCollapsed) store.modCollapsed = {};
     var h = '<div class="nav-section">Início</div>';
     PAGES.forEach(function (p) {
-      h += '<a href="#' + p.id + '"' + (current === p.id ? ' aria-current="page"' : "") + '><span class="plain">&#9679;</span>' + p.title + "</a>";
+      h += '<a href="#' + p.id + '"' + (current === p.id ? ' aria-current="page"' : "") + ' title="' + esc(p.title) + '"><span class="plain">&#9679;</span><span class="nav-label">' + p.title + "</span></a>";
     });
     h += '<div class="nav-section">Módulos</div>';
     PHASES.forEach(function (ph) {
       var modSteps = STEPS.filter(function (s) { return s.phase === ph.id; });
       var doneCount = modSteps.filter(function (s) { return store.done[s.id]; }).length;
       var hasCurrent = modSteps.some(function (s) { return s.id === current; });
-      var open = hasCurrent || !store.modCollapsed[ph.id];
+      var open = hasCurrent || !!store.sideCollapsed || !store.modCollapsed[ph.id];
       h += '<div class="nav-mod-block">' +
-        '<button type="button" class="nav-module" data-mod="' + ph.id + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="mod-lessons-' + ph.id + '" style="border-color:color-mix(in srgb, ' + ph.color + ' 35%, var(--line))">' +
-        '<span class="nm-left"><span class="nm-dot" style="background:' + ph.color + '"></span>Módulo ' + ph.id + " · " + esc(ph.name) +
-        (unlocked ? "" : " · bloqueado") + "</span>" +
+        '<button type="button" class="nav-module" data-mod="' + ph.id + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="mod-lessons-' + ph.id + '" title="Módulo ' + ph.id + " · " + esc(ph.name) + '" style="border-color:color-mix(in srgb, ' + ph.color + ' 35%, var(--line))">' +
+        '<span class="nm-left"><span class="nm-dot" style="background:' + ph.color + '"></span><span class="nm-text">Módulo ' + ph.id + " · " + esc(ph.name) +
+        (unlocked ? "" : " · bloqueado") + "</span></span>" +
         '<span class="nm-right"><span class="nm-count">' + (unlocked ? doneCount + "/" + modSteps.length : "—/" + modSteps.length) +
         '</span><span class="nm-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>' +
         '<div class="nav-mod-lessons" id="mod-lessons-' + ph.id + '"' + (open ? "" : " hidden") + ">";
@@ -1398,18 +1439,20 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
         var d = store.done[s.id];
         var locked = !unlocked;
         var cls = (d ? "done " : "") + (locked ? "locked" : "");
+        var fullTitle = "Aula " + s.n + " · " + s.title;
         h += '<a href="#' + s.id + '" class="' + cls.trim() + '"' + (current === s.id ? ' aria-current="page"' : "") +
-          (locked ? ' aria-label="' + esc(s.title) + ' (bloqueado — desbloqueia no Encontro 1)" title="bloqueado"' : "") + '><span class="num">' +
+          ' title="' + esc(fullTitle) + '"' +
+          (locked ? ' aria-label="' + esc(s.title) + ' (bloqueado — desbloqueia no Encontro 1)"' : ' aria-label="' + esc(fullTitle) + '"') + '><span class="num">' +
           (locked
             ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
             : (d ? "&#10003;" : s.n)) +
-          "</span>Aula " + s.n + " · " + esc(s.title) + "</a>";
+          '</span><span class="nav-label">' + esc(fullTitle) + "</span></a>";
       });
       h += "</div></div>";
     });
     h += '<div class="nav-section">Material extra</div>';
     EXTRA_END.forEach(function (p) {
-      h += '<a href="#' + p.id + '"' + (current === p.id ? ' aria-current="page"' : "") + '><span class="plain">&#9679;</span>' + p.title + "</a>";
+      h += '<a href="#' + p.id + '"' + (current === p.id ? ' aria-current="page"' : "") + ' title="' + esc(p.title) + '"><span class="plain">&#9679;</span><span class="nav-label">' + p.title + "</span></a>";
     });
     navEl.innerHTML = h;
     Array.prototype.forEach.call(navEl.querySelectorAll(".nav-module"), function (btn) {
