@@ -229,7 +229,8 @@ ol.do .do-num {
 .attn strong { color: var(--warn); }
 .todo { border: 1.5px dashed var(--line); border-radius: 10px; padding: 10px 14px; color: var(--muted); font-size: 14px; max-width: none; }
 
-.finish { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 30px; padding: 16px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.finish { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 30px; padding: 16px 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.finish #finishStatus:empty + .btn { margin-left: auto; }
 .btn { border: 1px solid var(--line); background: var(--surface); padding: 9px 16px; border-radius: 10px; cursor: pointer; font-weight: 500; text-decoration: none; color: var(--ink); display: inline-block; }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -1265,19 +1266,15 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     return { kicker: all ? "Seção" : "", title: all ? all.title : x };
   }
 
-  function pager(id) {
-    var i = ORDER.indexOf(id), prev = ORDER[i - 1], next = ORDER[i + 1];
-    var prevL = prev ? navLabel(prev) : null;
-    var nextL = next ? navLabel(next) : null;
-    return '<div class="lesson-nav">' +
-      (prev
-        ? '<a class="ln-prev" href="#' + prev + '"><span class="ln-kicker">Anterior</span><span class="ln-title">' + esc(prevL.kicker + " · " + prevL.title) + "</span></a>"
-        : "<span></span>") +
-      '<div class="ln-done-slot"></div>' +
-      (next
-        ? '<a class="ln-next" href="#' + next + '"><span class="ln-kicker">Próxima</span><span class="ln-title">' + esc(nextL.kicker + " · " + nextL.title) + "</span></a>"
-        : "<span></span>") +
-      "</div>";
+  function pager() {
+    return "";
+  }
+
+  function finishStatusText(s) {
+    if (store.done[s.id]) return "";
+    var nChk = s.check.filter(function (c, i) { return store.checks[s.id + "-c" + i]; }).length;
+    if (nChk >= s.check.length) return "Checklist completo — pode marcar a aula.";
+    return "Checklist: " + nChk + " de " + s.check.length;
   }
 
   function wrapLesson(inner, opts) {
@@ -1422,10 +1419,8 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
   function pageStep(s) {
     var ph = phaseOf(s);
     var d = !!store.done[s.id];
-    var nChk = s.check.filter(function (c, i) { return store.checks[s.id + "-c" + i]; }).length;
-    var hasNext = s.n < STEPS.length;
     var doneBtn = '<button type="button" class="btn ' + (d ? "done" : "primary") + '" id="doneBtn">' +
-      (d ? "Aula concluída" : "Marcar como concluída") + "</button>";
+      (d ? "Desmarcar conclusão" : "Marcar como concluída") + "</button>";
     var h = '<div class="page">' +
       "<h1>" + esc(s.title) + "</h1><p class='lead'>" + s.lead + "</p>" +
       '<p style="margin:0 0 18px"><span class="pill">' + esc(s.tool) + "</span> &nbsp;<span style='color:var(--muted);font-size:14px'>Acesso: " + esc(s.access) + "</span></p>";
@@ -1449,9 +1444,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       h += "<h2>Pontos de atenção</h2><div class='attn'><ul>" + s.attn.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul></div>";
     }
     if (s.todo) { h += "<div style='height:14px'></div><div class='todo'>A completar: " + esc(s.todo) + "</div>"; }
-    h += '<div class="finish"><span>' + (d ? "Aula concluída." : "Checklist: " + nChk + " de " + s.check.length) +
-      (hasNext && !d ? " — marque para avançar." : "") + '</span>' + doneBtn + "</div>";
-    h += pager(s.id) + "</div>";
+    h += '<div class="finish"><span id="finishStatus">' + esc(finishStatusText(s)) + "</span>" + doneBtn + "</div></div>";
     return wrapLesson(h, {
       mod: "Módulo " + ph.id + " · " + ph.name,
       aula: "Aula " + s.n + " de " + STEPS.length,
@@ -1484,7 +1477,12 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     if (window.__navd) { mainEl.focus({ preventScroll: true }); }
     window.__navd = true;
     Array.prototype.forEach.call(mainEl.querySelectorAll("input[type=checkbox]"), function (cb) {
-      cb.addEventListener("change", function () { store.checks[cb.getAttribute("data-k")] = cb.checked; save(); });
+      cb.addEventListener("change", function () {
+        store.checks[cb.getAttribute("data-k")] = cb.checked;
+        save();
+        var st = document.getElementById("finishStatus");
+        if (st && step) st.textContent = finishStatusText(step);
+      });
     });
     var unlockBtn = document.getElementById("unlockBtn");
     if (unlockBtn) {
