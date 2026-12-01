@@ -400,6 +400,36 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 }
 .phase-map small { color: var(--muted); display: block; line-height: 1.4; }
 .phase-map strong { font-family: var(--font-display); font-size: 17px; display: block; margin: 8px 0 8px; padding-right: 0; }
+.flow-timeline {
+  list-style: none; margin: 18px 0 22px; padding: 0; display: grid; gap: 0;
+  border-left: 2px solid var(--line); margin-left: 11px;
+}
+.flow-timeline li {
+  position: relative; padding: 0 0 18px 22px;
+}
+.flow-timeline li:last-child { padding-bottom: 0; }
+.flow-timeline .ft-dot {
+  position: absolute; left: -12px; top: 2px; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--on-accent);
+  background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 0 0 2px var(--accent);
+}
+.flow-timeline .ft-dot[data-c="p1"] { background: var(--p1); box-shadow: 0 0 0 2px var(--p1); color: var(--on-accent); }
+.flow-timeline .ft-dot[data-c="p2"] { background: var(--p2); box-shadow: 0 0 0 2px var(--p2); color: #fff; }
+.flow-timeline .ft-dot[data-c="p3"] { background: var(--p3); box-shadow: 0 0 0 2px var(--p3); color: #fff; }
+.flow-timeline .ft-dot[data-c="p4"] { background: var(--p4); box-shadow: 0 0 0 2px var(--p4); color: var(--on-ok); }
+.flow-timeline strong { display: block; font-size: 15px; margin: 0 0 4px; font-family: var(--font-display); }
+.flow-timeline .ft-txt { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; max-width: var(--prose); }
+.flow-timeline .ft-txt .ui { display: inline; }
+.project-card {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; margin: 0 0 16px;
+}
+.project-card .project-kicker {
+  font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px;
+}
+.project-card h3 {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700; margin: 0 0 8px; line-height: 1.25;
+}
+.project-card p { margin: 0; color: var(--muted); max-width: var(--prose); }
 .meet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 8px 0 18px; }
 .meet-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 18px;
@@ -562,11 +592,11 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 <div class="shell">
   <header class="course-header" role="banner">
     <div class="ch-left">
-      <button class="ch-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="side" aria-label="Abrir menu do curso">
+      <button class="ch-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="side" aria-label="Abrir menu do treinamento">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span id="menuBtnLabel">Menu</span>
       </button>
-      <a href="#visao-geral" aria-label="Início do curso: Livros Digitais novos do SAE">
+      <a href="#visao-geral" aria-label="Início do treinamento: Livros Digitais novos do SAE">
         <img class="ch-logo" src="sae-logo.png" alt="SAE Digital">
       </a>
       <div style="min-width:0">
@@ -579,15 +609,15 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span id="themeBtnLabel">Tema sistema</span>
       </button>
-      <div class="ch-status" aria-label="Andamento do curso">
+      <div class="ch-status" aria-label="Andamento do treinamento">
         <span class="ch-stat"><small>Progresso</small><b id="headerProg">0%</b></span>
         <span class="ch-stat"><small>Posição</small><b id="headerAula">— / 13</b></span>
       </div>
     </div>
   </header>
   <div class="app" id="appLayout">
-    <aside class="side" id="side" aria-label="Navegação do curso" aria-labelledby="courseTitle">
-      <p class="side-course-label">Conteúdo do curso</p>
+    <aside class="side" id="side" aria-label="Navegação do treinamento" aria-labelledby="courseTitle">
+      <p class="side-course-label">Conteúdo do treinamento</p>
       <div class="progress-ring-wrap" aria-live="polite">
         <div class="progress-ring" id="progRing" role="progressbar" aria-labelledby="progLabel" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0">
           <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -627,10 +657,17 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 <script>
 (function () {
   var PHASES = [
-    { id: 1, name: "Preparação", range: "Passos 1 a 3", color: "var(--p1)", blurb: "Baixar o PDF do professor, cortar por disciplina e organizar no Drive." },
-    { id: 2, name: "Produção", range: "Passos 4 a 9", color: "var(--p2)", blurb: "Reservar o capítulo, gerar o HTML no DIA LD, guardar em L1/MAT e conferir com o editor." },
-    { id: 3, name: "Validação", range: "Passos 10 e 11", color: "var(--p3)", blurb: "O time faz o cotejo da entrega; você aplica os ajustes." },
-    { id: 4, name: "Publicação e pagamento", range: "Passos 12 e 13", color: "var(--p4)", blurb: "Publicar no Bigodão, registrar o link e liberar o pagamento." }
+    { id: 1, name: "Preparação", range: "Passos 1 a 3", color: "var(--p1)",
+      blurb: "Baixar o PDF do professor, cortar o capítulo da disciplina e organizar no Drive.",
+      access: "Confira se Assets, divisor de PDF e Drive abrem — ainda não precisa executar os passos." },
+    { id: 2, name: "Produção", range: "Passos 4 a 9", color: "var(--p2)",
+      blurb: "Registrar o capítulo na planilha, gerar o HTML no DIA LD, salvar em L1/MAT e revisar no editor de código (VS Code ou Cursor).",
+      access: "Confira planilha, Drive do DIA LD/template e se o VS Code ou o Cursor já está instalado." },
+    { id: 3, name: "Validação", range: "Passos 10 e 11", color: "var(--p3)",
+      blurb: "Etapa de validação da entrega: o time coteja o material; se houver apontamentos, você aplica — se não houver, só confirma e segue." },
+    { id: 4, name: "Publicação e pagamento", range: "Passos 12 e 13", color: "var(--p4)",
+      blurb: "Publicar no Bigodão, registrar o link e solicitar o pagamento.",
+      access: "Confira se Bigodão e planilha GOPP abrem." }
   ];
 
   // Capítulo de prática: AI = linha/segmento (Anos Iniciais), MAT = disciplina Matemática
@@ -654,9 +691,9 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       attn: ["V1 e V2 ficam lado a lado: confira o nome do arquivo antes de baixar."]
     },
     {
-      n: 2, phase: 1, title: "Cortar o PDF por disciplina",
+      n: 2, phase: 1, title: "Cortar o capítulo da disciplina no PDF",
       tool: "Divisor de PDF", access: "Acesso ao divisor de PDF", links: [["Abrir o divisor de PDF", "https://divisor-pdf.netlify.app/"]],
-      lead: "O PDF do professor vem inteiro. Você separa por disciplina e fica com o PDF de <b>MAT</b> para o cap. 2.",
+      lead: "O PDF do professor vem inteiro. Você separa o capítulo da disciplina e fica com o PDF de <b>MAT</b> para o cap. 2.",
       doList: [
         "Abra o divisor e suba o <b>PDF do professor</b> baixado no passo 1.",
         "Use <span class='ui'>Assistente de Divisão</span> → <span class='ui'>Carregar bookmarks</span> com o <b>modelo do SAS</b> (no SAE costuma cortar melhor).",
@@ -684,15 +721,15 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       attn: ["Não mexa na pasta <span class='ui'>GERAL</span>.", "AI no nome do livro (linha) não é a pasta da disciplina: o HTML deste treinamento vai em <span class='ui'>L1/MAT</span>."]
     },
     {
-      n: 4, phase: 2, title: "Reservar o capítulo na planilha",
+      n: 4, phase: 2, title: "Registrar o capítulo na planilha",
       tool: "Planilha de controle (aba LD_Novos)", access: "Edição na planilha de controle",
       links: [["Abrir a planilha de controle", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"]],
-      lead: "Reserve <b>AI · 5º · V1 · MAT · cap. 2</b> na planilha para ninguém duplicar o trabalho.",
+      lead: "Registre <b>AI · 5º · V1 · MAT · cap. 2</b> na planilha de controle para o time saber quem está com o capítulo.",
       doList: [
         "Abra a <a href='https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing' target='_blank' rel='noopener'>planilha de controle</a> → aba <span class='ui'>LD_Novos</span>.",
         "Na <b>coluna J</b> aparece o nome de quem está com o LD.",
         "Use o <b>filtro / visualização</b> com o seu nome para ver só os seus itens.",
-        "Ache a linha <b>AI · 5º · V1 · MAT · cap. 2</b> e deixe o <b>seu nome</b> nela (reserve se estiver livre)."
+        "Ache a linha <b>AI · 5º · V1 · MAT · cap. 2</b> e coloque o <b>seu nome</b> nela (se estiver livre)."
       ],
       check: ["Achei a linha do MAT cap. 2", "Meu nome está nessa linha"],
       attn: ["Olhe a data de recebimento do segmento: ela define o prazo."]
@@ -799,19 +836,19 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     },
     {
       n: 12, phase: 4, title: "Publicar no Bigodão e registrar o link",
-      tool: "Bigodão, portal e planilha LD_Novos", access: "Login do Bigodão (Slack ou encontro)",
+      tool: "Bigodão e planilha LD_Novos", access: "Login do Bigodão (Slack ou encontro)",
       links: [["Abrir o Bigodão", "https://bigodao.sae.digital/livro-digital/chapters"], ["Abrir a planilha de controle", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing"]],
-      lead: "A entrega só conta quando o capítulo está no portal e o link está na planilha.",
-      path: ["Bigodão", "Portal", "Link", "Planilha LD_Novos"],
+      lead: "A entrega só conta quando o capítulo está no <b>Bigodão</b> (plataforma de publicação) e o link está na planilha.",
+      path: ["Bigodão", "Link do capítulo", "Planilha LD_Novos"],
       doPath: true,
       cred: true,
       doList: [
         "Entre no <a href='https://bigodao.sae.digital/livro-digital/chapters' target='_blank' rel='noopener'>Bigodão</a> com o login enviado pelo time e suba o capítulo.",
-        "No portal, abra o livro do ano e copie o <b>link do capítulo</b>.",
+        "No Bigodão, abra o livro do ano e copie o <b>link do capítulo</b>.",
         "Cole o link na linha do MAT cap. 2 na <a href='https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing' target='_blank' rel='noopener'>planilha</a> (aba <span class='ui'>LD_Novos</span>).",
         "Abra o link colado para confirmar que é o capítulo certo."
       ],
-      check: ["Capítulo abre no portal", "Link na linha certa da planilha"],
+      check: ["Capítulo abre no Bigodão", "Link na linha certa da planilha"],
       attn: ["Use o filtro com o seu nome na planilha para achar a linha mais rápido."]
     },
     {
@@ -829,38 +866,41 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     }
   ];
 
-  // [nome, descrição, passos, link|links, fase]
+  // [nome, descrição, passos, link|links, fase, tipo?]
+  // tipo: "install" = checkbox "Tenho instalado"; padrão = "Consigo abrir"
   var TOOLS = [
-    ["Assets", "Baixar o PDF do professor (AI 5º V1 neste treinamento)", "1", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin", 1],
-    ["Divisor de PDF", "Cortar o PDF e obter o arquivo de MAT", "2", "https://divisor-pdf.netlify.app/", 1],
-    ["Drive do projeto", "PDFs cortados, DIA LD, 2027_L1 e pasta do HTML template", "3, 5, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 1],
-    ["Planilha de controle (LD_Novos)", "Reservar o capítulo e registrar o link depois", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing", 2],
-    ["HTML template (referência)", "HTML de exemplo para o DIA LD — também está no Drive do projeto", "6, 7", "https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link", 2],
-    ["DIA LD", "Gerar HTML: baixar ZIP, abrir e cadastrar chave Gemini (Slack)", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 2],
-    ["Visual Studio Code ou Cursor", "Editar o HTML na produção — se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]], 2],
-    ["Biblioteca de códigos do LD", "Códigos e padrões na produção", "9, 11", "https://luizsb.github.io/Biblioteca_LD/", 2],
-    ["Manual de programação SAE", "Regras de programação do LD na produção", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing", 2],
-    ["Bigodão e portal", "Publicar o capítulo (login pelo Slack ou encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters", 4],
-    ["Planilha GOPP", "Liberar pagamento ao fechar o volume", "13", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing", 4]
+    ["Assets", "Entrar e ver a pasta do PDF do professor (AI 5º V1)", "1", "https://arco-dam.eos.woodwing.cloud/app/#/ssoOIDCLogin", 1],
+    ["Divisor de PDF", "Ferramenta online para cortar o PDF", "2", "https://divisor-pdf.netlify.app/", 1],
+    ["Drive do projeto", "Pasta do projeto (PDFs, DIA LD, 2027_L1, template)", "3, 5, 6, 8", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 1],
+    ["Planilha de controle (LD_Novos)", "Aba LD_Novos — se não abrir, solicite permissão de edição", "4, 12", "https://docs.google.com/spreadsheets/d/1nT3e7_ZhVeZju5oSto0ebSq7F5xaVqlUOS748EiwJQw/edit?usp=sharing", 2],
+    ["HTML template (referência)", "Pasta do HTML de exemplo no Drive", "6, 7", "https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link", 2],
+    ["DIA LD", "Pasta com o ZIP do DIA LD no Drive", "5, 7", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link", 2],
+    ["Visual Studio Code ou Cursor", "Se não tiver, baixe um dos dois", "9, 11", [["Baixar VS Code", "https://code.visualstudio.com/download"], ["Baixar Cursor", "https://cursor.com/pt-BR/download"]], 2, "install"],
+    ["Biblioteca de códigos do LD", "Site de códigos e padrões", "9, 11", "https://luizsb.github.io/Biblioteca_LD/", 2],
+    ["Manual de programação SAE", "PDF do manual no Drive", "9, 11", "https://drive.google.com/file/d/1QP61ZpunEk1UrZNRpFb_MnbXh1tNbrW1/view?usp=sharing", 2],
+    ["Bigodão", "Plataforma onde publicamos os livros digitais (login pelo Slack ou encontro)", "12", "https://bigodao.sae.digital/livro-digital/chapters", 4],
+    ["Planilha GOPP", "Planilha de solicitação de pagamento", "13", "https://docs.google.com/spreadsheets/d/1ghghzTj_Ybm2mTqaAm_2YeJcfODaSWPTyiln_kNNYsM/edit?usp=sharing", 4]
   ];
 
   var GLOSS = [
     ["LD", "Livro Digital."],
-    ["SAE", "Linha deste tutorial: criação de livros digitais novos, feita pelo time. O aproveitamento é terceirizado e fica fora."],
+    ["SAE", "Saber, Agir, Evoluir — sistema de ensino. Neste treinamento: fluxo de livros digitais feitos do zero (Novos)."],
     ["AI (linha)", "Segmento Anos Iniciais no Assets/planilha (ex.: AI 5º V1). Não confundir com pasta de disciplina no 2027_L1."],
+    ["Assets", "Sistema onde ficam os PDFs finais/gráfica do livro do professor. É de lá que você baixa o arquivo do ciclo em produção."],
     ["MAT", "Disciplina Matemática. Neste treinamento o HTML vai em 2027_L1 / L1 / MAT."],
-    ["DIA LD", "Gera o HTML a partir do PDF. Baixa no Drive, abre pelo DIA-LD.bat. Chave Gemini (Slack) em Configuração para livro e ALT; extração do PDF funciona sem chave."],
+    ["DIA LD", "Gera o HTML a partir do PDF. Baixa no Drive, abre pelo DIA-LD.bat. Chave Gemini (Slack) em Configuração para livro e ALT."],
     ["JSON", "Dados que o DIA LD gera a partir do PDF para montar o HTML."],
     ["ALT", "Texto alternativo das imagens, gerado com IA no DIA LD."],
     ["2027_L1", "Pacote do LD: pasta GERAL (não mexer) + L1 com pastas por disciplina."],
     ["HTML template", "HTML de referência para o DIA LD neste treinamento. Pasta no Drive (também dentro da pasta do projeto)."],
     ["Biblioteca de códigos", "Consulta de códigos e padrões na produção do HTML."],
     ["Manual de programação SAE", "Regras e padrões de programação do LD."],
-    ["LD_Novos", "Aba da planilha de controle. Coluna J = responsável; use o filtro com o seu nome."],
-    ["Visual Studio Code / Cursor", "Editores do HTML na produção. Download: code.visualstudio.com ou cursor.com."],
+    ["LD_Novos", "Aba de controle da produção dos livros novos. Coluna J = responsável; use o filtro com o seu nome."],
+    ["Visual Studio Code ou Cursor", "Editores de código usados para abrir e ajustar o HTML na produção. Basta ter um dos dois instalado (code.visualstudio.com ou cursor.com)."],
     ["Bookmarks", "Marcadores do PDF no Assistente de Divisão. No SAE, modelo do SAS costuma cortar melhor."],
     ["Cotejo", "Validação da entrega pelo time. Você encaminha, recebe apontamentos e aplica o que fizer sentido."],
-    ["Bigodão", "Onde o capítulo é publicado antes de ganhar link no portal (bigodao.sae.digital)."],
+    ["Bigodão", "Portal/plataforma onde subimos e publicamos os livros digitais (bigodao.sae.digital)."],
+    ["Planilha GOPP", "Planilha usada para solicitar o pagamento do freela quando o volume fecha (GOPP - DIGITAL - Solicitações de Pagamento)."],
     ["Freela", "Quem produz capítulos e recebe por quantidade entregue, após o volume fechar."]
   ];
 
@@ -1434,9 +1474,9 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 
   function celebrateHomeHtml() {
     return '<img class="mascot" src="digi.png" alt="">' +
-      '<p class="eyebrow" style="color:var(--ok);justify-content:center">Curso concluído</p>' +
+      '<p class="eyebrow" style="color:var(--ok);justify-content:center">Treinamento concluído</p>' +
       '<h2 id="celebrateTitle">Parabéns — você fechou todas as aulas</h2>' +
-      '<p>Você percorreu a trilha do fluxo Novos: do PDF final ao Livro Digital, até a publicação no Bigodão e a solicitação de pagamento.</p>' +
+      '<p>Você percorreu a trilha do fluxo Novos: do PDF ao Livro Digital, até a publicação no Bigodão e a solicitação de pagamento.</p>' +
       '<div class="btns">' +
         '<button type="button" class="btn" id="celebrateClose">Fechar</button>' +
         '<button type="button" class="btn primary" id="celebrateCert">Emitir certificado</button>' +
@@ -1576,7 +1616,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     var count = STEPS.filter(function (s) { return store.done[s.id]; }).length;
     var pct = unlocked ? Math.round(count / STEPS.length * 100) : 0;
     document.getElementById("saveNote").textContent = canSave
-      ? (unlocked ? "Seu progresso fica salvo neste navegador." : "Antes do Encontro 1, confira só os acessos. As aulas abrem com a senha do dia.")
+      ? (unlocked ? "Seu progresso fica salvo neste navegador." : "Por enquanto, só teste se Drive, planilha e Assets abrem. As aulas liberam no Encontro 1.")
       : "Não foi possível salvar o progresso neste navegador.";
     document.getElementById("progText").textContent = unlocked ? (count + " de " + STEPS.length + " aulas") : "Aguardando o Encontro 1";
     document.getElementById("progPct").textContent = pct + "%";
@@ -1592,7 +1632,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     var ha = document.getElementById("headerAula");
     if (hp) {
       hp.textContent = unlocked ? (pct + "%") : "—";
-      hp.parentElement.title = unlocked ? (count + " de " + STEPS.length + " aulas concluídas") : "Curso ainda bloqueado";
+      hp.parentElement.title = unlocked ? (count + " de " + STEPS.length + " aulas concluídas") : "Treinamento ainda bloqueado";
     }
     if (ha) {
       var cur = STEPS.filter(function (s) { return s.id === current; })[0];
@@ -1634,9 +1674,9 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 
   function pageVisao() {
     var unlocked = modulesUnlocked();
-    var h = '<div class="page"><div class="hero"><img class="digi" src="digi.png" alt="Digi, o robô guia do curso" title="Oi! Passe o mouse — eu aceno!" tabindex="0"><div><p class="eyebrow" style="color:var(--accent)">Treinamento interno · Fluxo Novos</p>' +
+    var h = '<div class="page"><div class="hero"><img class="digi" src="digi.png" alt="Digi, o robô guia do treinamento" title="Oi! Passe o mouse — eu aceno!" tabindex="0"><div><p class="eyebrow" style="color:var(--accent)">Treinamento interno · Fluxo Novos</p>' +
       "<h1>Criar um Livro Digital novo do zero</h1>" +
-      '<p class="lead" style="margin:0">13 aulas em 4 módulos — do PDF final ao digital: DIA LD, validação, Bigodão e solicitação de pagamento. Antes do Encontro 1, teste os acessos; as aulas liberam com a senha do encontro.</p></div></div>' +
+      '<p class="lead" style="margin:0">13 aulas em 4 módulos — do PDF ao digital: DIA LD, validação, Bigodão e solicitação de pagamento. Antes do Encontro 1, só teste se os acessos abrem; as aulas liberam no encontro.</p></div></div>' +
       '<div class="phase-map">';
     PHASES.forEach(function (ph) {
       var first = STEPS.filter(function (s) { return s.phase === ph.id; })[0];
@@ -1651,24 +1691,36 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       }
     });
     h += "</div>" +
-      "<h2>Como usar este curso</h2>" +
+      "<h2>Como usar este treinamento</h2>" +
       '<div class="grid two">' +
-      '<div class="card"><strong>Antes do encontro.</strong><br>Abra <a href="#acessos">Acessos e ferramentas</a>, marque o que já consegue usar e peça o que faltar.</div>' +
-      '<div class="card"><strong>Aulas bloqueadas.</strong><br>O detalhe de cada aula só abre depois do Encontro 1, com a senha que o time passa na hora.</div>' +
+      '<div class="card"><strong>Antes do encontro.</strong><br>Abra <a href="#acessos">Acessos e ferramentas</a>, marque o que já consegue abrir e peça o que faltar.</div>' +
+      '<div class="card"><strong>Aulas bloqueadas.</strong><br>O detalhe de cada aula só abre depois do Encontro 1, com a senha compartilhada no encontro.</div>' +
       "</div>" +
-      "<h2>Projeto prático do curso</h2>" +
-      '<p>Você produz: <b>' + esc(EX.label) + '</b>. <b>AI</b> é a linha (Anos Iniciais); <b>MAT</b> é a disciplina — o HTML fica em <span class="ui">2027_L1 / L1 / MAT</span>. Referência: <a href="https://drive.google.com/drive/folders/1tyci2-7CXomaOmIuV_wGLm0ojP4Reawi?usp=drive_link" target="_blank" rel="noopener">HTML template</a> (também no Drive do projeto).</p>' +
-      '<div class="attn"><strong>Escopo.</strong> Este curso cobre a criação dos livros digitais novos do SAE, feita internamente pelo time. O aproveitamento é terceirizado e não entra aqui.</div>' +
-      '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Continue de onde parou." : "Curso liberado. Pode começar.") : "Antes do dia 07/12, confira seus acessos.") + '</span><span>' +
+      "<h2>Projeto prático do treinamento</h2>" +
+      '<div class="project-card">' +
+        '<p class="project-kicker">Prática · Fluxo Novos</p>' +
+        "<h3>Criar um livro de MAT do zero</h3>" +
+        "<p>Neste treinamento você cria o <b>MAT cap. 2</b> (" + esc(EX.label) + ") a partir do PDF do professor: extrai o conteúdo, usa o <b>DIA LD</b> e faz os ajustes de programação até publicar.</p>" +
+      "</div>" +
+      '<ol class="flow-timeline" aria-label="Linha do tempo do projeto prático">' +
+        '<li><span class="ft-dot" data-c="p1" aria-hidden="true">1</span><strong>Preparar o PDF</strong><span class="ft-txt">Localizar o PDF do professor, separar o capítulo de MAT e organizar a pasta no Drive.</span></li>' +
+        '<li><span class="ft-dot" data-c="p2" aria-hidden="true">2</span><strong>Gerar no DIA LD</strong><span class="ft-txt">Extrair o conteúdo, subir o template, iniciar a geração e baixar o HTML em <span class="ui">2027_L1 / L1 / MAT</span>.</span></li>' +
+        '<li><span class="ft-dot" data-c="p2" aria-hidden="true">3</span><strong>Programar e revisar</strong><span class="ft-txt">Abrir no editor de código (VS Code ou Cursor), aplicar a Biblioteca/Manual e conferir o resultado.</span></li>' +
+        '<li><span class="ft-dot" data-c="p3" aria-hidden="true">4</span><strong>Validar a entrega</strong><span class="ft-txt">O time coteja o material. Se houver apontamentos, você ajusta; se não houver, confirma e segue.</span></li>' +
+        '<li><span class="ft-dot" data-c="p4" aria-hidden="true">5</span><strong>Publicar e pagar</strong><span class="ft-txt">Subir no Bigodão, registrar o link e solicitar o pagamento do freela.</span></li>' +
+      "</ol>" +
+      '<div class="attn"><strong>Escopo deste treinamento.</strong> Cobrimos o fluxo de produção dos livros digitais novos (feitos do zero).</div>' +
+      '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Continue de onde parou." : "Treinamento liberado. Pode começar.") : "Antes do dia 07/12, confira seus acessos.") + '</span><span>' +
         (unlocked && store.last && /^passo-/.test(store.last) ? '<a class="btn primary" href="#' + store.last + '">Continuar na aula ' + store.last.replace("passo-", "") + ' &rarr;</a> ' : "") +
         '<a class="btn' + (unlocked && store.last && /^passo-/.test(store.last) ? "" : " primary") + '" href="#acessos">Ver acessos</a></span></div>' +
       "</div>";
-    return wrapLesson(h, { mod: "Início do curso", aula: "Visão geral", color: "var(--accent)" });
+    return wrapLesson(h, { mod: "Início do treinamento", aula: "Visão geral", color: "var(--accent)" });
   }
 
   function renderToolCheck(t, i) {
     var k = "acc-" + i;
-    var label = "Consigo usar: <b>" + esc(t[0]) + "</b> — " + esc(t[1]) + " (passos " + esc(t[2]) + ")";
+    var verb = t[5] === "install" ? "Tenho instalado" : "Consigo abrir";
+    var label = verb + ": <b>" + esc(t[0]) + "</b> — " + esc(t[1]);
     var h = '<li class="check-row"><label><input type="checkbox" data-k="' + k + '"' + (store.checks[k] ? " checked" : "") + "><span>" + label + "</span></label>";
     if (t[3]) {
       h += '<div class="check-actions">';
@@ -1684,26 +1736,22 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 
   function pageAcessos() {
     var h = '<div class="page"><p class="eyebrow" style="color:var(--accent)">Antes do Encontro 1</p><h1>Acessos e ferramentas</h1>' +
-      '<p class="lead">Marque o que já abre <b>antes</b> do Encontro 1. Pedir acesso (Drive, planilha, Assets) agora evita travar no dia. Editor, Biblioteca e Manual entram na <b>produção</b>; a <b>validação</b> é do time.</p>' +
-      '<p class="eyebrow" style="color:var(--muted);margin-top:8px">Verifique se você consegue usar</p>';
+      '<p class="lead">Marque o que você <b>já consegue abrir</b> ou <b>já tem instalado</b>. Não execute os passos ainda — só confira o acesso. Se Drive, planilha ou Assets não abrirem, solicite a permissão ao time.</p>' +
+      '<p class="eyebrow" style="color:var(--muted);margin-top:8px">Checklist de acesso</p>';
     PHASES.forEach(function (ph) {
       var items = "";
       TOOLS.forEach(function (t, i) {
         if (t[4] === ph.id) items += renderToolCheck(t, i);
       });
+      if (!items) return;
       h += '<section class="access-phase">' +
         '<h2><span class="phase-dot" style="background:' + ph.color + '"></span>' + esc(ph.name) +
         '<span style="font-size:13px;font-weight:500;color:var(--muted)">' + esc(ph.range) + "</span></h2>" +
-        "<p>" + esc(ph.blurb) + "</p>";
-      if (items) {
-        h += '<ul class="checks">' + items + "</ul>";
-      } else if (ph.id === 3) {
-        h += '<div class="attn"><strong>Sem checklist de ferramenta.</strong> O time faz o cotejo. Você avisa que o capítulo está pronto e, no retorno, usa o editor da produção para os ajustes.</div>';
-      }
-      h += "</section>";
+        "<p>" + esc(ph.access || ph.blurb) + "</p>" +
+        '<ul class="checks">' + items + "</ul></section>";
     });
-    h += '<div style="height:16px"></div><div class="attn"><strong>As aulas ainda estão fechadas.</strong> No Encontro 1 (07/12) o time passa a senha que libera o curso.</div>' + pager("acessos") + "</div>";
-    return wrapLesson(h, { mod: "Início do curso", aula: "Acessos e ferramentas", color: "var(--accent)" });
+    h += pager("acessos") + "</div>";
+    return wrapLesson(h, { mod: "Início do treinamento", aula: "Acessos e ferramentas", color: "var(--accent)" });
   }
 
   function pageEncontros() {
@@ -1723,20 +1771,20 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       }
       h += "</article>";
     });
-    h += '</div><div class="attn"><strong>Encontro 1.</strong> 07/12, das 15:00 às 16:00 — visão geral, acessos e início do curso. Link: <a href="https://meet.google.com/spd-wzvn-cat" target="_blank" rel="noopener">meet.google.com/spd-wzvn-cat</a>.</div>' + pager("encontros") + "</div>";
-    return wrapLesson(h, { mod: "Início do curso", aula: "Plano de encontros", color: "var(--accent)" });
+    h += '</div><div class="attn"><strong>Encontro 1.</strong> 07/12, das 15:00 às 16:00 — visão geral, acessos e início do treinamento. Link: <a href="https://meet.google.com/spd-wzvn-cat" target="_blank" rel="noopener">meet.google.com/spd-wzvn-cat</a>.</div>' + pager("encontros") + "</div>";
+    return wrapLesson(h, { mod: "Início do treinamento", aula: "Plano de encontros", color: "var(--accent)" });
   }
 
   function pageUnlockGate(targetId) {
     var h = '<div class="page"><p class="eyebrow" style="color:var(--warn)">Conteúdo fechado</p>' +
       "<h1>Esta aula abre no Encontro 1</h1>" +
-      '<p class="lead">O detalhe das aulas fica fechado até o treinamento. No dia <b>07/12</b> o time passa a senha e você libera o curso neste navegador.</p>' +
+      '<p class="lead">O detalhe das aulas fica fechado até o Encontro 1. No dia <b>07/12</b> o time compartilha a senha e você libera o treinamento neste navegador.</p>' +
       '<div class="unlock-box">' +
         '<label for="unlockCode">Senha do Encontro 1</label>' +
         '<input type="password" id="unlockCode" autocomplete="off" placeholder="Digite a senha" aria-describedby="unlockErr">' +
         '<p class="err" id="unlockErr" role="status" aria-live="assertive"></p>' +
         '<div class="btns" style="display:flex;flex-wrap:wrap;gap:8px">' +
-          '<button type="button" class="btn primary" id="unlockBtn">Liberar o curso</button>' +
+          '<button type="button" class="btn primary" id="unlockBtn">Liberar o treinamento</button>' +
           '<a class="btn" href="#acessos">Ver acessos</a>' +
         "</div>" +
       "</div>" +
@@ -1750,7 +1798,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       return a[0].localeCompare(b[0], "pt-BR", { sensitivity: "base", numeric: true });
     });
     var h = '<div class="page"><p class="eyebrow" style="color:var(--muted)">Material extra</p><h1>Glossário</h1>' +
-      '<p class="lead">Termos do curso em ordem alfabética.</p><div class="gloss-wrap">';
+      '<p class="lead">Termos do treinamento em ordem alfabética.</p><div class="gloss-wrap">';
     var letter = "";
     sorted.forEach(function (g) {
       var first = g[0].charAt(0).toUpperCase();
@@ -1828,7 +1876,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     sideEl.classList.remove("open");
     document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
     var names = { "visao-geral": "Visão geral", acessos: "Acessos e ferramentas", encontros: "Plano de encontros", glossario: "Glossário" };
-    document.title = (locked ? "Aula bloqueada" : (step ? "Aula " + step.n + ": " + step.title : names[id])) + " · Curso LD SAE";
+    document.title = (locked ? "Aula bloqueada" : (step ? "Aula " + step.n + ": " + step.title : names[id])) + " · Treinamento LD SAE";
     if (step) { store.last = step.id; save(); }
     document.getElementById("scrim").classList.remove("on");
     window.scrollTo(0, 0);
