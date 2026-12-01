@@ -92,9 +92,19 @@ button { font: inherit; color: inherit; }
 .course-header .ch-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .course-header .ch-sub { display: block; font-size: 12px; opacity: .72; font-weight: 400; margin-top: 2px; }
 .course-header .ch-right { display: flex; align-items: center; gap: 10px; flex: none; }
-.course-header .ch-pill {
-  font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
+.course-header .ch-status {
+  display: flex; align-items: stretch; gap: 8px; flex: none;
+}
+.course-header .ch-stat {
+  display: grid; gap: 1px; padding: 5px 10px; border-radius: 10px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); min-width: 72px;
+}
+.course-header .ch-stat small {
+  font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  opacity: .65; line-height: 1.1;
+}
+.course-header .ch-stat b {
+  font-size: 13px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums;
 }
 .course-header .ch-menu {
   display: none; align-items: center; gap: 6px;
@@ -381,6 +391,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   .course-header .ch-menu { display: inline-flex; }
   .course-header .ch-sub { display: none; }
   .course-header .ch-theme span { display: none; }
+  .course-header .ch-stat { min-width: 58px; padding: 4px 8px; }
   .side-rail { display: none; }
   .side {
     position: fixed; top: 0; left: 0; bottom: 0; height: 100vh; width: min(320px, 88vw); z-index: 40;
@@ -486,12 +497,14 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       </div>
     </div>
     <div class="ch-right">
-      <button type="button" class="ch-theme" id="themeBtn" aria-label="Alternar tema claro ou escuro">
+      <button type="button" class="ch-theme" id="themeBtn" aria-label="Alternar tema claro ou escuro" title="Alternar tema da tela">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span id="themeBtnLabel">Tema: sistema</span>
+        <span id="themeBtnLabel">Tema sistema</span>
       </button>
-      <span class="ch-pill" id="headerProg">0%</span>
-      <span class="ch-pill" id="headerAula">13 aulas</span>
+      <div class="ch-status" aria-label="Andamento do curso">
+        <span class="ch-stat"><small>Progresso</small><b id="headerProg">0%</b></span>
+        <span class="ch-stat"><small>Posição</small><b id="headerAula">— / 13</b></span>
+      </div>
     </div>
   </header>
   <div class="app" id="appLayout">
@@ -831,11 +844,12 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     else root.setAttribute("data-theme", t);
     var label = document.getElementById("themeBtnLabel");
     if (label) {
-      label.textContent = t === "light" ? "Claro" : (t === "dark" ? "Escuro" : "Sistema");
+      label.textContent = t === "light" ? "Tema claro" : (t === "dark" ? "Tema escuro" : "Tema sistema");
     }
     var btn = document.getElementById("themeBtn");
     if (btn) {
-      btn.setAttribute("aria-label", "Tema: " + (t === "light" ? "claro" : (t === "dark" ? "escuro" : "sistema")) + ". Clique para alternar");
+      btn.setAttribute("aria-label", (t === "light" ? "Tema claro" : (t === "dark" ? "Tema escuro" : "Tema do sistema")) + ". Clique para alternar");
+      btn.title = "Alternar aparência da tela";
     }
   }
   function cycleTheme() {
@@ -1428,10 +1442,14 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     }
     var hp = document.getElementById("headerProg");
     var ha = document.getElementById("headerAula");
-    if (hp) hp.textContent = unlocked ? (pct + "%") : "Em breve";
+    if (hp) {
+      hp.textContent = unlocked ? (pct + "%") : "—";
+      hp.parentElement.title = unlocked ? (count + " de " + STEPS.length + " aulas concluídas") : "Curso ainda bloqueado";
+    }
     if (ha) {
       var cur = STEPS.filter(function (s) { return s.id === current; })[0];
-      ha.textContent = cur ? ("Aula " + cur.n + " de " + STEPS.length) : (STEPS.length + " aulas");
+      ha.textContent = cur ? (cur.n + " / " + STEPS.length) : ("— / " + STEPS.length);
+      ha.parentElement.title = cur ? ("Você está na aula " + cur.n + " de " + STEPS.length) : "Nenhuma aula aberta agora";
     }
   }
 
