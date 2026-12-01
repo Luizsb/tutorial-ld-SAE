@@ -123,17 +123,28 @@ button { font: inherit; color: inherit; }
 }
 .progress-meta strong { display: block; font-size: 14px; line-height: 1.3; }
 .progress-meta span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-.nav-section { margin: 8px 0 2px; padding: 8px 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.nav-section { margin: 14px 4px 8px; padding: 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.nav-mod-block { margin: 0 0 10px; }
 .nav-module {
-  margin: 6px 4px 2px; padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
+  width: 100%; margin: 0 0 4px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font: inherit; color: inherit; cursor: pointer; text-align: left;
 }
+.nav-module:hover { border-color: var(--accent); }
 .nav-module .nm-left { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; font-weight: 700; }
 .nav-module .nm-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-.nav-module .nm-count { flex: none; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav-module .nm-right { display: flex; align-items: center; gap: 8px; flex: none; }
+.nav-module .nm-count { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav-module .nm-chevron {
+  width: 18px; height: 18px; display: grid; place-items: center; color: var(--muted);
+  transition: transform .2s ease;
+}
+.nav-module[aria-expanded="false"] .nm-chevron { transform: rotate(-90deg); }
+.nav-mod-lessons { display: grid; gap: 2px; padding: 2px 0 6px 2px; }
+.nav-mod-lessons[hidden] { display: none; }
 .nav a {
-  display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; margin: 1px 4px; border-radius: 8px;
-  color: var(--ink); text-decoration: none; font-size: 13.5px; line-height: 1.35;
+  display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; margin: 0 2px; border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: 13.5px; line-height: 1.4;
 }
 .nav a:hover { background: var(--bg); }
 .nav a[aria-current="page"] { background: var(--accent-soft); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
@@ -145,15 +156,27 @@ button { font: inherit; color: inherit; }
 .nav a.locked { color: var(--muted); opacity: .78; }
 .nav a.locked .num { border-style: dashed; font-size: 10px; }
 .nav .plain { flex: none; width: 22px; text-align: center; color: var(--muted); margin-top: 1px; }
-.side-tools { display: grid; gap: 8px; margin: 16px 6px 0; padding-top: 14px; border-top: 1px solid var(--line); }
-.theme-toggle {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+.side-tools { margin: 16px 6px 0; padding-top: 14px; border-top: 1px solid var(--line); position: relative; }
+.cfg-btn {
+  width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  border-radius: 10px; padding: 9px 12px; cursor: pointer; font-size: 13px; font-weight: 600;
+}
+.cfg-btn:hover, .cfg-btn[aria-expanded="true"] { border-color: var(--accent); }
+.cfg-btn svg { width: 16px; height: 16px; flex: none; }
+.cfg-panel {
+  display: none; margin-top: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.cfg-panel.open { display: grid; gap: 8px; }
+.theme-toggle, .reset-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
   border: 1px solid var(--line); background: var(--bg); color: var(--ink);
   border-radius: 10px; padding: 8px 10px; cursor: pointer; font-size: 13px; font-weight: 500;
 }
-.theme-toggle:hover { border-color: var(--accent); }
-.theme-toggle svg { width: 16px; height: 16px; flex: none; }
-.reset { background: none; border: 0; padding: 0; color: var(--muted); font-size: 12.5px; text-decoration: underline; cursor: pointer; text-align: left; }
+.theme-toggle:hover, .reset-btn:hover { border-color: var(--accent); }
+.theme-toggle svg, .reset-btn svg { width: 16px; height: 16px; flex: none; }
+.reset-btn { color: var(--warn); }
 
 .topbar { display: none; }
 .main { padding: 0; background: var(--bg); min-width: 0; }
@@ -252,10 +275,16 @@ th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--li
 th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--bg); }
 tr:last-child td { border-bottom: 0; }
 .tablewrap { overflow-x: auto; }
-dl.gloss { display: grid; gap: 10px; margin: 0; }
-dl.gloss > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; max-width: none; }
+.gloss-wrap { display: grid; gap: 18px; margin: 0; }
+.gloss-group { display: grid; gap: 8px; }
+.gloss-letter {
+  font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--accent);
+  padding: 4px 2px; border-bottom: 1px solid var(--line); margin: 0;
+}
+dl.gloss { display: grid; gap: 8px; margin: 0; }
+dl.gloss > div { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; max-width: none; }
 dl.gloss dt { font-weight: 600; font-family: var(--font-mono); font-size: 14px; }
-dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
+dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
 .phase-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 36px 0 18px; }
 .phase-map a, .phase-map .phase-card {
@@ -445,11 +474,20 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       <p class="save-note" id="saveNote"></p>
       <nav class="nav" id="nav" aria-label="Módulos e aulas"></nav>
       <div class="side-tools">
-        <button type="button" class="theme-toggle" id="themeBtn" aria-label="Alternar tema claro ou escuro">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span id="themeBtnLabel">Tema: sistema</span>
+        <button type="button" class="cfg-btn" id="cfgBtn" aria-expanded="false" aria-controls="cfgPanel">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Configurações
         </button>
-        <button class="reset" id="resetBtn" type="button">Limpar meu progresso</button>
+        <div class="cfg-panel" id="cfgPanel" hidden>
+          <button type="button" class="theme-toggle" id="themeBtn" aria-label="Alternar tema claro ou escuro">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="themeBtnLabel">Tema: sistema</span>
+          </button>
+          <button type="button" class="reset-btn" id="resetBtn">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.7M20 12a8 8 0 0 1-13.5 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Limpar meu progresso
+          </button>
+        </div>
       </div>
     </aside>
     <main class="main" id="conteudo" tabindex="-1"></main>
@@ -703,7 +741,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     ["Encontro 4", "A agendar", "Passos 12 e 13", "Bigodão, link na planilha e visão do pagamento.", ""]
   ];
 
-  var store = { done: {}, checks: {}, unlocked: false, theme: "system" };
+  var store = { done: {}, checks: {}, unlocked: false, theme: "system", modCollapsed: {} };
   var KEY = "tutorial-ld-v1"; var canSave = false;
   // Verificação por hash (a senha em texto não fica no código).
   var _uGate = "c4aa39c9c54ac9034bae6f0bd95d24f5cf15ccffd1984a297182fab2e193f4d3";
@@ -714,6 +752,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
       if (r) store = JSON.parse(r);
       if (!store.done) store.done = {};
       if (!store.checks) store.checks = {};
+      if (!store.modCollapsed) store.modCollapsed = {};
       if (typeof store.unlocked !== "boolean") store.unlocked = false;
       if (store.theme !== "light" && store.theme !== "dark" && store.theme !== "system") store.theme = "system";
     } catch (e) {}
@@ -1212,6 +1251,7 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 
   function buildNav(current) {
     var unlocked = modulesUnlocked();
+    if (!store.modCollapsed) store.modCollapsed = {};
     var h = '<div class="nav-section">Início</div>';
     PAGES.forEach(function (p) {
       h += '<a href="#' + p.id + '"' + (current === p.id ? ' aria-current="page"' : "") + '><span class="plain">&#9679;</span>' + p.title + "</a>";
@@ -1220,10 +1260,15 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
     PHASES.forEach(function (ph) {
       var modSteps = STEPS.filter(function (s) { return s.phase === ph.id; });
       var doneCount = modSteps.filter(function (s) { return store.done[s.id]; }).length;
-      h += '<div class="nav-module" style="border-color:color-mix(in srgb, ' + ph.color + ' 35%, var(--line))">' +
+      var hasCurrent = modSteps.some(function (s) { return s.id === current; });
+      var open = hasCurrent || !store.modCollapsed[ph.id];
+      h += '<div class="nav-mod-block">' +
+        '<button type="button" class="nav-module" data-mod="' + ph.id + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="mod-lessons-' + ph.id + '" style="border-color:color-mix(in srgb, ' + ph.color + ' 35%, var(--line))">' +
         '<span class="nm-left"><span class="nm-dot" style="background:' + ph.color + '"></span>Módulo ' + ph.id + " · " + esc(ph.name) +
         (unlocked ? "" : " · bloqueado") + "</span>" +
-        '<span class="nm-count">' + (unlocked ? doneCount + "/" + modSteps.length : "—/" + modSteps.length) + "</span></div>";
+        '<span class="nm-right"><span class="nm-count">' + (unlocked ? doneCount + "/" + modSteps.length : "—/" + modSteps.length) +
+        '</span><span class="nm-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>' +
+        '<div class="nav-mod-lessons" id="mod-lessons-' + ph.id + '"' + (open ? "" : " hidden") + ">";
       modSteps.forEach(function (s) {
         var d = store.done[s.id];
         var locked = !unlocked;
@@ -1235,12 +1280,26 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
             : (d ? "&#10003;" : s.n)) +
           "</span>Aula " + s.n + " · " + esc(s.title) + "</a>";
       });
+      h += "</div></div>";
     });
     h += '<div class="nav-section">Material extra</div>';
     EXTRA_END.forEach(function (p) {
       h += '<a href="#' + p.id + '"' + (current === p.id ? ' aria-current="page"' : "") + '><span class="plain">&#9679;</span>' + p.title + "</a>";
     });
     navEl.innerHTML = h;
+    Array.prototype.forEach.call(navEl.querySelectorAll(".nav-module"), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-mod");
+        var body = document.getElementById("mod-lessons-" + id);
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (body) body.hidden = !open;
+        if (!store.modCollapsed) store.modCollapsed = {};
+        if (open) delete store.modCollapsed[id];
+        else store.modCollapsed[id] = true;
+        save();
+      });
+    });
     var count = STEPS.filter(function (s) { return store.done[s.id]; }).length;
     var pct = unlocked ? Math.round(count / STEPS.length * 100) : 0;
     document.getElementById("saveNote").textContent = canSave
@@ -1411,9 +1470,24 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
   }
 
   function pageGlossario() {
-    var h = '<div class="page"><p class="eyebrow" style="color:var(--muted)">Material extra</p><h1>Glossário</h1><p class="lead">Os termos que aparecem ao longo do curso.</p><dl class="gloss">';
-    GLOSS.forEach(function (g) { h += "<div><dt>" + esc(g[0]) + "</dt><dd>" + g[1] + "</dd></div>"; });
-    h += "</dl>" + pager("glossario") + "</div>";
+    var sorted = GLOSS.slice().sort(function (a, b) {
+      return a[0].localeCompare(b[0], "pt-BR", { sensitivity: "base", numeric: true });
+    });
+    var h = '<div class="page"><p class="eyebrow" style="color:var(--muted)">Material extra</p><h1>Glossário</h1>' +
+      '<p class="lead">Termos do curso em ordem alfabética.</p><div class="gloss-wrap">';
+    var letter = "";
+    sorted.forEach(function (g) {
+      var first = g[0].charAt(0).toUpperCase();
+      if (!/[A-ZÀ-Ü]/.test(first)) first = "#";
+      if (first !== letter) {
+        if (letter) h += "</dl></div>";
+        letter = first;
+        h += '<div class="gloss-group"><div class="gloss-letter">' + esc(letter) + '</div><dl class="gloss">';
+      }
+      h += "<div><dt>" + esc(g[0]) + "</dt><dd>" + g[1] + "</dd></div>";
+    });
+    if (letter) h += "</dl></div>";
+    h += "</div></div>";
     return wrapLesson(h, { mod: "Material extra", aula: "Glossário", color: "var(--muted)" });
   }
 
@@ -1557,24 +1631,53 @@ dl.gloss dd { margin: 2px 0 0; color: var(--muted); }
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.getElementById("celebrate")) return;
+    if (e.key === "Escape" && document.getElementById("cfgPanel") && document.getElementById("cfgPanel").classList.contains("open")) {
+      closeCfg(); document.getElementById("cfgBtn").focus(); return;
+    }
     if (e.key === "Escape" && sideEl.classList.contains("open")) { closeMenu(); document.getElementById("menuBtn").focus(); }
+  });
+  function closeCfg() {
+    var panel = document.getElementById("cfgPanel");
+    var btn = document.getElementById("cfgBtn");
+    if (panel) { panel.classList.remove("open"); panel.hidden = true; }
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+  function toggleCfg() {
+    var panel = document.getElementById("cfgPanel");
+    var btn = document.getElementById("cfgBtn");
+    var open = !panel.classList.contains("open");
+    panel.classList.toggle("open", open);
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  document.getElementById("cfgBtn").addEventListener("click", function (e) {
+    e.stopPropagation();
+    toggleCfg();
+  });
+  document.addEventListener("click", function (e) {
+    var wrap = document.querySelector(".side-tools");
+    if (wrap && !wrap.contains(e.target)) closeCfg();
   });
   document.getElementById("themeBtn").addEventListener("click", cycleTheme);
   document.getElementById("resetBtn").addEventListener("click", function () {
     if (!window.__confirmReset) {
       window.__confirmReset = true;
-      this.textContent = "Clique outra vez para confirmar";
+      this.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.7M20 12a8 8 0 0 1-13.5 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Clique outra vez para confirmar';
       var b = this;
-      setTimeout(function () { window.__confirmReset = false; b.textContent = "Limpar meu progresso"; }, 4000);
+      setTimeout(function () {
+        window.__confirmReset = false;
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.7M20 12a8 8 0 0 1-13.5 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Limpar meu progresso';
+      }, 4000);
       return;
     }
     closeCelebrate();
     var keepUnlocked = !!store.unlocked;
     var keepTheme = store.theme || "system";
-    store = { done: {}, checks: {}, unlocked: keepUnlocked, theme: keepTheme };
+    store = { done: {}, checks: {}, unlocked: keepUnlocked, theme: keepTheme, modCollapsed: {} };
     save();
     window.__confirmReset = false;
-    this.textContent = "Limpar meu progresso";
+    this.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.7M20 12a8 8 0 0 1-13.5 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Limpar meu progresso';
+    closeCfg();
     render();
   });
   window.addEventListener("hashchange", render);
