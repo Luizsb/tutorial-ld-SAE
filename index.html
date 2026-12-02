@@ -336,6 +336,25 @@ ol.do .do-num {
 .attn ul { margin: 0; padding-left: 18px; }
 .attn li { margin: 2px 0; }
 .attn strong { color: var(--warn); }
+.support {
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
+  border-radius: 12px; padding: 14px 16px 16px; margin: 0 0 20px; max-width: none;
+}
+.support .support-kicker {
+  margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--accent);
+}
+.support strong { display: block; font-family: var(--font-display); font-size: 16px; margin: 0 0 6px; }
+.support p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; line-height: 1.45; max-width: var(--prose); }
+.support .support-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.support .support-actions:last-child { margin-bottom: 0; }
+.support-video {
+  position: relative; width: 100%; padding-bottom: 56.25%; height: 0;
+  border-radius: 10px; overflow: hidden; background: #0b1220;
+}
+.support-video iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
 .todo { border: 1.5px dashed var(--line); border-radius: 10px; padding: 10px 14px; color: var(--muted); font-size: 14px; max-width: none; }
 
 .finish { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 30px; padding: 16px 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
@@ -737,8 +756,11 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     {
       n: 5, phase: 2, title: "Instalar e abrir o DIA LD",
       tool: "DIA LD", access: "ZIP no Drive + chave Gemini no Slack",
-      links: [["Baixar o DIA LD no Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"]],
-      lead: "O DIA LD transforma o PDF em HTML. Baixe, extraia, abra e cadastre a chave Gemini uma vez.",
+      links: [
+        ["Baixar o DIA LD no Drive", "https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link"],
+        ["Vídeo de apoio (Loom)", "https://www.loom.com/share/ea1d3f7ec31042f7a99df05d84797e4f"]
+      ],
+      lead: "O DIA LD transforma o PDF em HTML. Baixe, extraia, abra e cadastre a chave Gemini uma vez. O vídeo completo do fluxo fica no passo 7.",
       doList: [
         "No <a href='https://drive.google.com/drive/folders/1PI41BLQ2z1LsGRcsG7hA6B_ZbAGiNmVO?usp=drive_link' target='_blank' rel='noopener'>Drive</a>, baixe o ZIP do <span class='ui'>DIA LD</span> e extraia.",
         "Abra <span class='ui'>DIA-LD.bat</span> (ou <span class='ui'>DIA-LD.lnk</span> / <span class='ui'>runtime\\electron\\DIA-LD.exe</span>).",
@@ -768,6 +790,12 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       n: 7, phase: 2, title: "Gerar o HTML no DIA LD",
       tool: "DIA LD (já aberto no passo 5)", access: "PDF de MAT + HTML de referência + chave Gemini",
       lead: "Gere o capítulo: PDF → JSON/imagens → limpeza → ALT → HTML de referência → zip final.",
+      support: {
+        title: "Vídeo de apoio — fluxo no DIA LD",
+        text: "Do PDF ao zip: subir o PDF, extrair conteúdo, limpar imagens, gerar ALT, subir o template, iniciar a geração e baixar o livro.",
+        loom: "ea1d3f7ec31042f7a99df05d84797e4f",
+        linkLabel: "Abrir no Loom"
+      },
       doList: [
         "Suba o <b>PDF de MAT</b> do cap. 2 (AI · 5º · V1).",
         "Espere o <b>JSON</b> e a extração das <b>imagens</b>.",
@@ -1821,6 +1849,23 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       '<p style="margin:0">O login e a senha do Bigodão são enviados pelo Slack ou passados durante o encontro. Eles não ficam nesta página por segurança dos dados.</p></div>';
   }
 
+  function supportBlock(sup) {
+    if (!sup) return "";
+    var share = sup.loom ? ("https://www.loom.com/share/" + encodeURIComponent(sup.loom)) : (sup.href || "");
+    var embed = sup.loom ? ("https://www.loom.com/embed/" + encodeURIComponent(sup.loom)) : "";
+    var h = '<div class="support">' +
+      '<p class="support-kicker">Material de apoio</p>' +
+      "<strong>" + esc(sup.title) + "</strong>" +
+      (sup.text ? "<p>" + esc(sup.text) + "</p>" : "");
+    if (share) {
+      h += '<div class="support-actions">' + linkBtn(sup.linkLabel || "Assistir o vídeo", share) + "</div>";
+    }
+    if (embed) {
+      h += '<div class="support-video"><iframe src="' + embed + '" title="' + esc(sup.title) + '" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>';
+    }
+    return h + "</div>";
+  }
+
   function pageStep(s) {
     var ph = phaseOf(s);
     var d = !!store.done[s.id];
@@ -1832,6 +1877,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     if (s.links) {
       h += '<div class="links">' + s.links.map(function (l) { return linkBtn(l[0], l[1]); }).join("") + "</div>";
     }
+    if (s.support) h += supportBlock(s.support);
     if (s.path) {
       h += '<p class="path-label">Caminho</p><div class="path">' + s.path.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("<b>&rarr;</b>") + "</div><div style='height:18px'></div>";
     }
