@@ -939,7 +939,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     ["Encontro 4", "A agendar", "Passos 12 e 13", "Bigodão, link na planilha e visão do pagamento.", ""]
   ];
 
-  var store = { done: {}, checks: {}, unlocked: false, theme: "system", modCollapsed: {} };
+  var store = { done: {}, checks: {}, unlocked: false, theme: "system", modOpen: {} };
   var KEY = "tutorial-ld-v1"; var canSave = false;
   // Verificação por hash (a senha em texto não fica no código).
   var _uGate = "c4aa39c9c54ac9034bae6f0bd95d24f5cf15ccffd1984a297182fab2e193f4d3";
@@ -950,7 +950,8 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       if (r) store = JSON.parse(r);
       if (!store.done) store.done = {};
       if (!store.checks) store.checks = {};
-      if (!store.modCollapsed) store.modCollapsed = {};
+      if (!store.modOpen) store.modOpen = {};
+      delete store.modCollapsed;
       if (typeof store.unlocked !== "boolean") store.unlocked = false;
       if (store.theme !== "light" && store.theme !== "dark" && store.theme !== "system") store.theme = "system";
     } catch (e) {}
@@ -1590,7 +1591,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
 
   function buildNav(current) {
     var unlocked = modulesUnlocked();
-    if (!store.modCollapsed) store.modCollapsed = {};
+    if (!store.modOpen) store.modOpen = {};
     var h = '<div class="nav-section">Início</div>';
     PAGES.forEach(function (p) {
       h += '<a href="#' + p.id + '"' + (current === p.id ? ' aria-current="page"' : "") + ' title="' + esc(p.title) + '"><span class="plain">&#9679;</span><span class="nav-label">' + p.title + "</span></a>";
@@ -1600,7 +1601,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       var modSteps = STEPS.filter(function (s) { return s.phase === ph.id; });
       var doneCount = modSteps.filter(function (s) { return store.done[s.id]; }).length;
       var hasCurrent = modSteps.some(function (s) { return s.id === current; });
-      var open = hasCurrent || !store.modCollapsed[ph.id];
+      var open = hasCurrent || !!store.modOpen[ph.id];
       h += '<div class="nav-mod-block">' +
         '<button type="button" class="nav-module" data-mod="' + ph.id + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="mod-lessons-' + ph.id + '" title="Módulo ' + ph.id + " · " + esc(ph.name) + '" style="border-color:color-mix(in srgb, ' + ph.color + ' 35%, var(--line))">' +
         '<span class="nm-left"><span class="nm-dot" style="background:' + ph.color + '"></span><span class="nm-text">Módulo ' + ph.id + " · " + esc(ph.name) +
@@ -1635,9 +1636,9 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
         var open = btn.getAttribute("aria-expanded") !== "true";
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         if (body) body.hidden = !open;
-        if (!store.modCollapsed) store.modCollapsed = {};
-        if (open) delete store.modCollapsed[id];
-        else store.modCollapsed[id] = true;
+        if (!store.modOpen) store.modOpen = {};
+        if (open) store.modOpen[id] = true;
+        else delete store.modOpen[id];
         save();
       });
     });
@@ -2077,7 +2078,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
     closeCelebrate();
     var keepUnlocked = !!store.unlocked;
     var keepTheme = store.theme || "system";
-    store = { done: {}, checks: {}, unlocked: keepUnlocked, theme: keepTheme, modCollapsed: {} };
+    store = { done: {}, checks: {}, unlocked: keepUnlocked, theme: keepTheme, modOpen: {} };
     save();
     window.__confirmReset = false;
     this.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.7M20 12a8 8 0 0 1-13.5 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Limpar meu progresso';
