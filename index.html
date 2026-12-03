@@ -933,7 +933,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
   ];
 
   var MEETINGS = [
-    ["Encontro 1", "07/12 · 15:00 às 16:00", "Visão geral, acessos e passos 1 a 3", "Preparação: PDF, corte e Drive.", "https://meet.google.com/spd-wzvn-cat"],
+    ["Encontro 1", "08/12 · 16:00 às 17:00", "Visão geral, acessos e passos 1 a 3", "Preparação: PDF, corte e Drive.", "https://meet.google.com/spd-wzvn-cat"],
     ["Encontro 2", "A agendar", "Passos 4 a 9", "Produção do MAT cap. 2 até a conferência PDF × HTML.", ""],
     ["Encontro 3", "A agendar", "Passos 10 e 11", "Cotejo do time e aplicação dos ajustes.", ""],
     ["Encontro 4", "A agendar", "Passos 12 e 13", "Bigodão, link na planilha e visão do pagamento.", ""]
@@ -1738,7 +1738,7 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
         '<li><span class="ft-dot" data-c="p4" aria-hidden="true">5</span><strong>Publicar e pagar</strong><span class="ft-txt">Subir no Bigodão, registrar o link e solicitar o pagamento do freela.</span></li>' +
       "</ol>" +
       '<div class="attn"><strong>Escopo deste treinamento.</strong> Cobrimos o fluxo de produção dos livros digitais novos (feitos do zero).</div>' +
-      '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Continue de onde parou." : "Treinamento liberado. Pode começar.") : "Antes do dia 07/12, confira seus acessos.") + '</span><span>' +
+      '<div class="finish"><span>' + (unlocked ? (store.last && /^passo-/.test(store.last) || Object.keys(store.done).length ? "Continue de onde parou." : "Treinamento liberado. Pode começar.") : "Antes do dia 08/12, confira seus acessos.") + '</span><span>' +
         (unlocked && store.last && /^passo-/.test(store.last) ? '<a class="btn primary" href="#' + store.last + '">Continuar na aula ' + store.last.replace("passo-", "") + ' &rarr;</a> ' : "") +
         '<a class="btn' + (unlocked && store.last && /^passo-/.test(store.last) ? "" : " primary") + '" href="#acessos">Ver acessos</a></span></div>' +
       "</div>";
@@ -1799,14 +1799,14 @@ dl.gloss dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
       }
       h += "</article>";
     });
-    h += '</div><div class="attn"><strong>Encontro 1.</strong> 07/12, das 15:00 às 16:00 — visão geral, acessos e início do treinamento. Link: <a href="https://meet.google.com/spd-wzvn-cat" target="_blank" rel="noopener">meet.google.com/spd-wzvn-cat</a>.</div>' + pager("encontros") + "</div>";
+    h += '</div><div class="attn"><strong>Encontro 1.</strong> 08/12, das 16:00 às 17:00 — visão geral, acessos e início do treinamento. Link: <a href="https://meet.google.com/spd-wzvn-cat" target="_blank" rel="noopener">meet.google.com/spd-wzvn-cat</a>.</div>' + pager("encontros") + "</div>";
     return wrapLesson(h, { mod: "Início do treinamento", aula: "Plano de encontros", color: "var(--accent)" });
   }
 
   function pageUnlockGate(targetId) {
     var h = '<div class="page"><p class="eyebrow" style="color:var(--warn)">Conteúdo fechado</p>' +
       "<h1>Esta aula abre no Encontro 1</h1>" +
-      '<p class="lead">O detalhe das aulas fica fechado até o Encontro 1. No dia <b>07/12</b> o time compartilha a senha e você libera o treinamento neste navegador.</p>' +
+      '<p class="lead">O detalhe das aulas fica fechado até o Encontro 1. No dia <b>08/12</b> o time compartilha a senha e você libera o treinamento neste navegador.</p>' +
       '<div class="unlock-box">' +
         '<label for="unlockCode">Senha do Encontro 1</label>' +
         '<input type="password" id="unlockCode" autocomplete="off" placeholder="Digite a senha" aria-describedby="unlockErr">' +
